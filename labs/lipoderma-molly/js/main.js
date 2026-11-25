@@ -5,175 +5,88 @@
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── header state + theme inversion ─────────────────────── */
-function initHeader() {
-  const header = document.getElementById('site-header');
-  if (!header) return;
-
-  const lightSections = Array.from(document.querySelectorAll('[data-theme="light"]'));
-  let ticking = false;
-
-  const update = () => {
-    ticking = false;
-    const headerH = header.offsetHeight;
-
-    header.classList.toggle('is-stuck', window.scrollY > 24);
-
-    // Which section sits beneath the header band?
-    const probe = headerH - 2;
-    let overLight = false;
-    for (const section of lightSections) {
-      const r = section.getBoundingClientRect();
-      if (r.top <= probe && r.bottom >= probe) { overLight = true; break; }
-    }
-    header.classList.toggle('is-over-light', overLight);
-  };
-
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
-}
-
-/* ── mobile nav ─────────────────────────────────────────── */
-function initMobileNav() {
-  const toggle = document.querySelector('[data-menu-toggle]');
-  const nav = document.querySelector('[data-mobile-nav]');
-  if (!toggle || !nav) return;
-
-  const setOpen = (open) => {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    nav.classList.toggle('is-open', open);
-    document.body.classList.toggle('nav-open', open);
-  };
-
-  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && nav.classList.contains('is-open')) setOpen(false);
-  });
-
-  const wide = window.matchMedia('(min-aspect-ratio: 1/1)');
-  const headerInner = document.querySelector('.header-inner');
-  const bar = document.querySelector('.header-nav');
-  const brand = document.querySelector('.brand');
-  const actions = document.querySelector('.header-actions');
-
-  let lastWidth = -1;
-  const navFits = (force) => {
-    const root = document.documentElement;
-    if (!wide.matches || !headerInner || !bar || !brand || !actions) {
-      root.classList.remove('is-nav-collapsed');
-      lastWidth = -1;
-      return;
-    }
-    const w = headerInner.clientWidth;
-    if (force !== true && w === lastWidth) return;
-    lastWidth = w;
-    const was = root.classList.contains('is-nav-collapsed');
-    root.classList.remove('is-nav-collapsed');
-    const cs = getComputedStyle(headerInner);
-    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-    const gap = parseFloat(cs.columnGap) || 0;
-    const navGap = parseFloat(getComputedStyle(bar).columnGap) || 0;
-    const links = Array.from(bar.querySelectorAll(':scope > a'));
-    const need = links.reduce((sum, link) => sum + link.getBoundingClientRect().width, 0)
-      + navGap * Math.max(0, links.length - 1);
-    const available = w - padX
-      - brand.getBoundingClientRect().width
-      - actions.getBoundingClientRect().width
-      - gap * 2;
-    root.classList.toggle('is-nav-collapsed', need > available + 1);
-    if (was && !root.classList.contains('is-nav-collapsed')) setOpen(false);
-  };
-
-  if (headerInner && typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(() => navFits(false)).observe(headerInner);
-  }
-  wide.addEventListener('change', () => navFits(true));
-  window.addEventListener('resize', () => navFits(false));
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => navFits(true));
-  }
-  navFits(true);
-}
-
-/* ── reveal on scroll ───────────────────────────────────── */
+/* ── reveal on scroll ───────────────────────────────────
+   One observer for the whole page. Blocks fade in once, when any
+   part of them crosses into the reading area (window minus the
+   bottom 12%). Mark blocks with .reveal in the markup, or let the
+   list below tag shared components. */
 const REVEAL_SELECTORS = [
-  '.section-head > *', '.label', '.display', '.lede', '.body-copy', '.reframe-copy p',
-  '.reframe-aside', '.product-figure', '.fact-list li', '.note', '.door-list .door',
-  '.door-panels', '.compare-layout > *', '.result-view', '.providers-head > *', '.provider-shell',
-  '.faq-layout > *', '.footer-top > *', '.footer-bottom',
-  '.page-head .wrap > *', '.hero-eyebrow', '.hero-title', '.hero-lede', '.hero-actions',
-  '.hero-visual', '.hero-foot', '.hero-find', '.contact-intro', '.contact-card',
+  '.section-head > *', '.result-view', '.providers-head > *', '.provider-shell',
+  '.faq-rail', '.faq-group', '.footer-top > *', '.footer-bottom',
+  '.page-head .wrap > *', '.contact-intro', '.contact-card',
 ];
+const REVEAL_STEP = 90;
+const REVEAL_MAX_STEPS = 4;
 
 function tagReveals() {
-  document.querySelectorAll(REVEAL_SELECTORS.join(',')).forEach(el => {
-    if (el.closest('.fact-list')) return;
-    if (el.classList.contains('brief-fat')) return;
-    if (el.closest('.structure')) return;
-    if (el.closest('#audience')) return;
-    if (el.classList.contains('reveal') || el.closest('.reveal')) return;
-    if (el.querySelector('.reveal')) return;
+  document.querySelectorAll(REVEAL_SELECTORS.join(',')).forEach((el) => {
+    if (el.closest('.hero, template')) return;
+    if (el.classList.contains('reveal') || el.closest('.reveal') || el.querySelector('.reveal')) return;
     el.classList.add('reveal');
   });
-  document.querySelectorAll('.structure .structure-visual, .structure .structure-copy').forEach(el => {
+  document.querySelectorAll('.structure:not(.pt-how) .structure-visual, .structure:not(.pt-how) .structure-copy').forEach((el) => {
     el.classList.add('reveal');
   });
 }
 
-function initSectionReveal(section) {
-  const items = [...section.querySelectorAll('.reveal')];
-  if (!items.length) return;
-
-  const show = (el, i = 0) => {
-    el.style.transitionDelay = `${Math.min(i, 4) * 90}ms`;
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-visible')));
-  };
-
-  if (REDUCED || !('IntersectionObserver' in window)) {
-    items.forEach(show);
-    return;
-  }
-
-  const io = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting);
-    visible.forEach((entry, i) => {
-      show(entry.target, i);
-      io.unobserve(entry.target);
-    });
-  }, { threshold: 0.01, rootMargin: '0px 0px -10% 0px' });
-
-  const arm = () => {
-    if (section.id === 'reframe' && window.scrollY < window.innerHeight * 0.4) return;
-    items.forEach((el) => io.observe(el));
-    if (section.id === 'reframe') window.removeEventListener('scroll', arm);
-  };
-  arm();
-  if (section.id === 'reframe') window.addEventListener('scroll', arm, { passive: true });
+function showReveal(el, step = 0) {
+  if (el.classList.contains('is-visible')) return;
+  el.style.transitionDelay = `${Math.min(step, REVEAL_MAX_STEPS) * REVEAL_STEP}ms`;
+  el.classList.add('is-visible');
+  // Drop the stagger once it has played, so later hover transitions aren't delayed.
+  el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
 }
 
 function initReveal() {
   tagReveals();
-  const heroBits = [...document.querySelectorAll('.hero .reveal')];
-  const fatWord = document.querySelector('.hero .brief-fat');
-  heroBits.forEach((el, i) => { el.style.transitionDelay = `${Math.min(i, 4) * 90}ms`; });
-  if (fatWord) fatWord.style.transitionDelay = `${Math.min(heroBits.length, 4) * 90 + 900}ms`;
+
+  const hero = document.querySelector('.hero');
+  const heroBits = hero ? [...hero.querySelectorAll('.reveal')] : [];
+  const fatWord = hero?.querySelector('[data-fat-reveal]');
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    heroBits.forEach((el) => el.classList.add('is-visible'));
-    fatWord?.classList.add('is-in');
+    heroBits.forEach((el, i) => showReveal(el, i));
+    if (fatWord) {
+      fatWord.style.transitionDelay = REDUCED ? '0ms' : `${Math.min(heroBits.length, REVEAL_MAX_STEPS) * REVEAL_STEP + 900}ms`;
+      fatWord.classList.add('is-in');
+    }
   }));
-  document.querySelectorAll('section, footer').forEach((section) => {
-    if (section.classList.contains('hero')) return;
-    initSectionReveal(section);
-  });
+
+  const items = [...document.querySelectorAll('.reveal')].filter((el) => !el.closest('.hero'));
+  if (REDUCED || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const pending = new Set(items);
+  const io = new IntersectionObserver((entries) => {
+    // Stagger only what enters together, in document order.
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .map((entry) => entry.target)
+      .sort((x, y) => (x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach((el, i) => {
+        showReveal(el, i);
+        io.unobserve(el);
+        pending.delete(el);
+      });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  items.forEach((el) => io.observe(el));
+
+  // The last lines of the page may never reach the reading area. Show them at the bottom.
+  const atEnd = () => {
+    if (!pending.size) { window.removeEventListener('scroll', atEnd); return; }
+    const end = document.documentElement.scrollHeight - 4;
+    if (window.scrollY + window.innerHeight < end) return;
+    [...pending].forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        showReveal(el, i);
+        io.unobserve(el);
+        pending.delete(el);
+      }
+    });
+  };
+  window.addEventListener('scroll', atEnd, { passive: true });
+  atEnd();
 }
 
 /* ── anatomy cross-section ──────────────────────────────────
@@ -296,9 +209,10 @@ function initCrossSection(section, detail = false) {
   //  .62–.80  layer is filled behind it, skin smooths
   //  .80–1.0  host takes over: donor cells gradually turn into native-looking tissue
   const T = detail ? {
-    loss: [0.1, 0.26], tip: [0.5, 0.7], cannulaIn: [0.46, 0.5], cannulaOut: [0.76, 0.8], retract: [0.7, 0.78],
-    smooth: [0.7, 0.86], host: [0.86, 0.99], filter: [0.3, 0.44], trayIn: [0.27, 0.31], trayOut: [0.5, 0.56],
-    stepAt: [0, 0.12, 0.28, 0.46, 0.7, 0.86],
+    loss: [0.1, 0.24], tip: [0.46, 0.64], cannulaIn: [0.42, 0.46], cannulaOut: [0.68, 0.72], retract: [0.64, 0.7],
+    smooth: [0.64, 0.76], host: [0.88, 0.99], filter: [0.28, 0.4], trayIn: [0.25, 0.29], trayOut: [0.44, 0.49],
+    glowIn: [0.75, 0.79], glowOut: [0.86, 0.9],
+    stepAt: [0, 0.12, 0.26, 0.43, 0.63, 0.76, 0.88],
   } : {
     loss: [0.12, 0.34], tip: [0.42, 0.66], cannulaIn: [0.38, 0.42], cannulaOut: [0.72, 0.76], retract: [0.66, 0.74],
     smooth: [0.62, 0.8], host: [0.8, 0.98],
@@ -306,12 +220,12 @@ function initCrossSection(section, detail = false) {
   };
   const STEP_AT = T.stepAt;
   const STAGES = detail
-    ? ['Healthy layer', 'Layer thins', 'Refined tissue', 'Donor tissue', 'Volume restored', 'Your body takes over']
+    ? ['Healthy layer', 'Layer thins', 'Lipoderma', 'Donor tissue', 'Volume restored', 'Glow-up era', 'Your body takes over']
     : ['Healthy layer', 'Layer thins', 'Donor tissue', 'Volume restored', 'Host takes over'];
   // Time labels (data-timeline). Delete the #cs-time element in the HTML to remove them.
   const TIMES = detail
-    ? ['Baseline', 'Over the years', 'Before treatment', 'Day 0 · injection', 'Day 0 · placed', 'Weeks to months']
-    : ['Baseline', 'Over the years', 'Day 0 · injection', 'Day 0 · placed', 'Weeks to months'];
+    ? ['Baseline', 'Over the years', 'Before treatment', 'Day 0 · implantation', 'Day 0 · placed', 'Months 1–6', 'Months 3–6+']
+    : ['Baseline', 'Over the years', 'Day 0 · implantation', 'Day 0 · placed', 'Weeks to months'];
   const timeLabel = $('cs-time');
   const dermisPath = $('cs-dermis-path');
   const basementPath = $('cs-basement');
@@ -476,10 +390,17 @@ function initCrossSection(section, detail = false) {
   }
 
   const subjectGroup = detail ? $('cs-subject') : null;
+  const glowStage = detail ? section.querySelector('#cs-glow-stage') : null;
   const drawDetail = (p, H) => {
     if (!detail) return;
     const f = seg(p, T.filter[0], T.filter[1]);
     const vis = seg(p, T.trayIn[0], T.trayIn[1]) * (1 - seg(p, T.trayOut[0], T.trayOut[1]));
+    const glowVis = glowStage ? seg(p, T.glowIn[0], T.glowIn[1]) * (1 - seg(p, T.glowOut[0], T.glowOut[1])) : 0;
+    if (glowStage) {
+      glowStage.style.opacity = String(glowVis);
+      glowStage.classList.toggle('is-visible', glowVis > 0.25);
+      svg.style.opacity = String(1 - glowVis);
+    }
     trayGroup.style.opacity = String(vis);
     // Step 3: the face leaves and the processing tray takes its place, larger.
     // Step 4: the tray leaves and the face comes back.
@@ -489,7 +410,7 @@ function initCrossSection(section, detail = false) {
     const y = homeY + (destY - homeY) * vis;
     trayGroup.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(3)}) translate(${-homeX} ${-homeY})`);
     if (subjectGroup) subjectGroup.style.opacity = String(1 - vis);
-    tray.cap.textContent = f < 0.5 ? 'RAW DONOR TISSUE' : 'REFINED TISSUE';
+    tray.cap.textContent = f < 0.5 ? 'DONOR TISSUE' : 'LIPODERMA';
     tray.rbc.forEach((o) => {
       o.el.setAttribute('cx', (o.x + o.d * f).toFixed(1)); o.el.setAttribute('cy', (o.y + 20 * f).toFixed(1));
       o.el.style.opacity = String(1 - Math.min(1, f * 1.25));
@@ -681,66 +602,10 @@ function initCrossSection(section, detail = false) {
   frame();
 }
 
-/* ── audience scroll chapters ───────────────────────────── */
-const AUDIENCE_STAGES = [
-  'Holding on',
-  "Let's talk about fat",
-  'Meet Lipoderma',
-  'Glow-up era',
-  'Before you fill',
-];
-
+/* ── audience pages ─────────────────────────────────────── */
 function initDoors() {
   const section = document.getElementById('audience');
-  const steps = Array.from(section?.querySelectorAll('.audience-step') || []);
-  const count = section?.querySelector('[data-audience-count]');
-  const fill = section?.querySelector('[data-audience-fill]');
-  const stage = section?.querySelector('[data-audience-stage]');
-  const railHeading = section?.querySelector('[data-audience-heading]');
-  if (!section || !steps.length) return;
-
-  const headerEl = document.getElementById('site-header');
-  const getHeaderH = () => headerEl?.getBoundingClientRect().height || 0;
-
-  let current = -1;
-  const select = (index) => {
-    const next = Math.min(steps.length - 1, Math.max(0, index));
-    if (next === current) return;
-    current = next;
-    const pad = String(next + 1).padStart(2, '0');
-    steps.forEach((step, i) => step.classList.toggle('is-active', i === next));
-    section.dataset.audienceStep = String(next);
-    if (count) count.textContent = pad + ' / ' + String(steps.length).padStart(2, '0');
-    if (stage) stage.textContent = AUDIENCE_STAGES[next] || '';
-    if (railHeading) {
-      const h3 = steps[next].querySelector('h3');
-      const sub = steps[next].querySelector('.audience-sub');
-      railHeading.classList.remove('is-flip');
-      void railHeading.offsetWidth;
-      railHeading.innerHTML =
-        (h3 ? `<div class="audience-rail-title display">${h3.innerHTML}</div>` : '') +
-        (sub ? `<p class="audience-sub">${sub.innerHTML}</p>` : '');
-      railHeading.classList.add('is-flip');
-    }
-  };
-
-  const measure = () => {
-    const headerH = getHeaderH();
-    const stickyH = window.innerHeight - headerH;
-    const travel = Math.max(1, section.offsetHeight - stickyH);
-    const rect = section.getBoundingClientRect();
-    const passed = headerH - rect.top;
-    const p = Math.min(1, Math.max(0, passed / travel));
-    return { headerH, travel, rect, p };
-  };
-
-  const fromScroll = () => {
-    const { p } = measure();
-    section.style.setProperty('--audience-p', p.toFixed(4));
-    if (fill) fill.style.width = `${(p * 100).toFixed(1)}%`;
-    select(Math.min(steps.length - 1, Math.floor(p * steps.length)));
-  };
-
+  if (!section) return;
   const tableWrap = section.querySelector('[data-compare-active]');
   const picks = Array.from(section.querySelectorAll('[data-pick]'));
   picks.forEach((btn) => {
@@ -749,15 +614,6 @@ function initDoors() {
       picks.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
     });
   });
-
-  select(0);
-  if (REDUCED) {
-    if (fill) fill.style.width = '100%';
-    return;
-  }
-  window.addEventListener('scroll', fromScroll, { passive: true });
-  window.addEventListener('resize', fromScroll);
-  fromScroll();
 }
 
 /* ── before / after compare ─────────────────────────────── */
@@ -925,13 +781,21 @@ function initContactForm() {
   if (!form) return;
   const ok = form.querySelector('[data-form-success]');
   const bad = form.querySelector('[data-form-error]');
+  const askedSubject = new URLSearchParams(window.location.search).get('subject');
+  if (askedSubject && form.elements.subject) form.elements.subject.value = askedSubject;
+  document.querySelectorAll('a[data-subject]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (form.elements.subject) form.elements.subject.value = link.dataset.subject;
+    });
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     ok.hidden = bad.hidden = true;
     if (form.elements.company && form.elements.company.value) return;   // honeypot
     const valid = form.elements.name.value.trim() &&
       /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements.email.value.trim()) &&
-      form.elements.message.value.trim();
+      form.elements.message.value.trim() &&
+      form.querySelector('input[name="role"]:checked');
     if (!valid) { bad.hidden = false; return; }
     ok.hidden = false;
     form.reset();
@@ -991,17 +855,6 @@ function initFacts() {
 }
 
 /* ── boot ───────────────────────────────────────────────── */
-function reloadHome(event) {
-  const link = event.currentTarget;
-  if (!(link instanceof HTMLAnchorElement)) return;
-  event.preventDefault();
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const dest = new URL(link.href);
-  dest.hash = "";
-  dest.search = "reset=1";
-  window.location.replace(dest.pathname + dest.search);
-}
-
 function loopUntil(video, end) {
   if (!(video instanceof HTMLVideoElement)) return;
   const rewind = () => {
@@ -1075,34 +928,30 @@ function initProductGesture() {
 }
 
 function initPageGlow() {
-  const root = document.documentElement;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = 0;
-  let target = 0;
-  const read = () => {
-    const max = Math.max(1, root.scrollHeight - window.innerHeight);
-    target = Math.min(1, Math.max(0, window.scrollY / max));
+  const shift = document.querySelector('.bg-shift');
+  if (!shift || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let frame = 0;
+  const paint = () => {
+    frame = 0;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    shift.style.transform = `translate3d(${((p - 0.5) * 18).toFixed(2)}vw, ${((0.5 - p) * 22).toFixed(2)}vh, 0)`;
   };
-  const tick = (time) => {
-    current += (target - current) * (reduced ? 1 : 0.045);
-    const breathe = reduced ? 0 : Math.sin(time / 7800) * 0.035 + Math.sin(time / 13100) * 0.018;
-    root.style.setProperty('--page-p', Math.min(1, Math.max(0, current + breathe)).toFixed(4));
-    if (!reduced) requestAnimationFrame(tick);
+  const onScroll = () => {
+    if (frame) return;
+    frame = requestAnimationFrame(paint);
   };
-  read();
-  window.addEventListener('scroll', read, { passive: true });
-  window.addEventListener('resize', read);
-  requestAnimationFrame(tick);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
 }
 
 function boot() {
-  document.querySelector(".site-header .brand")?.addEventListener("click", reloadHome);
+  initPageGlow();
   initHeroLaura();
   initHeroUnbox();
   initProductGesture();
   loopUntil(document.querySelector('.reframe-unbox'), 46);
-  initHeader();
-  initMobileNav();
   initReveal();
   document.querySelectorAll('[data-cross-section]').forEach((s) => initCrossSection(s, s.hasAttribute('data-detail')));
   initDoors();

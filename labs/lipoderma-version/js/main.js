@@ -794,7 +794,8 @@ function initContactForm() {
     if (form.elements.company && form.elements.company.value) return;   // honeypot
     const valid = form.elements.name.value.trim() &&
       /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements.email.value.trim()) &&
-      form.elements.message.value.trim();
+      form.elements.message.value.trim() &&
+      form.querySelector('input[name="role"]:checked');
     if (!valid) { bad.hidden = false; return; }
     ok.hidden = false;
     form.reset();
@@ -854,15 +855,19 @@ function initFacts() {
 }
 
 /* ── boot ───────────────────────────────────────────────── */
-function loopUntil(video, end) {
+function loopUntil(video, end, start = 0) {
   if (!(video instanceof HTMLVideoElement)) return;
-  const rewind = () => {
-    if (video.currentTime < end) return;
-    video.currentTime = 0;
-    if (video.paused) video.play().catch(() => {});
+  const place = () => {
+    const t = video.currentTime;
+    if (t >= end || t < start - 0.05) {
+      video.currentTime = start;
+      if (video.paused) video.play().catch(() => {});
+    }
   };
-  video.addEventListener('timeupdate', rewind);
-  video.addEventListener('ended', rewind);
+  video.addEventListener('loadedmetadata', place);
+  video.addEventListener('timeupdate', place);
+  video.addEventListener('ended', place);
+  if (video.readyState >= 1) place();
 }
 
 function initHeroLaura() {
@@ -950,7 +955,7 @@ function boot() {
   initHeroLaura();
   initHeroUnbox();
   initProductGesture();
-  loopUntil(document.querySelector('.reframe-unbox'), 46);
+  loopUntil(document.querySelector('.reframe-unbox'), 46, 9.8);
   initReveal();
   document.querySelectorAll('[data-cross-section]').forEach((s) => initCrossSection(s, s.hasAttribute('data-detail')));
   initDoors();

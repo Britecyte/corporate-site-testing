@@ -1499,7 +1499,7 @@ section#product .product-meet-cards {
   position: static;
   grid-area: auto;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
   transform: none;
   margin: 0;

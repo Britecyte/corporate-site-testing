@@ -2,59 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script>
+  if (location.search.indexOf("reset=1") !== -1) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    history.replaceState(null, "", location.pathname);
+    scrollTo(0, 0);
+    addEventListener("pageshow", function () { scrollTo(0, 0); });
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Let's talk about the F** word — Lipoderma</title>
-<meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#002b63" />
+<title>Lipoderma — Let's talk about the F** word</title>
+<meta name="description" content="Lipoderma is a human adipose allograft that restores lost support and volume in the face, neck, and hands. Available through a select network of licensed providers." />
+<meta name="theme-color" content="#8fb0ee" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Lipoderma by Britecyte" />
+<meta property="og:title" content="Lipoderma — The fat worth keeping" />
+<meta property="og:description" content="For decades, fat has been something we've been encouraged to lose. But fat also holds the architecture of the face. Lipoderma restores the layer that time takes first." />
+<meta property="og:url" content="https://britecyte.github.io/corporate-site-testing/lipoderma/" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preload" as="font" type="font/woff" href="fonts/BodoniFLF-Roman.woff" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="fonts/fba5a26ea33df6a3-s.p.18rizl4rsrl42.woff2" crossorigin />
 <link rel="icon" href="img/logos/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-<link rel="stylesheet" href="css/site.css?v=20261120m" />
-<link rel="stylesheet" href="css/glass.css?v=20261120m" />
-<link rel="stylesheet" href="css/motion.css?v=20261120m" />
-<link rel="stylesheet" href="css/layout.css?v=20261120m" />
-<link rel="stylesheet" href="css/brief.css?v=20261120m" />
-<link rel="stylesheet" href="css/structure.css?v=20261120m" />
+<link rel="stylesheet" href="css/site.css?v=20261120w" />
+<link rel="stylesheet" href="css/glass.css?v=20261120w" />
+<link rel="stylesheet" href="css/motion.css?v=20261114w" />
+<link rel="stylesheet" href="css/layout.css?v=20261120z" />
+<link rel="stylesheet" href="css/brief.css?v=20261120w" />
+<link rel="stylesheet" href="css/sections.css?v=20261120w" />
+<link rel="stylesheet" href="css/chrome.css?v=20261123f" />
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text summary for assistants" />
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Britecyte, Inc.",
+    "url": "https://britecyte.com",
+    "email": "brighterlives@britecyte.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Frederick",
+      "addressRegion": "MD",
+      "addressCountry": "US"
+    },
+    "sameAs": [
+      "https://www.instagram.com/restorewithlipoderma/",
+      "https://www.youtube.com/@lipoderma"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Lipoderma — The fat worth keeping",
+    "url": "https://britecyte.github.io/corporate-site-testing/lipoderma/",
+    "description": "Lipoderma is a human adipose allograft that restores lost support and volume in the face, neck, and hands.",
+    "about": {
+      "@type": "Thing",
+      "name": "Lipoderma",
+      "description": "Donated human adipose tissue, processed to preserve native structure, placed by licensed physicians in the face, neck, and hands.",
+      "brand": {
+        "@type": "Organization",
+        "name": "Britecyte, Inc."
+      }
+    },
+    "mainEntity": {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What exactly is Lipoderma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lipoderma is a human adipose allograft — donated fat tissue that has been screened, processed to preserve its native structure, and prepared for placement with a cannula or needle. It is used to restore lost support and volume in the face, neck, and hands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this different from filler?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fillers are engineered materials that add volume. Lipoderma is adipose tissue, which is what the face is built from in the first place. The distinction matters because the goal is restoring the layer, not occupying space inside it. Ask your provider which approach fits your face and your goals."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it my own fat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lipoderma is donated human adipose tissue from carefully screened donors, processed in an FDA-registered tissue establishment in accordance with applicable regulations for human tissue products. It is not harvested from your body."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I've lost weight on a GLP-1. Is this for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rapid weight loss can reduce the fat that supports the face, contributing to hollowing, sagging, and changes in contour. That's a structural change, and it's the kind Lipoderma is designed to address. Whether it's right for you is a conversation for your provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lipoderma is made from screened donor tissue and processed in an FDA-registered tissue establishment. As with any aesthetic procedure, your provider will discuss potential risks and determine whether Lipoderma is appropriate for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does it cost, and does insurance cover it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lipoderma is an elective aesthetic product and is self-pay. Pricing is set by your provider based on your individual treatment plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find a provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the provider finder above to search by name, city, state, or ZIP. Every listed practice is licensed and trained on Lipoderma."
+          }
+        }
+      ]
+    }
+  }
+]
+</script>
 </head>
-<body data-page="index.html">
-<div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
+<body data-page="home">
 
-<header class="site-header" id="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Lipoderma home">
-      <span class="brand-logo" role="img" aria-label="Lipoderma"></span>
-    </a>
-    <nav class="header-nav" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="patient.html">For the Fat Curious</a>
-      <a href="provider.html">For the Fat Experts</a>
-      <a href="safety.html">Safety &amp; Standards</a>
-      <a href="faq.html">Fat Facts</a>
-      <a href="receipts.html">The Receipts</a>
-    </nav>
-    <div class="header-actions">
-      <a class="btn" href="patient.html#providers">Find a provider</a>
-      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
+<div class="bg-field" aria-hidden="true"><div class="bg-shift"><i></i><i></i><i></i></div></div>
 
-<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-mobile-nav>
-  <a href="index.html" aria-current="page">Home</a>
-  <a href="patient.html">For the Fat Curious</a>
-  <a href="provider.html">For the Fat Experts</a>
-  <a href="safety.html">Safety &amp; Standards</a>
-  <a href="faq.html">Fat Facts</a>
-  <a href="receipts.html">The Receipts</a>
-  <a href="patient.html#providers">Find a provider</a>
-</nav>
+<script src="js/chrome.js?v=20261122a" data-part="header"></script>
 
 <main id="main">
 
+  <!-- ── Hero ─────────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-visual-frame">
@@ -63,107 +148,354 @@
     </div>
     <button class="hero-sound" type="button" data-hero-sound aria-pressed="false">Sound off</button>
     <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
     <div class="hero-inner hero-main">
       <div>
-        <h1 class="hero-title reveal" id="hero-title">Let's talk about the F** word.</h1>
+        <h1 class="hero-title reveal" id="hero-title">
+          Let's talk about the F** word.
+        </h1>
         <p class="brief-fat" data-fat-reveal>FAT.</p>
 
         <div class="hero-dock">
           <p class="hero-lede reveal">
             We've spent decades talking about how to lose it. Maybe it's time we talked about the fat worth keeping.
           </p>
-          <div class="path-buttons reveal">
-            <a class="btn" href="patient.html">For the fat curious</a>
-            <a class="btn btn--ghost" href="provider.html">For the fat experts</a>
-          </div>
+
+          <form class="hero-find reveal" data-hero-find role="search" aria-label="Find a provider">
+            <div class="hero-find-row">
+              <label class="visually-hidden" for="hero-find-q">City, state, or ZIP</label>
+              <input id="hero-find-q" type="search" name="q" placeholder="City, state, or ZIP" autocomplete="postal-code" />
+              <button class="btn" type="submit">Find a provider</button>
+            </div>
+            <p class="hero-find-sub"><a href="patients.html">Patients</a> · <a href="gallery/">Results</a> · <a href="faq.html">FAQ</a></p>
+          </form>
         </div>
       </div>
+
     </div>
   </section>
 
-  <section class="pg-section pg-section--tall" aria-labelledby="more-title">
-    <div class="wrap pg-statement">
-      <h2 class="statement-title reveal" id="more-title">There's more to fat <span>than losing it.</span></h2>
-      <div class="panel reveal">
-        <p>Fat has been something we've been encouraged to lose, reduce, or eliminate. But fat plays an important role in giving our faces their natural contours, softness, and fullness. As we age and lose facial fat, we can begin to look tired or older than we feel.</p>
+  <section class="section between-videos" id="rethink" data-theme="light" aria-labelledby="rethink-title">
+    <div class="wrap between-grid">
+      <div class="between-copy reveal">
+        <h2 class="display h2" id="rethink-title">There's more to fat than <span class="serif-italic">losing it.</span></h2>
+        <p>Fat has a bit of an image problem. Yet it's one of the very things that gives our faces their natural contours, softness, and fullness. As we lose facial volume with age, those features begin to change, leaving us looking tired, hollow, or older than we feel.</p>
+        <p>For something that does so much for us, it gets a pretty bad rap. Maybe it's time we gave fat a little more credit.</p>
       </div>
+      <figure class="between-ba reveal">
+        <div class="ph" role="img" aria-label="Placeholder: Angie's full-face before and after" style="aspect-ratio:3/2"><span>Angie, full face<small>Before / after TBD</small></span></div>
+        <figcaption>Angie's full face · photo still to come</figcaption>
+      </figure>
     </div>
   </section>
 
+  <section class="section" id="face-time" data-theme="light">
+    <div class="wrap" style="display:grid;gap:1.25rem;max-width:46rem">
+      <h2 class="display h2">Give fat some <span class="serif-italic">face time.</span></h2>
+      <p>Beneath the skin are naturally occurring pockets of fat that give our faces their shape, support, and softness.</p>
+      <p>As we age or lose weight, these fat pads can diminish or shift. Cheeks may become hollow, shadows may deepen beneath the eyes, and we can start to look more tired than we feel.</p>
+      <p>Collagen plays an important role in maintaining skin firmness, and topical products can help improve the appearance of the skin. But neither replaces the underlying fat that's been lost.</p>
+      <p>Looking refreshed is about more than adding volume. More than building collagen. It's about recognizing what's actually been lost. Fat.</p>
+      <div class="ph" role="img" aria-label="Placeholder: facial anatomy" style="aspect-ratio:16/9"><span>Facial anatomy<small>Image TBD</small></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="hands" data-theme="light">
+    <div class="wrap" style="display:grid;gap:1.25rem;max-width:46rem">
+      <h2 class="display h2">A hands-on lesson <span class="serif-italic">in fat.</span></h2>
+      <p>Sometimes, the difference fat makes is easier to see than explain.</p>
+      <div class="ph" role="img" aria-label="Placeholder: Angie's hands, 3 cc in the left hand" style="aspect-ratio:16/9"><span>Angie's hands<small>3 cc total, left hand only</small></span></div>
+      <p>Same person. Two hands. Only one received Lipoderma.</p>
+    </div>
+  </section>
+
+  <section class="section" id="transfer" data-theme="light">
+    <div class="wrap" style="display:grid;gap:1.25rem;max-width:46rem">
+      <h2 class="display h2">Fat isn't new <span class="serif-italic">to aesthetics.</span></h2>
+      <p>Plastic surgeons have been restoring lost facial fat for decades through fat transfer. Take fat from somewhere it's not wanted and put it somewhere it is.</p>
+      <p>Traditionally, that has required harvesting fat through liposuction. Fat transfer remains a valuable option. Not everyone is looking for a surgical procedure.</p>
+      <p>Turns out, getting fat back doesn't have to be such a big production.</p>
+      <div class="ph" role="img" aria-label="Placeholder: fat transfer visual" style="aspect-ratio:16/9"><span>Visual<small>TBD</small></span></div>
+    </div>
+  </section>
+
+  <!-- ── Reframe ──────────────────────────────────────────── -->
   <section class="reframe-film" id="reframe" data-theme="light" aria-labelledby="reframe-title">
     <video class="reframe-unbox" autoplay muted loop playsinline preload="auto" src="https://media.lipoderma.com/videos/oh-yeah-unboxing.mp4"></video>
     <div class="reframe-overlay wrap">
       <h2 class="display h2" id="reframe-title">Meet <span>Lipoderma</span>.</h2>
-      <p class="reframe-ask">What if the answer to lost fat was simply... fat?</p>
-      <p>Lipoderma takes a different approach to natural-looking rejuvenation, using human adipose tissue to restore lost fat where it belongs. Fat for fat.</p>
-      <p>Because sometimes, looking like yourself again isn't about changing something. It's about restoring what was there all along.</p>
-      <p class="restore-mark">Restore What’s Yours™</p>
+      <p>A new approach to looking naturally refreshed. Lipoderma is fat: human adipose tissue used to restore exactly what's missing. And it's the only product that stays true to fat's original design.</p>
+      <p>A ready-to-use human fat allograft made from carefully screened, donated adipose tissue. Unlike traditional fat transfer, it eliminates the need to harvest fat from another area of the body while preserving the natural architecture of fat itself.</p>
+      <p>Once implanted, Lipoderma provides immediate structural support. Over time, your body gradually remodels and replaces the implanted tissue with your own. Turns out, fat has its own glow-up era, too.</p>
+      <p class="hero-find-sub"><a href="#expect">See what to expect</a></p>
+      <div id="product">
+        <h2 class="display h2" id="product-title">Restore What’s <span>Yours</span>.<sup class="tm">™</sup></h2>
+        <ul class="fact-list">
+          <li><span class="num">01</span><p>Fat for fat, put back where it was lost</p></li>
+          <li><span class="num">02</span><p>Ready to use when you are</p></li>
+          <li><span class="num">03</span><p>Native architecture — intact adipocytes and the matrix that holds them</p></li>
+        </ul>
+        <p class="hero-find-sub"><a href="patients.html">Patients</a> · <a href="gallery/">Results</a> · <a href="faq.html">FAQ</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="pg-section pg-section--tall" aria-labelledby="paths-title">
-    <div class="wrap">
-      <h2 class="statement-title statement-title--sm reveal" id="paths-title">Where to <span>next?</span></h2>
-      <div class="path-cards">
-        <a class="path-card panel reveal" href="patient.html">
-          <span class="path-card-kicker">Patients</span>
-          <h3>For the Fat Curious</h3>
-          <p>What changes with time, what Lipoderma is, and what to expect.</p>
-          <span class="arrow-link">Start here <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="path-card panel reveal" href="provider.html">
-          <span class="path-card-kicker">Providers</span>
-          <h3>For the Fat Experts</h3>
-          <p>Your aesthetic toolkit just got a little fatter.</p>
-          <span class="arrow-link">Start here <span aria-hidden="true">→</span></span>
-        </a>
+  <!-- Before/after comparison, kept for a later section. -->
+  <template id="compare-kept">
+    <div class="compare" data-compare data-scroll-compare role="group" aria-label="Before and after, as the layer is restored">
+      <div class="ph compare-before" style="--ar:4 / 5" role="img" aria-label="Image placeholder: Before photo"><span>Before<small>Image TBD</small></span></div>
+      <div class="ph compare-after" style="--ar:4 / 5" role="img" aria-label="Image placeholder: After photo"><span>After<small>Image TBD</small></span></div>
+      <span class="compare-handle" aria-hidden="true"></span>
+      <span class="compare-tag compare-tag--before">Before</span>
+      <span class="compare-tag compare-tag--after">After</span>
+      <input type="range" min="0" max="100" value="10" step="1" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+    </div>
+    <p class="reframe-caption">The comparison moves as you scroll. Drag it to look for yourself.</p>
+  </template>
+
+  <!-- ── Structure: scroll-driven cross-section ───────────── -->
+  <!-- Kept off the page. Move this template’s contents back to restore the 5-step animation. -->
+  <template id="structure-simple-kept">
+  <section class="structure" id="structure" data-theme="light" data-cross-section aria-labelledby="structure-title">
+    <div class="structure-sticky">
+      <div class="structure-inner">
+
+        <div class="structure-stage" aria-hidden="true">
+          <svg viewBox="-40 232 680 322" id="cross-section" role="presentation">
+            <defs>
+              <linearGradient id="cs-band" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fd893c" stop-opacity="0.62"/>
+                <stop offset="55%" stop-color="#fd893c" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#fd893c" stop-opacity="0.12"/>
+              </linearGradient>
+              <linearGradient id="cs-skin" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+                <stop offset="48%" stop-color="#f7f2eb" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+              </linearGradient>
+              <linearGradient id="cs-dermis" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.20"/>
+                <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.05"/>
+              </linearGradient>
+              <clipPath id="cs-clip"><path id="cs-clip-path" d=""/></clipPath>
+            </defs>
+
+            <!-- depth guides -->
+            <g class="cs-guides" stroke="#f7f2eb" stroke-opacity="0.09" fill="none">
+              <path d="M0 250h560M0 340h560M0 430h560M0 520h560"/>
+              <path d="M80 200v340M200 200v340M320 200v340M440 200v340"/>
+            </g>
+
+            <!-- skin: dermis under the surface line -->
+            <path id="cs-dermis-path" d="" fill="url(#cs-dermis)"/>
+            <path id="cs-basement" d="" stroke="#f7f2eb" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+
+            <!-- adipose band -->
+            <path id="cs-band-path" d="" fill="url(#cs-band)"/>
+
+            <!-- adipocyte cells, clipped to band -->
+            <g clip-path="url(#cs-clip)" id="cs-cells" stroke="#ffd2ab" stroke-opacity="0.5" fill="#ffcf9f" fill-opacity="0.10"></g>
+
+            <!-- skin surface -->
+            <path id="cs-skin-path" d="" stroke="url(#cs-skin)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- muscle plane -->
+            <path id="cs-muscle-path" d="" stroke="#f7f2eb" stroke-opacity="0.28" stroke-width="1.2" fill="none" stroke-dasharray="5 6"/>
+
+            <!-- cannula -->
+            <path id="cs-cannula" d="" stroke="#fd893c" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text id="cs-measure-label" x="520" y="200" fill="#f7f2eb" fill-opacity="0.55" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="end">ADIPOSE LAYER</text>
+
+            <!-- timeline label (data-timeline): delete this element to remove it -->
+            <text id="cs-time" data-timeline x="560" y="545" fill="#fd893c" font-size="11" font-weight="600" letter-spacing="1.6" text-anchor="end"></text>
+
+            <g fill="#f7f2eb" font-size="10" font-weight="600" letter-spacing="1.6" fill-opacity="0.34">
+              <text id="cs-skin-label" x="0" y="220">SKIN</text>
+              <text id="cs-muscle-label" x="0" y="446">MUSCLE / FASCIA</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="structure-copy">
+          <h2 class="visually-hidden" id="structure-title">The layer under everything</h2>
+
+          <div class="structure-step is-active" data-step="0">
+            <h3>A face is a stack of layers.<br>One of them does the shaping.</h3>
+            <p>Skin on top. Muscle and bone beneath. Between them, a layer of fat that holds the shape of everything above it.</p>
+          </div>
+
+          <div class="structure-step" data-step="1">
+            <h3>Age and weight loss<br>take that layer first.</h3>
+            <p>As we age and lose facial fat, we can begin to look tired or older than we feel. Over time, whether through aging, weight loss, or other factors, these fat pads can diminish or shift, changing the contours we've come to recognize as our own.</p>
+          </div>
+
+          <div class="structure-step" data-step="2">
+            <h3>Lipoderma is that tissue.<br>Donated and left whole.</h3>
+            <p>Human adipose tissue, processed to remove what the immune system reacts to and nothing else. The fat cells and the structure around them arrive intact.</p>
+          </div>
+
+          <div class="structure-step" data-step="3">
+            <h3>Placed where it was lost.</h3>
+            <p>Through a cannula, into the layer beneath the skin. Volume is there right away because it is real tissue, not a stand-in for it. The skin above has something to rest on again.</p>
+          </div>
+
+          <div class="structure-step" data-step="4">
+            <h3>Then your body takes over.</h3>
+            <p>The body's own cells and new blood vessels move in and gradually replace the donor tissue with tissue that is theirs. The initial fullness settles into a natural contour.</p>
+          </div>
+
+          <div class="structure-meter" aria-hidden="true">
+            <span id="cs-step-label">01 / 05</span>
+            <span class="structure-meter-track"><span class="structure-meter-fill" id="cs-meter"></span></span>
+            <span id="cs-stage-label">Healthy layer</span>
+          </div>
+          <p class="structure-note">Based on Danilkovitch et al., 2026 and Chernoff, 2026.</p>
+        </div>
+
       </div>
+    </div>
+  </section>
+
+  <!-- Detailed variant: refinement + vessels. Decide later whether this ships. -->
+  </template>
+
+
+
+  <section class="section" id="expect" data-theme="light" aria-labelledby="expect-title">
+    <div class="wrap" style="display:grid;gap:1.1rem;max-width:46rem">
+      <h2 class="display h2" id="expect-title">Entering your fat <span class="serif-italic">glow-up era.</span></h2>
+      <p>A little fat can set a lot in motion. From your first appointment to the changes that unfold over the following months, here's what you can expect.</p>
+      <h3 class="display h3">Let's get down to fat.</h3>
+      <p>Your appointment begins with a consultation to identify areas of fat loss, discuss your goals, and build a restoration plan. Lipoderma is implanted in the office. The visit typically takes 30–60 minutes. Your provider may use local anesthesia. You may feel pressure or mild discomfort.</p>
+      <p>No liposuction. No fat harvesting.</p>
+      <div class="ph" role="img" aria-label="Placeholder: patient experience video" style="aspect-ratio:16/9"><span>Appointment video<small>Lipoderma Patient Experience.mov</small></span></div>
+      <h3 class="display h3">The appointment ends. The biology doesn't.</h3>
+      <p>Volume and support are there right away. Over the following months your body remodels the implanted fat and replaces it with your own tissue. Fullness can soften temporarily while that happens.</p>
+      <p>The first 3–6 months are the glow-up era. Your provider may recommend a touch-up then.</p>
+      <div class="ph" role="img" aria-label="Placeholder: patient journey timeline" style="aspect-ratio:16/7"><span>Timeline<small>Visual TBD</small></span></div>
+      <h3 class="display h3">Don't just take our word for it.</h3>
+      <div class="ph" role="img" aria-label="Placeholder: Suzy and Dr. Chernoff" style="aspect-ratio:16/9"><span>Suzy · Dr. Chernoff<small>Takes Time.mov</small></span></div>
+      <h3 class="display h3">A little post-appointment TLC.</h3>
+      <p>Swelling, bruising, or tenderness can show up and usually pass. Downtime is generally minimal. Your provider handles the aftercare.</p>
+      <p class="hero-find-sub"><a href="faq.html">Still fat curious? Explore the FAQs</a></p>
+      <h3 class="display h3">Fat is getting some good PR.</h3>
+      <div class="ph" role="img" aria-label="Placeholder: patient Laura" style="aspect-ratio:16/9"><span>Patient Laura<small>For patients</small></span></div>
+      <div class="ph" role="img" aria-label="Placeholder: happy client" style="aspect-ratio:16/9"><span>Happy client<small>Video TBD</small></span></div>
+      <p>Individual experiences and results may vary.</p>
+      <p>Fat looks good on you. It all starts with a conversation.</p>
+      <p class="hero-find-sub"><a href="#providers">Find a Lipoderma provider</a></p>
+    </div>
+  </section>
+
+  <!-- ── Providers ────────────────────────────────────────── -->
+  <section class="section section--dark" id="providers" data-theme="light" aria-labelledby="providers-title">
+    <div class="wrap">
+      <div class="providers-head">
+        <div class="providers-intro">
+          <h2 class="display h2 reveal" id="providers-title">
+            Find a provider.
+          </h2>
+        </div>
+        <div class="provider-lead reveal">
+          <div class="provider-search">
+            <label class="visually-hidden" for="provider-search">Search providers</label>
+            <input id="provider-search" type="search" placeholder="Provider name, city, state, or ZIP"
+                   autocomplete="off" role="combobox" aria-expanded="false" aria-controls="provider-suggest" data-provider-search />
+            <button type="button" data-provider-locate>Use my location</button>
+          </div>
+          <div class="provider-suggest" id="provider-suggest" role="listbox" data-provider-suggest hidden></div>
+        </div>
+        <p class="provider-status" data-provider-status aria-live="polite"></p>
+      </div>
+
+      <div class="provider-shell reveal">
+        <div class="provider-map" id="provider-map" data-provider-map></div>
+        <div class="provider-list" id="provider-list" data-provider-list></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Safety & standards ───────────────────────────────── -->
+  <!-- ── Closing ──────────────────────────────────────────── -->
+  <section class="closing" id="contact" data-theme="light" aria-labelledby="closing-title">
+    <div class="contact-visual" aria-hidden="true">
+      <div class="ph" role="img" aria-label="Image placeholder: Contact background"><span>Contact image<small>Image TBD</small></span></div>
+    </div>
+    <div class="wrap closing-inner contact-layout">
+      <div class="contact-intro">
+        <h2 class="reveal" id="closing-title">
+          Join The F** Club.<br>
+          <span class="serif-italic" style="color:var(--accent)">Membership has its perks.</span>
+        </h2>
+        <address class="contact-address reveal">
+          <strong>Britecyte, Inc.</strong><br />
+          <span class="addr-place">Frederick, MD</span><br />
+          <a href="mailto:brighterlives@britecyte.com">brighterlives@britecyte.com</a>
+        </address>
+      </div>
+
+      <form class="contact-card reveal" data-contact-form novalidate>
+        <h3>Get in touch.</h3>
+        <fieldset class="contact-role">
+          <legend class="contact-form-label">I am a</legend>
+          <div class="contact-role-options">
+            <label><input type="radio" name="role" value="patient" required /> Patient</label>
+            <label><input type="radio" name="role" value="provider" /> Provider</label>
+          </div>
+        </fieldset>
+        <input type="hidden" name="utm_campaign" data-utm-field="utm_campaign" />
+        <input type="hidden" name="utm_source" data-utm-field="utm_source" />
+        <input type="hidden" name="utm_medium" data-utm-field="utm_medium" />
+        <div class="contact-form-trap" aria-hidden="true">
+          <label for="contact-company">Company</label>
+          <input type="text" id="contact-company" name="company" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="contact-form-split">
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="contact-name">Name</label>
+            <input type="text" id="contact-name" name="name" required class="contact-form-input" autocomplete="name" />
+          </div>
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="contact-email">Email</label>
+            <input type="email" id="contact-email" name="email" required class="contact-form-input" autocomplete="email" />
+          </div>
+        </div>
+        <div class="contact-form-split">
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="contact-location">City, state</label>
+            <input type="text" id="contact-location" name="location" class="contact-form-input" autocomplete="address-level2" placeholder="e.g. Austin, TX" />
+          </div>
+          <div class="contact-form-row">
+            <label class="contact-form-label" for="contact-subject">Subject</label>
+            <select id="contact-subject" name="subject" class="contact-form-input">
+              <option value="product-lipoderma">Product inquiry</option>
+              <option value="provider">Finding a provider</option>
+              <option value="clinical">Clinical / physician</option>
+              <option value="media">Media</option>
+              <option value="partnership">Partnership</option>
+            </select>
+          </div>
+        </div>
+        <div class="contact-form-row">
+          <label class="contact-form-label" for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="2" required class="contact-form-input contact-form-textarea"></textarea>
+        </div>
+        <button type="submit" class="btn">Send message</button>
+        <p class="contact-form-success" data-form-success role="status" hidden>Thank you — we’ll be in touch shortly.</p>
+        <p class="contact-form-error" data-form-error role="alert" hidden>Please choose patient or provider, then add your name, a valid email, and a message.</p>
+      </form>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer" data-theme="light">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="img/logos/lipoderma-logo.svg" width="124" height="30" alt="Lipoderma" />
-        <p class="footer-tagline">Restore what's been lost.<br><span>Not reinvent what's there.</span></p>
-      </div>
-      <div class="footer-col">
-        <h3>Explore</h3>
-        <a href="index.html">Home</a>
-        <a href="patient.html">For the Fat Curious</a>
-        <a href="provider.html">For the Fat Experts</a>
-        <a href="safety.html">Safety &amp; Standards</a>
-        <a href="faq.html">Fat Facts</a>
-        <a href="receipts.html">The Receipts</a>
-      </div>
-      <div class="footer-col">
-        <h3>Britecyte</h3>
-        <a href="https://britecyte.com" target="_blank" rel="noopener">Britecyte</a>
-        <a href="mailto:brighterlives@britecyte.com">Contact</a>
-        <a href="https://www.instagram.com/restorewithlipoderma/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/@lipoderma" target="_blank" rel="noopener">YouTube</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Britecyte, Inc. All rights reserved.</span>
-      <span>Lipoderma® is a registered trademark of Britecyte, Inc. · Frederick, MD</span>
-    </div>
-  </div>
-</footer>
 
-<script type="module" src="js/main.js?v=20261120m"></script>
-<script>
-  const fat = document.querySelector('[data-fat-reveal]');
-  if (fat) {
-    const show = () => fat.classList.add('is-in');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) show();
-    else setTimeout(show, 900);
-  }
-</script>
-<script type="module" src="js/motion.js?v=20261120m"></script>
+<script src="js/chrome.js?v=20261122a" data-part="footer"></script>
+
+<script type="module" src="js/main.js?v=20261123f"></script>
+<script type="module" src="js/motion.js?v=20261120e"></script>
 </body>
 </html>

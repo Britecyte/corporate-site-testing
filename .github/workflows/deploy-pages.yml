@@ -43,11 +43,6 @@ jobs:
 
           rm -f _site/CNAME
 
-          # GitHub Pages root is the Lipoderma version under test.
-          # Source stays in labs/lipoderma-version/; /labs/ keeps the full menu.
-          rsync -a labs/lipoderma-version/ _site/
-          cp labs/index.html _site/labs/index.html
-
           # This fork must never serve the live domains.
           if [ -f CNAME ]; then
             echo "Refusing to publish a CNAME from this preview fork."

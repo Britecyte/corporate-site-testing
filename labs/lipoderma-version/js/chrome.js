@@ -16,14 +16,12 @@
   const root = script.dataset.root || '';
   const page = document.body.dataset.page || 'home';
 
-  const FILES = { home: 'index.html', patients: 'patients.html', work: 'work-with-us.html', safety: 'safety.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
+  const FILES = { home: 'index.html', patients: 'patients.html', safety: 'safety.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
   const NAV = [
     { label: 'Meet Lipoderma', to: 'home', hash: 'reframe' },
     { label: 'Patients', to: 'patients' },
     { label: 'How it works', to: 'patients', hash: 'structure-detail', nav: false },
     { label: 'Results', to: 'gallery' },
-    { label: 'Providers', to: 'home', hash: 'providers', nav: false },
-    { label: 'Work with us', to: 'work' },
     { label: 'Safety', to: 'safety' },
     { label: 'FAQ', to: 'faq' },
     { label: 'Contact', to: 'home', hash: 'contact' },
@@ -32,6 +30,7 @@
     ['Britecyte', 'https://britecyte.com'],
     ['Instagram', 'https://www.instagram.com/restorewithlipoderma/'],
     ['YouTube', 'https://www.youtube.com/@lipoderma'],
+    ['Facebook', 'https://www.facebook.com/profile.php?id=61584636432174'],
   ];
 
   // Same page: a bare #hash, so the jump doesn't reload. Home is "./" rather than index.html.
@@ -78,7 +77,7 @@ ${links}
     <div class="footer-top">
       <div class="footer-brand">
         <img src="${root}img/logos/lipoderma-logo.svg" width="124" height="30" alt="Lipoderma" />
-        <p class="footer-tagline">Restore what's been lost.<br><span>Not reinvent what's there.</span></p>
+        <p class="footer-tagline">Restore what's <span>yours.</span></p>
       </div>
       <div class="footer-cols">
       <div class="footer-col">

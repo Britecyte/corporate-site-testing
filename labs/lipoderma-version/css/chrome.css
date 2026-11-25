@@ -81,8 +81,21 @@ main#main.subpage > section:last-child {
   .header-actions { gap: 0.4rem; }
 }
 
-/* ---------- Footer ---------- */
-.site-footer { padding-block: 1.75rem 1.1rem; }
+/* Footer uses the same frosted glass and cream type as the contact form. */
+.site-footer {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  color: #f6f1ea;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+  border: 0;
+}
+.site-footer .wrap {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding-block: 1.25rem;
+}
 .footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -95,19 +108,22 @@ main#main.subpage > section:last-child {
   gap: 0.65rem;
   align-content: start;
 }
-.footer-brand img { width: 132px; }
+.footer-brand img {
+  width: 228px;
+  height: auto;
+}
 .footer-tagline {
   margin: 0;
-  max-width: 18ch;
+  max-width: none;
   font-family: var(--font-display);
   font-weight: var(--weight-body);
   letter-spacing: var(--track-heading);
-  font-size: var(--type-lede);
-  line-height: var(--lead-subhead);
-  color: #002b63;
+  font-size: clamp(2rem, 3.4vw, 2.85rem);
+  line-height: 1.15;
+  color: #f6f1ea;
   text-wrap: pretty;
 }
-.footer-tagline span { display: block; font-style: italic; color: #fd893c; }
+.footer-tagline span { display: inline; font-style: italic; color: #fd893c; }
 .footer-cols {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr);
@@ -120,27 +136,34 @@ main#main.subpage > section:last-child {
   font-size: var(--type-label);
   font-weight: var(--weight-strong);
   letter-spacing: var(--track-label);
+  color: rgba(246, 241, 234, 0.7);
 }
 .footer-col a {
   padding-block: 0.22rem;
   font-size: var(--type-small);
   line-height: var(--lead-small);
+  color: #f6f1ea;
 }
+.footer-col a:hover { color: #fd893c; }
 .footer-cols .footer-col:first-child {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto repeat(5, auto);
+  grid-template-rows: auto repeat(4, auto);
   grid-auto-flow: column;
   column-gap: 1.25rem;
   align-content: start;
 }
 .footer-cols .footer-col:first-child h3 { grid-column: 1 / -1; grid-row: 1; }
+.footer-cols .footer-col:nth-child(2) {
+  display: block;
+}
+.footer-cols .footer-col:nth-child(2) a { display: block; }
 .footer-bottom {
   padding-top: 0.85rem;
   gap: 0.35rem 1.25rem;
   font-size: var(--type-caption);
   line-height: var(--lead-small);
-  color: rgba(0, 43, 99, 0.72);
+  color: rgba(246, 241, 234, 0.7);
 }
 
 @media (max-width: 52rem) {
@@ -150,10 +173,9 @@ main#main.subpage > section:last-child {
     align-items: center;
     gap: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(0, 43, 99, 0.12);
   }
-  .footer-brand img { width: 108px; flex: none; }
-  .footer-tagline { font-size: var(--type-body); max-width: none; flex: 1; }
+  .footer-brand img { width: 148px; flex: none; }
+  .footer-tagline { font-size: clamp(1.25rem, 4vw, 1.65rem); max-width: none; flex: 1; }
 }
 
 @media (max-width: 36rem) {
@@ -162,29 +184,94 @@ main#main.subpage > section:last-child {
   .footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 
-/* Contact: one form, cream type, a line under each field. */
+/* The jar stays on the contact section. The footer is its own band on the blue field. */
+.contact-stage { background: none; }
+.contact-stage > section#contact {
+  background-color: #001a42;
+  background-image:
+    linear-gradient(110deg, rgba(0, 26, 66, 0.58) 0%, rgba(0, 26, 66, 0.22) 55%, rgba(0, 26, 66, 0.45) 100%),
+    url("../img/product/jar-plate%20copy%202.jpg");
+  background-repeat: no-repeat;
+  background-size: 134vw auto;
+  background-position: -30vw center;
+}
+main#main > section#contact,
+.contact-stage > section#contact {
+  min-height: 0;
+  height: auto;
+  margin-bottom: 0;
+  padding-block: clamp(2rem, 5svh, 3.5rem) clamp(1.25rem, 3svh, 2rem);
+}
 #contact {
   position: relative;
   overflow: hidden;
-  min-height: calc(100svh - 72px);
+  min-height: 0;
   margin-bottom: 0;
-  background-image:
-    linear-gradient(110deg, rgba(0, 26, 66, 0.58) 0%, rgba(0, 26, 66, 0.22) 55%, rgba(0, 26, 66, 0.45) 100%),
-    url("../img/product/jar-plate.jpg");
-  background-repeat: no-repeat;
-  background-size: 125vw auto;
-  background-position: -20vw center;
-  background-attachment: fixed;
-  background-color: #001a42;
 }
 #contact + .site-footer,
-main + .site-footer {
+main + .site-footer,
+.contact-stage > .site-footer {
   margin-top: 0;
 }
-#contact .contact-layout { align-items: start; }
-#contact .serif-italic { white-space: nowrap; }
+.contact-stage > .site-footer {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+}
+#contact .contact-layout {
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) minmax(20rem, 32rem);
+  justify-items: stretch;
+  align-items: start;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+#contact .contact-aside {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+#contact .contact-card { grid-column: 2; grid-row: 1; width: 100%; }
+#contact .contact-address { grid-column: 2; grid-row: 2; }
+#contact .contact-portal {
+  padding: 0.85rem 1.25rem;
+  border: 1px solid rgba(246, 241, 234, 0.75) !important;
+  background: transparent;
+  color: #f6f1ea;
+}
+#contact .contact-portal:hover { background: #fd893c; color: #002b63; border-color: #fd893c !important; }
+@media (max-aspect-ratio: 1/1) {
+  #contact .contact-layout { grid-template-columns: minmax(0, 1fr); }
+  #contact .contact-aside,
+  #contact .contact-card,
+  #contact .contact-address { grid-column: 1; grid-row: auto; }
+  #contact .contact-layout h2.contact-perk { margin-bottom: 1.25rem; font-size: var(--type-h2); max-width: 14ch; }
+}
+#contact .contact-layout h2:not(.contact-perk) {
+  max-width: none;
+  text-wrap: wrap;
+}
+#contact .contact-layout h2.contact-perk {
+  max-width: 12ch;
+  font-size: var(--type-statement);
+}
+#contact .contact-layout h2 br { display: block; }
+#contact .contact-perk {
+  margin: 0;
+  max-width: 12ch;
+  color: #fd893c;
+  font-size: var(--type-statement);
+  line-height: var(--lead-display);
+  text-wrap: balance;
+}
+#contact .contact-perk .serif-italic {
+  display: inline;
+  white-space: normal;
+  font-size: inherit;
+  color: inherit;
+}
 #contact .contact-card,
-#contact .contact-card h3,
+#contact .contact-card-title,
 #contact .contact-form-label,
 #contact .contact-form-input,
 #contact .contact-address strong {
@@ -199,12 +286,55 @@ main + .site-footer {
   gap: 1.15rem;
   padding: clamp(1.25rem, 3vw, 2rem);
 }
-#contact .contact-card h3 {
+#contact .contact-card-title {
+  margin: 0;
+  max-width: none;
+  color: #f6f1ea;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(1.7rem, 3.1vw, 2.35rem);
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.08;
+  text-wrap: wrap;
+}
+#contact .contact-role {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+#contact .contact-role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+#contact .contact-role-options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid rgba(246, 241, 234, 0.7) !important;
+  background: transparent;
+  color: #f6f1ea;
+  font-size: var(--type-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+#contact .contact-role-options label:has(input:checked) {
+  background: #fff;
+  border-color: #fff !important;
+  color: #1c2f55;
+}
+#contact .contact-role-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
 }
 #contact .contact-form-split { gap: 1.15rem 1.5rem; }
 #contact .contact-form-row { gap: 0.3rem; }
@@ -234,7 +364,7 @@ main + .site-footer {
   background-size: 5px 5px, 5px 5px;
   background-repeat: no-repeat;
 }
-#contact .contact-form-textarea { min-height: 7.5rem; }
+#contact .contact-form-textarea { min-height: 4.25rem; }
 #contact .contact-form-input::placeholder { color: rgba(246, 241, 234, 0.45); }
 #contact .contact-form-input:hover {
   border-color: rgba(246, 241, 234, 0.85);
@@ -253,8 +383,8 @@ main + .site-footer {
   text-transform: uppercase;
 }
 #contact .contact-card .btn {
-  width: auto;
-  justify-self: start;
+  width: 100%;
+  justify-self: stretch;
   margin-top: 0.35rem;
   padding: 0.85rem 1.4rem;
   background: #fd893c;
@@ -337,6 +467,7 @@ body[data-page="faq"] #faq {
 }
 #faq .faq-q:hover,
 #faq .faq-link { color: #fd893c; }
+#faq .faq-link { text-decoration: underline; text-underline-offset: 3px; }
 #faq .faq-a p {
   font-family: var(--font-sans);
   font-size: var(--type-small);
@@ -410,12 +541,6 @@ body[data-page="faq"] #faq {
   color: #002b63;
 }
 
-#providers .provider-item .p-name { color: #002b63; }
-#providers .provider-item {
-  padding: 0.65rem 0.95rem;
-  box-shadow: inset 0 -1px 0 rgba(0, 43, 99, 0.14);
-}
-#providers .provider-item:last-child { box-shadow: none; }
 @media (min-aspect-ratio: 1/1) {
   #providers {
     height: auto;
@@ -501,6 +626,15 @@ body[data-page="faq"] #faq {
   max-height: none;
   aspect-ratio: 3 / 2;
 }
+/* Angie full-face: eyes share one line. After is scaled about the midline so the mouth matches. */
+.between-ba .compare .compare-before { object-position: center 57.8%; }
+.between-ba .compare .compare-after {
+  object-position: center 43.4%;
+  transform: scale(1.147);
+  transform-origin: 44.4% 42%;
+  /* Clip is in pre-transform space; keep the wipe edge on --pos after the scale. */
+  clip-path: inset(0 0 0 calc(44.4% + (var(--pos) - 44.4%) / 1.147));
+}
 .between-ba figcaption {
   margin-top: 0.6rem;
   font-size: var(--type-caption);
@@ -511,6 +645,11 @@ body[data-page="faq"] #faq {
   .between-grid { gap: 1.5rem; }
   .between-copy { text-align: center; justify-items: center; }
   .between-ba .compare { aspect-ratio: 4 / 3; }
+  .between-ba .compare .compare-before { object-position: center 62.6%; }
+  .between-ba .compare .compare-after {
+    object-position: center 46.2%;
+    transform-origin: 44.4% 40%;
+  }
   .between-ba figcaption { text-align: center; }
 }
 
@@ -544,8 +683,77 @@ body[data-page="faq"] #faq {
 }
 .ex-links { gap: 0.35rem 0.85rem; }
 
+#contact .contact-address {
+  margin: 0.7rem 0 0;
+  font-style: normal;
+  font-size: var(--type-caption);
+  font-weight: var(--weight-body);
+  line-height: var(--lead-small);
+  letter-spacing: 0;
+  color: #f6f1ea;
+}
+#contact .contact-address strong {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--weight-body);
+  letter-spacing: 0;
+  color: #f6f1ea;
+}
+#contact .contact-address strong::after,
+#contact .contact-address .addr-place::after {
+  content: " \00b7 ";
+  font-weight: var(--weight-body);
+}
+#contact .contact-address a {
+  color: #fff;
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+#contact .contact-address a:hover { color: #fd893c; }
+
 /* No frames. The heavier top edge was the glass highlight. */
 body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .hero *, .contact-form-input)) {
   border: 0 !important;
   outline: 0;
 }
+
+/* The provider list is one frosted panel, same glass as the contact card.
+   Rows are separated by hairlines. No photo behind the list. */
+#providers .provider-shell {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none;
+}
+#providers .provider-list,
+#provider-list {
+  background: var(--glass-fill) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: none;
+  padding: 0;
+}
+#providers article.provider-item,
+#providers .provider-item {
+  margin: 0;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-bottom: 1px solid rgba(246, 241, 234, 0.35) !important;
+  color: #f6f1ea;
+}
+#providers .provider-item:last-child { border-bottom: 0 !important; }
+#providers article.provider-item:hover,
+#providers article.provider-item.is-active,
+#providers .provider-item:hover,
+#providers .provider-item.is-active {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+#providers .provider-item .p-name,
+#providers .provider-item .p-place,
+#providers .provider-item .p-where,
+#providers .provider-item .p-phone {
+  color: #f6f1ea !important;
+}
+
+

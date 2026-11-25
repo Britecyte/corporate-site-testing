@@ -205,6 +205,8 @@
 
 /* Comparison: the full table on wide screens, one product at a time on narrow ones. */
 .pt-compare-table { display: grid; gap: clamp(1.25rem, 3svh, 2rem); }
+.pt-compare-table[hidden],
+.pt-journey[hidden] { display: none; }
 .pt-table > .pt-h { margin: 0 0 1rem; }
 .pt-table table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--type-small); line-height: var(--lead-small); }
 .pt-table th, .pt-table td { padding: 0.85rem 0.8rem; text-align: left; vertical-align: top; border: 0; background: transparent; }

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Outcomes — Lipoderma</title>
+<meta name="description" content="Before and after documentation from licensed providers placing Lipoderma." />
+<meta name="theme-color" content="#14110f" />
+<link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-serif.woff2" crossorigin />
+<link rel="icon" href="../img/logos/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../css/site.css?v=20261120w" />
+<link rel="stylesheet" href="../css/pages.css?v=20261120w" />
+<link rel="stylesheet" href="../css/glass.css?v=20261120w" />
+<link rel="stylesheet" href="../css/motion.css?v=20261114w" />
+<link rel="stylesheet" href="../css/chrome.css?v=20261122v" />
+</head>
+<body data-page="gallery">
+
+<div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<script src="../js/chrome.js?v=20261122a" data-root="../" data-part="header"></script>
+
+<main id="main">
+
+  <section class="page-head" data-theme="light" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <h1 class="page-title" id="gallery-title">
+        The result should<br>look like <em>the person.</em>
+      </h1>
+      <p class="page-lede">
+        Documented outcomes from licensed providers placing Lipoderma. Drag any image to
+        compare. Every case is photographed in the same light, by the treating physician.
+      </p>
+
+      <div class="filter-rail" role="tablist" aria-label="Filter by region" data-filters></div>
+    </div>
+  </section>
+
+  <section class="section section--bone" data-theme="light" aria-label="Case gallery">
+    <div class="wrap">
+      <div class="cases" data-cases></div>
+    </div>
+  </section>
+
+  <section class="closing" data-theme="light">
+    <div class="wrap closing-inner">
+      <h2>Results start with<br><span class="serif-italic" style="color:var(--flame)">a conversation.</span></h2>
+      <p>Find a provider who can tell you what's realistic for your face — and what isn't.</p>
+      <div class="closing-actions">
+        <a class="btn" href="../#providers">Find a provider</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../js/chrome.js?v=20261122a" data-root="../" data-part="footer"></script>
+
+<div class="lightbox" data-lightbox aria-hidden="true" role="dialog" aria-modal="true" aria-label="Case comparison">
+  <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="lightbox-figure">
+    <div class="compare" data-lightbox-compare>
+      <img class="compare-before" data-lb-before src="" alt="Before photo" />
+      <img class="compare-after" data-lb-after src="" alt="After photo" />
+      <span class="compare-handle" aria-hidden="true"></span>
+      <span class="compare-tag compare-tag--before">Before</span>
+      <span class="compare-tag compare-tag--after">After</span>
+      <input type="range" min="0" max="100" value="50" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+    </div>
+    <div class="lightbox-meta">
+      <strong data-lb-title></strong>
+      <span data-lb-credit></span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="../js/gallery.js?v=20261121b"></script>
+<script type="module" src="../js/motion.js?v=20261104b"></script>
+</body>
+</html>
