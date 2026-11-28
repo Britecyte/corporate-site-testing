@@ -1,6 +1,52 @@
 {
   "categories": [
     {
+      "id": "full-face",
+      "label": "Full face",
+      "desc": "Full-face volume after time or weight change.",
+      "examples": [
+        {
+          "slug": "loren-12mo",
+          "image": "images/gallery/loren-sheet.jpg",
+          "caption": "Loren · before and 12 months"
+        },
+        {
+          "slug": "angie-full-face",
+          "before": "images/gallery/angie-full-face-before.jpg",
+          "after": "images/gallery/angie-full-face-after.jpg"
+        },
+        {
+          "slug": "manu-6mo",
+          "image": "images/gallery/manu-6mo.jpg",
+          "caption": "Manu · 6 months"
+        }
+      ]
+    },
+    {
+      "id": "under-eyes",
+      "label": "Under-eyes",
+      "desc": "Under-eye hollowing that can make a face look tired or drawn.",
+      "quizInterest": "Facial volume",
+      "examples": [
+        {
+          "slug": "under-eyes-ptak",
+          "title": "Under-eye volume, twelve months on.",
+          "story": "A rested look through the under-eye, without changing the face.",
+          "before": "images/gallery/under-eyes-ptak-before.jpg",
+          "after": "images/gallery/under-eyes-ptak-after.jpg",
+          "courtesy": "Jeffrey Ptak, MD"
+        },
+        {
+          "slug": "under-eyes-woodby",
+          "title": "A softer frame, nothing frozen.",
+          "story": "Under-eye hollowing eased for a balanced, rested look.",
+          "before": "images/gallery/case-02-temples-woodby-before.png",
+          "after": "images/gallery/case-02-temples-woodby-after.png",
+          "courtesy": "Carrie Woodby, NP"
+        }
+      ]
+    },
+    {
       "id": "midface",
       "label": "Midface",
       "desc": "Cheek and midface support—volume and surface, after weight change or time.",
@@ -41,64 +87,6 @@
       ]
     },
     {
-      "id": "under-eyes",
-      "label": "Under-eyes",
-      "desc": "Under-eye hollowing that can make a face look tired or drawn.",
-      "quizInterest": "Facial volume",
-      "examples": [
-        {
-          "slug": "under-eyes-woodby",
-          "title": "A softer frame, nothing frozen.",
-          "story": "Under-eye hollowing eased for a balanced, rested look.",
-          "before": "images/gallery/case-02-temples-woodby-before.png",
-          "after": "images/gallery/case-02-temples-woodby-after.png",
-          "courtesy": "Carrie Woodby, NP"
-        }
-      ]
-    },
-    {
-      "id": "hands",
-      "label": "Hands",
-      "desc": "Lost cushion and visible structure across the back of the hand.",
-      "quizInterest": "Hands",
-      "examples": [
-        {
-          "slug": "hands-woodby",
-          "title": "Cushion restored, structure softened.",
-          "story": "Veins and tendons less prominent across the back of the hand.",
-          "before": "images/gallery/case-06-hands-woodby-before.png",
-          "after": "images/gallery/case-06-hands-woodby-after.png",
-          "courtesy": "Carrie Woodby, NP"
-        },
-        {
-          "slug": "hands-beccio-ring",
-          "title": "The cushion she had a decade ago.",
-          "story": "Hands look softer without losing their character.",
-          "before": "images/gallery/case-07-hands-beccio-ring-before.png",
-          "after": "images/gallery/case-07-hands-beccio-ring-after.png",
-          "courtesy": "Michelle Beccio, FNP-BC"
-        }
-      ]
-    },
-    {
-      "id": "hips",
-      "label": "Hips",
-      "desc": "Hip and buttock contour after fat loss or change in weight.",
-      "quizInterest": "Body contour",
-      "examples": [
-        {
-          "slug": "hips-contour",
-          "title": "Smoother where it shows.",
-          "story": "Hip contour restored with natural volume at three months.",
-          "before": "images/gallery/case-17-hips-before.png",
-          "after": "images/gallery/case-17-hips-after.png",
-          "courtesy": "Dr. Rian A. Maercks, MD",
-          "objectPosition": "50% 34%",
-          "photoScale": 1.28
-        }
-      ]
-    },
-    {
       "id": "jawline",
       "label": "Jawline",
       "desc": "Lower-face support lost to aging or weight change.",
@@ -119,6 +107,40 @@
           "before": "images/gallery/case-05-jawline-fearmonti-male-before.png",
           "after": "images/gallery/case-05-jawline-fearmonti-male-after.png",
           "courtesy": "Dr. Regina Fearmonti"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "label": "Hands",
+      "desc": "Lost cushion and visible structure across the back of the hand.",
+      "quizInterest": "Hands",
+      "examples": [
+        {
+          "slug": "hands-2mo",
+          "image": "images/gallery/hands-2mo-pair.jpg",
+          "caption": "Hands · before and 2 months"
+        },
+        {
+          "slug": "hands-12mo",
+          "image": "images/gallery/hands-12mo-after.jpg",
+          "caption": "Hands · 12 months"
+        },
+        {
+          "slug": "hands-woodby",
+          "title": "Cushion restored, structure softened.",
+          "story": "Veins and tendons less prominent across the back of the hand.",
+          "before": "images/gallery/case-06-hands-woodby-before.png",
+          "after": "images/gallery/case-06-hands-woodby-after.png",
+          "courtesy": "Carrie Woodby, NP"
+        },
+        {
+          "slug": "hands-beccio-ring",
+          "title": "The cushion she had a decade ago.",
+          "story": "Hands look softer without losing their character.",
+          "before": "images/gallery/case-07-hands-beccio-ring-before.png",
+          "after": "images/gallery/case-07-hands-beccio-ring-after.png",
+          "courtesy": "Michelle Beccio, FNP-BC"
         }
       ]
     }

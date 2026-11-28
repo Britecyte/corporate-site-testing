@@ -30,7 +30,7 @@
     ['Britecyte', 'https://britecyte.com'],
     ['Instagram', 'https://www.instagram.com/restorewithlipoderma/'],
     ['YouTube', 'https://www.youtube.com/@lipoderma'],
-    ['Facebook', 'https://www.facebook.com/profile.php?id=61584636432174'],
+    ['Facebook', 'https://www.facebook.com/LipodermaRestoreWhatsYours/'],
   ];
 
   // Same page: a bare #hash, so the jump doesn't reload. Home is "./" rather than index.html.

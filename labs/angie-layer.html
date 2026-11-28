@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Angie and the layer — lab</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="lipoderma-version/css/site.css?v=20261120w" />
+<link rel="stylesheet" href="lipoderma-version/css/layout.css?v=20261120w" />
+<style>
+  :root { --site-header-h: 3.15rem; --lab-bar: 3.15rem; }
+  .lab-bar {
+    position: fixed;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--lab-bar);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    background: rgba(8, 16, 32, 0.92);
+    border-bottom: 1px solid rgba(247, 242, 235, 0.12);
+  }
+  .lab-bar a {
+    color: rgba(247, 242, 235, 0.7);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+  .lab-bar a:hover { color: #fd893c; }
+  .lab-switch { display: flex; gap: 0.35rem; margin-left: auto; }
+  .lab-switch button {
+    border: 1px solid rgba(247, 242, 235, 0.22);
+    background: transparent;
+    color: #f6f1ea;
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.55rem;
+    cursor: pointer;
+  }
+  .lab-switch button[aria-pressed="true"] {
+    background: #fd893c;
+    border-color: #fd893c;
+    color: #002b63;
+  }
+  .angie-lab .structure-sticky { align-items: center; }
+  .angie-lab .structure-inner {
+    height: auto;
+    align-items: center;
+    align-content: center;
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+    grid-template-areas:
+      "face stage"
+      "face copy";
+    gap: 0.35rem 2.25rem;
+  }
+  .angie-face { grid-area: face; align-self: center; }
+  .angie-lab .structure-stage { grid-area: stage; order: 0; align-self: end; }
+  .angie-lab .structure-copy {
+    grid-area: copy;
+    order: 0;
+    min-height: 0;
+    align-self: start;
+  }
+  .angie-face {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 68svh;
+    overflow: hidden;
+    background: #10141c;
+  }
+  .face-stack {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .face-after { position: absolute; inset: 0; opacity: var(--after, 1); }
+  .angie-face img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .angie-face .compare-before { object-position: center 57.8%; }
+  .angie-face .compare-after {
+    object-position: center 43.4%;
+    transform: scale(1.147);
+    transform-origin: 44.4% 42%;
+    opacity: 1;
+    clip-path: none;
+  }
+  .angie-face figcaption {
+    position: absolute;
+    z-index: 2;
+    left: 0.85rem;
+    bottom: 0.75rem;
+    margin: 0;
+    color: #f6f1ea;
+    font-size: 0.78rem;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  }
+  .angie-lab[data-meld="wipe"] .face-after {
+    opacity: 1;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--pos, 100%) - 8%), transparent calc(var(--pos, 100%) + 6%));
+    mask-image: linear-gradient(90deg, #000 calc(var(--pos, 100%) - 8%), transparent calc(var(--pos, 100%) + 6%));
+  }
+  .angie-lab[data-meld="cheek"] .face-after {
+    -webkit-mask-image:
+      radial-gradient(ellipse 22% 18% at 34% 58%, #000 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 64% 58%, #000 30%, transparent 72%);
+    mask-image:
+      radial-gradient(ellipse 22% 18% at 34% 58%, #000 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 64% 58%, #000 30%, transparent 72%);
+  }
+  .angie-lab[data-meld="spots"] .face-after {
+    opacity: 1;
+    -webkit-mask-image:
+      radial-gradient(ellipse 14% 8% at 40% 50%, rgba(0,0,0,var(--eye)) 30%, transparent 72%),
+      radial-gradient(ellipse 11% 7% at 55% 50%, rgba(0,0,0,var(--eye)) 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 34% 58%, rgba(0,0,0,var(--cheek)) 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 64% 58%, rgba(0,0,0,var(--cheek)) 30%, transparent 72%),
+      radial-gradient(ellipse 10% 11% at 44% 68%, rgba(0,0,0,var(--fold)) 30%, transparent 72%),
+      radial-gradient(ellipse 10% 11% at 56% 68%, rgba(0,0,0,var(--fold)) 30%, transparent 72%),
+      radial-gradient(ellipse 14% 8% at 38% 76%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%),
+      radial-gradient(ellipse 14% 8% at 60% 76%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%),
+      radial-gradient(ellipse 12% 7% at 49% 79%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%);
+    mask-image:
+      radial-gradient(ellipse 14% 8% at 40% 50%, rgba(0,0,0,var(--eye)) 30%, transparent 72%),
+      radial-gradient(ellipse 11% 7% at 55% 50%, rgba(0,0,0,var(--eye)) 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 34% 58%, rgba(0,0,0,var(--cheek)) 30%, transparent 72%),
+      radial-gradient(ellipse 22% 18% at 64% 58%, rgba(0,0,0,var(--cheek)) 30%, transparent 72%),
+      radial-gradient(ellipse 10% 11% at 44% 68%, rgba(0,0,0,var(--fold)) 30%, transparent 72%),
+      radial-gradient(ellipse 10% 11% at 56% 68%, rgba(0,0,0,var(--fold)) 30%, transparent 72%),
+      radial-gradient(ellipse 14% 8% at 38% 76%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%),
+      radial-gradient(ellipse 14% 8% at 60% 76%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%),
+      radial-gradient(ellipse 12% 7% at 49% 79%, rgba(0,0,0,var(--jaw)) 30%, transparent 72%);
+  }
+  .angie-lab[data-meld="overlay"] .face-stack { -webkit-mask-image: none; mask-image: none; }
+  .angie-lab[data-meld="overlay"] .angie-face {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    margin: auto;
+    width: min(100%, 120vh);
+    max-height: 78svh;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+  .angie-lab[data-meld="overlay"] .structure-inner {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 100%;
+  }
+  .angie-lab[data-meld="overlay"] .structure-stage {
+    position: absolute;
+    left: 4vw;
+    bottom: 5svh;
+    width: min(40vw, 30rem);
+  }
+  .angie-lab[data-meld="overlay"] .structure-stage svg {
+    max-height: 28svh;
+    background: none;
+    -webkit-mask-image: radial-gradient(ellipse 88% 76% at 50% 58%, #000 36%, transparent 78%);
+    mask-image: radial-gradient(ellipse 88% 76% at 50% 58%, #000 36%, transparent 78%);
+  }
+  .angie-lab[data-meld="overlay"] .structure-copy {
+    position: absolute;
+    right: 6vw;
+    top: 14svh;
+    width: min(26rem, 32vw);
+  }
+  .angie-lab[data-meld="overlay"] .structure-step h3,
+  .angie-lab[data-meld="overlay"] .structure-step p {
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+  }
+  .angie-lab .structure-stage svg { max-height: 28svh; }
+  .angie-lab .cs-guides { stroke-opacity: 0.04; }
+  .angie-lab .structure-step h3 { margin-top: 0; font-size: clamp(1.55rem, 2.4vw, 2.15rem); }
+  .angie-lab .structure-step p { margin-top: 0.7rem; max-width: 36ch; }
+  .angie-lab .structure-meter { margin-top: 1.1rem; }
+  @media (max-aspect-ratio: 1/1) {
+    .angie-lab .structure-inner {
+      grid-template-columns: 1fr;
+      grid-template-areas: "face" "stage" "copy";
+    }
+    .angie-face { max-height: 46svh; }
+    .angie-lab[data-meld="overlay"] .structure-copy { position: absolute; right: 1rem; left: 1rem; top: auto; bottom: 1rem; width: auto; }
+    .angie-lab[data-meld="overlay"] .structure-stage { width: min(70vw, 22rem); left: 1rem; bottom: 7.5rem; }
+    .lab-switch button { padding: 0.3rem 0.4rem; }
+  }
+</style>
+</head>
+<body>
+<div class="lab-bar">
+  <a href="./">Labs</a>
+  <div class="lab-switch" role="group" aria-label="Face treatments">
+    <button type="button" data-meld="dissolve" aria-pressed="true">Dissolve</button>
+    <button type="button" data-meld="wipe" aria-pressed="false">Cannula wipe</button>
+    <button type="button" data-meld="cheek" aria-pressed="false">Cheeks</button>
+    <button type="button" data-meld="spots" aria-pressed="false">Spots</button>
+    <button type="button" data-meld="overlay" aria-pressed="false">On the face</button>
+  </div>
+</div>
+
+<section class="structure angie-lab" id="structure" data-theme="light" data-cross-section data-meld="dissolve" aria-labelledby="structure-title">
+  <div class="structure-sticky">
+    <div class="structure-inner">
+      <figure class="angie-face">
+        <span class="face-stack">
+          <img class="compare-before" src="lipoderma-version/images/gallery/angie-full-face-before.jpg" alt="Angie before Lipoderma, full face" />
+          <span class="face-after">
+            <img class="compare-after" src="lipoderma-version/images/gallery/angie-full-face-after.jpg" alt="Angie after Lipoderma, full face" />
+          </span>
+        </span>
+        <figcaption data-face-caption>Angie, full</figcaption>
+      </figure>
+
+      <div class="structure-stage" aria-hidden="true">
+        <svg viewBox="-40 232 680 322" id="cross-section" role="presentation">
+          <defs>
+            <linearGradient id="cs-band" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fd893c" stop-opacity="0.62"/>
+              <stop offset="55%" stop-color="#fd893c" stop-opacity="0.30"/>
+              <stop offset="100%" stop-color="#fd893c" stop-opacity="0.12"/>
+            </linearGradient>
+            <linearGradient id="cs-skin" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+              <stop offset="48%" stop-color="#f7f2eb" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+            </linearGradient>
+            <linearGradient id="cs-dermis" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.05"/>
+            </linearGradient>
+            <clipPath id="cs-clip"><path id="cs-clip-path" d=""/></clipPath>
+          </defs>
+          <g class="cs-guides" stroke="#f7f2eb" stroke-opacity="0.09" fill="none">
+            <path d="M0 250h560M0 340h560M0 430h560M0 520h560"/>
+            <path d="M80 200v340M200 200v340M320 200v340M440 200v340"/>
+          </g>
+          <path id="cs-dermis-path" d="" fill="url(#cs-dermis)"/>
+          <path id="cs-basement" d="" stroke="#f7f2eb" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+          <path id="cs-band-path" d="" fill="url(#cs-band)"/>
+          <g clip-path="url(#cs-clip)" id="cs-cells" stroke="#ffd2ab" stroke-opacity="0.5" fill="#ffcf9f" fill-opacity="0.10"></g>
+          <path id="cs-skin-path" d="" stroke="url(#cs-skin)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path id="cs-muscle-path" d="" stroke="#f7f2eb" stroke-opacity="0.28" stroke-width="1.2" fill="none" stroke-dasharray="5 6"/>
+          <path id="cs-cannula" d="" stroke="#fd893c" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <text id="cs-measure-label" x="520" y="200" fill="#f7f2eb" fill-opacity="0.55" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="end">ADIPOSE LAYER</text>
+          <text id="cs-time" data-timeline x="560" y="545" fill="#fd893c" font-size="11" font-weight="600" letter-spacing="1.6" text-anchor="end"></text>
+          <g fill="#f7f2eb" font-size="10" font-weight="600" letter-spacing="1.6" fill-opacity="0.34">
+            <text id="cs-skin-label" x="0" y="220">SKIN</text>
+            <text id="cs-muscle-label" x="0" y="446">MUSCLE / FASCIA</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="structure-copy">
+        <h2 class="visually-hidden" id="structure-title">The layer under everything</h2>
+        <div class="structure-step is-active" data-step="0">
+          <h3>A face is a stack of layers.<br>One of them does the shaping.</h3>
+          <p>Skin on top. Muscle and bone beneath. Between them, a layer of fat that holds the shape of everything above it.</p>
+        </div>
+        <div class="structure-step" data-step="1">
+          <h3>Age and weight loss<br>take that layer first.</h3>
+          <p>As the layer thins, the same face reads hollow. This is Angie before, lined up to the same eyes and mouth.</p>
+        </div>
+        <div class="structure-step" data-step="2">
+          <h3>Lipoderma is that tissue.<br>Donated and left whole.</h3>
+          <p>Human adipose tissue, processed to remove what the immune system reacts to and nothing else. The fat cells and the structure around them arrive intact.</p>
+        </div>
+        <div class="structure-step" data-step="3">
+          <h3>Placed where it was lost.</h3>
+          <p>The photo fills back in with the layer. Volume is there right away because it is real tissue, not a stand-in for it.</p>
+        </div>
+        <div class="structure-step" data-step="4">
+          <h3>Then your body takes over.</h3>
+          <p>The after photo holds. The initial fullness settles into a natural contour.</p>
+        </div>
+        <div class="structure-meter" aria-hidden="true">
+          <span id="cs-step-label">01 / 05</span>
+          <span class="structure-meter-track"><span class="structure-meter-fill" id="cs-meter"></span></span>
+          <span id="cs-stage-label">Healthy layer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="lipoderma-version/js/main.js?v=20261122b"></script>
+<script>
+(function () {
+  const section = document.querySelector(".angie-lab");
+  const face = section.querySelector(".angie-face");
+  const caption = section.querySelector("[data-face-caption]");
+  const spots = [
+    { key: "eye", name: "under the eyes" },
+    { key: "cheek", name: "cheeks" },
+    { key: "fold", name: "around the mouth" },
+    { key: "jaw", name: "jawline" }
+  ];
+  const buttons = [...document.querySelectorAll("[data-meld]")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const smooth = (v) => v * v * (3 - 2 * v);
+
+  const progress = () => {
+    const rect = section.getBoundingClientRect();
+    const total = section.offsetHeight - window.innerHeight;
+    if (total <= 0) return 1;
+    return Math.min(1, Math.max(0, -rect.top / total));
+  };
+
+  const amounts = (p) => {
+    const loss = smooth(seg(p, 0.12, 0.34));
+    const tip = seg(p, 0.42, 0.66);
+    const after = p < 0.12 ? 1 : p < 0.42 ? 1 - loss : p < 0.66 ? tip : 1;
+    const wipe = p < 0.12 ? 100 : p < 0.34 ? (1 - loss) * 100 : p < 0.42 ? 0 : p < 0.66 ? tip * 100 : 100;
+    return { after, wipe };
+  };
+
+  const spotLevel = (p, i) => {
+    const n = spots.length;
+    const loss0 = 0.08 + (i / n) * 0.30;
+    const loss1 = loss0 + 0.30 / n;
+    const fill0 = 0.44 + (i / n) * 0.48;
+    const fill1 = fill0 + 0.48 / n;
+    if (p < fill0) return 1 - smooth(seg(p, loss0, loss1));
+    return smooth(seg(p, fill0, fill1));
+  };
+
+  const paint = () => {
+    const p = reduced ? 1 : progress();
+    const { after, wipe } = amounts(p);
+    face.style.setProperty("--after", String(after));
+    face.style.setProperty("--pos", wipe.toFixed(2) + "%");
+    let active = null;
+    let nearest = 1;
+    spots.forEach((spot, i) => {
+      const level = reduced ? 1 : spotLevel(p, i);
+      face.style.setProperty("--" + spot.key, level.toFixed(3));
+      const dist = Math.abs(level - 0.5);
+      if (level > 0.05 && level < 0.95 && dist < nearest) {
+        nearest = dist;
+        active = spot;
+      }
+    });
+    const spotsMode = section.dataset.meld === "spots";
+    if (spotsMode && active) {
+      caption.textContent = "Angie, " + active.name;
+    } else if (spotsMode) {
+      caption.textContent = p >= 0.92 ? "Angie, restored" : p > 0.38 ? "Angie, before" : "Angie, full";
+    } else if (section.dataset.meld === "cheek") {
+      caption.textContent = "Angie, cheeks";
+    } else {
+      const label = p >= 0.8 ? "restored" : p >= 0.38 ? "placing" : p >= 0.12 ? "thinning" : "full";
+      caption.textContent = "Angie, " + label;
+    }
+  };
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      section.dataset.meld = btn.dataset.meld;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      paint();
+    });
+  });
+
+  window.addEventListener("scroll", paint, { passive: true });
+  window.addEventListener("resize", paint);
+  paint();
+})();
+</script>
+</body>
+</html>

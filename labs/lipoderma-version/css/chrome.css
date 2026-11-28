@@ -756,4 +756,93 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
   color: #f6f1ea !important;
 }
 
+@media (min-width: 60rem) {
+  .sf-sites:has(> .sf-site:only-child) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.between-copy .h3 {
+  margin: 0.75rem 0 0;
+  color: #f6f1ea;
+}
+.lesson-photo {
+  margin: 0;
+}
+.lesson-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+.lesson-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--type-caption);
+  color: rgba(246, 241, 234, 0.72);
+}
+@media (min-aspect-ratio: 1/1) {
+  .lesson-photo { position: sticky; top: 5.5rem; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .lesson-photo figcaption { text-align: center; }
+}
+
+.expect { padding-block: clamp(3rem, 8svh, 5.5rem); }
+.expect-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.expect-steps {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.expect-steps h3 {
+  margin: 0 0 0.45rem;
+  color: #f6f1ea;
+}
+.expect-steps p {
+  margin: 0;
+  max-width: 42ch;
+  font-size: var(--type-md);
+  line-height: var(--lead-body);
+  color: rgba(246, 241, 234, 0.86);
+}
+.expect-steps figure { margin: 0; }
+.expect-steps img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 7rem;
+  display: block;
+}
+.expect-steps figcaption {
+  margin-top: 0.4rem;
+  font-size: var(--type-caption);
+  color: rgba(246, 241, 234, 0.72);
+}
+@media (min-aspect-ratio: 1/1) {
+  .expect-steps { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .expect-steps > article { grid-column: span 4; }
+  .expect-steps > figure { grid-column: span 3; }
+}
+.expect-films {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.expect-films video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #001a42;
+}
+@media (min-aspect-ratio: 1/1) {
+  .expect-films { grid-template-columns: 1fr 1fr; }
+}
+.expect-note {
+  margin: 0;
+  font-size: var(--type-caption);
+  color: rgba(246, 241, 234, 0.86);
+}
+.expect-note a { color: #fff; font-weight: var(--weight-strong); }
+.expect-note a:hover { color: #fd893c; }
+
 
