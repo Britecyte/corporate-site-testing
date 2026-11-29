@@ -1,6 +1,6 @@
 /**
  * Provider directory: map + list against data/providers.json.
- * Leaflet is self-hosted from vendor/leaflet.
+ * The map is Google Maps. The key is read from maps-key.js, which is gitignored.
  *
  * Hybrid of the live site's search and the testing build's presentation:
  *   - live: place search (ZIP via Zippopotam, cities/states via Nominatim), provider-name
@@ -12,24 +12,86 @@
  * so the testing site never writes into the live site's numbers.
  */
 
-const LEAFLET_JS = new URL('../vendor/leaflet/leaflet.js', import.meta.url).href;
 const DATA_URL = new URL('../data/providers.json', import.meta.url).href;
+
+let keyPromise;
+function mapsKey() {
+  if (!keyPromise) {
+    keyPromise = import('./maps-key.js')
+      .then((mod) => String(mod.GOOGLE_MAPS_KEY || '').trim())
+      .catch(() => '');
+  }
+  return keyPromise;
+}
 
 const ANALYTICS_ENDPOINT = window.LIPODERMA_PROVIDER_ANALYTICS_ENDPOINT || '';
 
-let leafletPromise = null;
-function loadLeaflet() {
-  if (window.L) return Promise.resolve(window.L);
-  if (leafletPromise) return leafletPromise;
-  leafletPromise = new Promise((resolve, reject) => {
+let mapsPromise = null;
+async function loadGoogleMaps() {
+  if (window.google?.maps?.Map) return window.google.maps;
+  const key = await mapsKey();
+  if (!key) throw new Error('google-maps');
+  if (mapsPromise) return mapsPromise;
+  mapsPromise = new Promise((resolve, reject) => {
+    const cb = `__lipodermaMaps_${Date.now()}`;
+    window[cb] = () => {
+      delete window[cb];
+      if (window.google?.maps?.Map) resolve(window.google.maps);
+      else reject(new Error('google-maps'));
+    };
     const s = document.createElement('script');
-    s.src = LEAFLET_JS;
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&callback=${cb}`;
     s.async = true;
-    s.onload = () => resolve(window.L);
-    s.onerror = () => reject(new Error('leaflet'));
+    s.onerror = () => {
+      delete window[cb];
+      reject(new Error('google-maps'));
+    };
     document.head.appendChild(s);
   });
-  return leafletPromise;
+  return mapsPromise;
+}
+
+// HTML pin so the teardrop in glass.css stays the marker. Google's default pin does not.
+function Pin(maps, position, onClick) {
+  this.position = new maps.LatLng(position.lat, position.lng);
+  this.onClick = onClick;
+  this.div = null;
+  maps.OverlayView.call(this);
+}
+function installPin(maps) {
+  Pin.prototype = Object.create(maps.OverlayView.prototype);
+  Pin.prototype.constructor = Pin;
+  Pin.prototype.onAdd = function onAdd() {
+    const div = document.createElement('button');
+    div.type = 'button';
+    div.className = 'ld-marker';
+    div.style.position = 'absolute';
+    div.style.cursor = 'pointer';
+    div.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      this.onClick();
+    });
+    this.div = div;
+    this.getPanes().overlayMouseTarget.appendChild(div);
+  };
+  Pin.prototype.draw = function draw() {
+    const projection = this.getProjection();
+    if (!projection || !this.div) return;
+    const point = projection.fromLatLngToDivPixel(this.position);
+    if (!point) return;
+    this.div.style.left = `${point.x}px`;
+    this.div.style.top = `${point.y - 24}px`;
+  };
+  Pin.prototype.onRemove = function onRemove() {
+    this.div?.remove();
+    this.div = null;
+  };
+  Pin.prototype.setActive = function setActive(on) {
+    if (!this.div) return;
+    this.div.classList.toggle('is-active', on);
+    this.div.style.zIndex = on ? '2' : '1';
+  };
 }
 
 function escapeHtml(value) {
@@ -206,19 +268,9 @@ export async function initProviders() {
   }
 
   /* ── map ─────────────────────────────────────────────────── */
-  function icon(L, active) {
-    return L.divIcon({
-      className: '',
-      html: `<span class="ld-marker${active ? ' is-active' : ''}"></span>`,
-      iconSize: [24, 24],
-      iconAnchor: [0, 24],   // pin tip = bottom-left corner of the box
-    });
-  }
-
   function refreshMarkers() {
-    const L = window.L;
-    if (!map || !L) return;
-    markers.forEach((m, id) => m.setIcon(icon(L, id === state.active)));
+    if (!map) return;
+    markers.forEach((pin, id) => pin.setActive(id === state.active));
   }
 
   function refreshMapSize() {
@@ -233,49 +285,58 @@ export async function initProviders() {
 
   async function initMap() {
     if (map) return;
+    if (!(await mapsKey())) {
+      mapEl.innerHTML = '<p class="provider-map-note">Map unavailable. The list is still current.</p>';
+      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {} };
+      return;
+    }
     try {
-      const L = await loadLeaflet();
+      const maps = await loadGoogleMaps();
       for (let i = 0; i < 40 && !(mapEl.offsetWidth && mapEl.offsetHeight); i++) {
         await new Promise((r) => requestAnimationFrame(r));
       }
       if (map) return;
-      map = L.map(mapEl, {
-        zoomControl: true,
-        attributionControl: true,
-        scrollWheelZoom: false,
-        center: [39.5, -98.35],
+      installPin(maps);
+      const gmap = new maps.Map(mapEl, {
+        center: { lat: 39.5, lng: -98.35 },
         zoom: 4,
+        scrollwheel: false,
+        gestureHandling: 'greedy',
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: false,
+        clickableIcons: false,
       });
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 18,
-        updateWhenIdle: true,
-        keepBuffer: 1,
-        attribution: '&copy; OpenStreetMap contributors',
-      }).addTo(map);
-
-      map.on('click', () => map.scrollWheelZoom.enable());
-      map.on('mouseout', () => map.scrollWheelZoom.disable());
+      map = {
+        flyTo(pair, zoom) {
+          gmap.panTo({ lat: pair[0], lng: pair[1] });
+          gmap.setZoom(zoom);
+        },
+        getZoom() { return gmap.getZoom() ?? 4; },
+        invalidateSize() { maps.event.trigger(gmap, 'resize'); },
+      };
+      gmap.addListener('click', () => gmap.setOptions({ scrollwheel: true }));
+      mapEl.addEventListener('mouseleave', () => gmap.setOptions({ scrollwheel: false }));
 
       // The whole network stays on the map; searching reorders the list, not the pins.
-      const pts = [];
+      const bounds = new maps.LatLngBounds();
       providers.forEach((p) => {
-        const m = L.marker([p.lat, p.lng], { icon: icon(L, false) })
-          .addTo(map)
-          .on('click', () => {
-            trackProviderClick('provider_map_marker_select', p);
-            focusProvider(p, { fly: false });
-          });
-        markers.set(p.id, m);
-        pts.push([p.lat, p.lng]);
+        const pin = new Pin(maps, { lat: p.lat, lng: p.lng }, () => {
+          trackProviderClick('provider_map_marker_select', p);
+          focusProvider(p, { fly: false });
+        });
+        pin.setMap(gmap);
+        markers.set(p.id, pin);
+        bounds.extend(pin.position);
       });
-      if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.12), { animate: false });
+      if (providers.length) gmap.fitBounds(bounds, 48);
 
       window.addEventListener('resize', refreshMapSize);
       window.addEventListener('orientationchange', refreshMapSize);
       scheduleMapRefresh();
     } catch {
-      mapEl.innerHTML = '';
-      mapEl.style.display = 'none';
+      mapEl.innerHTML = '<p class="provider-map-note">Map unavailable. The list is still current.</p>';
+      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {} };
       setStatus('Map unavailable. The list is still current.');
     }
   }
@@ -286,8 +347,8 @@ export async function initProviders() {
     initMap();
   }
 
-  // Warm Leaflet when idle; build the map when the section is near the viewport.
-  const warm = () => loadLeaflet().catch(() => {});
+  // Warm the Maps script when idle; build the map when the section is near the viewport.
+  const warm = () => { mapsKey().then((key) => { if (key) loadGoogleMaps().catch(() => {}); }); };
   if ('requestIdleCallback' in window) window.requestIdleCallback(warm, { timeout: 3000 });
   else window.setTimeout(warm, 1500);
   new IntersectionObserver(

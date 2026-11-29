@@ -584,6 +584,7 @@ body[data-page="faq"] #faq {
   display: grid;
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
+  container-type: inline-size;
 }
 @media (min-aspect-ratio: 1/1) {
   .between-grid {
@@ -627,8 +628,8 @@ body[data-page="faq"] #faq {
   aspect-ratio: 3 / 2;
 }
 /* Angie full-face: eyes share one line. After is scaled about the midline so the mouth matches. */
-.between-ba .compare .compare-before { object-position: center 57.8%; }
-.between-ba .compare .compare-after {
+.align-angie .compare-before { object-position: center 57.8%; }
+.align-angie .compare-after {
   object-position: center 43.4%;
   transform: scale(1.147);
   transform-origin: 44.4% 42%;
@@ -712,10 +713,11 @@ body[data-page="faq"] #faq {
 #contact .contact-address a:hover { color: #fd893c; }
 
 /* No frames. The heavier top edge was the glass highlight. */
-body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .hero *, .contact-form-input)) {
+body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style, .gm-style *, .ld-marker, .hero, .hero *, .contact-form-input, .is-low)) {
   border: 0 !important;
   outline: 0;
 }
+.is-low { border: 2px solid #e10600 !important; }
 
 /* The provider list is one frosted panel, same glass as the contact card.
    Rows are separated by hairlines. No photo behind the list. */
@@ -766,6 +768,9 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
 }
 .lesson-photo {
   margin: 0;
+  /* Same height as the full-face compare above: that compare fills this column at 4/3 when the sections stack. */
+  width: calc(100cqi * 3 / 4);
+  justify-self: center;
 }
 .lesson-photo img {
   width: 100%;
@@ -780,9 +785,16 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
   color: rgba(246, 241, 234, 0.72);
 }
 @media (min-aspect-ratio: 1/1) {
-  .lesson-photo { position: sticky; top: 5.5rem; }
+  .lesson-photo {
+    /* Column is 1.15fr of (grid − gap). The compare is that wide at 3/2, so its height is the column × 2/3. */
+    width: calc((100cqi - clamp(1.75rem, 4vw, 3.5rem)) * 1.15 / 3);
+    justify-self: end;
+  }
+  #face-time .between-grid { grid-template-columns: minmax(0, 1fr) auto; }
+  #face-time .between-copy p { max-width: none; }
 }
 @media (max-aspect-ratio: 1/1) {
+  .lesson-photo { justify-self: center; }
   .lesson-photo figcaption { text-align: center; }
 }
 
@@ -824,6 +836,7 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
 }
 .expect-films {
   display: grid;
+  justify-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
 }
@@ -831,11 +844,9 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   display: block;
   background: #001a42;
-}
-@media (min-aspect-ratio: 1/1) {
-  .expect-films { grid-template-columns: 1fr 1fr; }
 }
 .expect-note {
   margin: 0;
@@ -844,5 +855,15 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .hero, .h
 }
 .expect-note a { color: #fff; font-weight: var(--weight-strong); }
 .expect-note a:hover { color: #fd893c; }
+
+.provider-map-note {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: rgba(14, 38, 82, 0.72);
+}
 
 

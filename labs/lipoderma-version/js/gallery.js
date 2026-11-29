@@ -4,6 +4,14 @@
 
 const DATA_URL = new URL('../data/gallery.json?v=20261128i', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOW_DPI = new Set([
+  'loren-12mo',
+  'manu-6mo',
+  'under-eyes-ptak',
+  'midface-platform',
+  'hands-2mo',
+  'hands-12mo',
+]);
 
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -42,7 +50,8 @@ function caseMedia(ex) {
 
   const before = frames[0];
   const after = frames[1];
-  return `<div class="compare" data-case-compare>
+  const align = ex.slug === 'angie-full-face' ? ' align-angie' : '';
+  return `<div class="compare${align}" data-case-compare>
     <img class="compare-before" src="${fmt(before.src)}" alt="${fmt(before.label)}" loading="lazy" />
     <img class="compare-after" src="${fmt(after.src)}" alt="${fmt(after.label)}" loading="lazy" />
     <span class="compare-handle" aria-hidden="true"></span>
@@ -134,13 +143,14 @@ async function boot() {
 
     shown.forEach((cat) => {
       cat.examples.forEach((ex) => {
+        const low = LOW_DPI.has(ex.slug) ? ' is-low' : '';
         const photo = ex.image
           ? `<img class="case-photo" src="${fmt(resolvePath(ex.image))}" alt="${fmt(ex.title || 'Before and after')}" loading="lazy" />`
           : caseMedia(ex);
         const credit = ex.courtesy ? `<span class="case-credit">Courtesy of ${fmt(ex.courtesy)}</span>` : '';
         cards.push(`
           <article class="case" data-slug="${fmt(ex.slug)}" data-title="${fmt(cat.label)}" data-credit="${fmt(ex.courtesy || '')}">
-            <div class="case-media">
+            <div class="case-media${low}">
               ${photo}
             </div>
             <div class="case-body">
@@ -201,6 +211,7 @@ async function boot() {
     if (!compare) return;
     lastFocus = document.activeElement;
     const lbCompare = lb.querySelector('[data-lightbox-compare]');
+    lbCompare.classList.toggle('align-angie', card.dataset.slug === 'angie-full-face');
     const frames = readFrames(compare);
     const framePhoto = lbCompare.querySelector('[data-lb-frame]');
     const ticks = lbCompare.querySelector('[data-lb-ticks]');

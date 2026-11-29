@@ -21,7 +21,45 @@
   padding-block: clamp(3.5rem, 10svh, 7rem);
   color: var(--sx-text);
 }
-.patients > .wrap { display: grid; gap: var(--sx-gap); }
+main.subpage > section.patients { padding-top: 0; }
+.pt-stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding-top: calc(var(--site-header-h) + clamp(1rem, 3svh, 2rem));
+  padding-bottom: clamp(1.5rem, 5svh, 3rem);
+}
+.pt-stage > .wrap { position: relative; z-index: 1; }
+.pt-film {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%);
+}
+.pt-film video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 58% 40%;
+  transform: scale(1.2);
+  transform-origin: 18% 42%;
+}
+.pt-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 18, 48, 0.55) 0%, transparent 24%, transparent 70%, rgba(0, 18, 48, 0.45) 100%),
+    linear-gradient(90deg, rgba(0, 18, 48, 0.72) 0%, rgba(0, 18, 48, 0.34) 48%, rgba(0, 18, 48, 0.16) 100%);
+}
+.patients > .wrap { position: relative; z-index: 1; display: grid; gap: var(--sx-gap); }
 .patients p { margin: 0; font-size: var(--type-body); line-height: var(--lead-body); color: var(--sx-soft); }
 .patients .pt-h {
   margin: 0;
@@ -107,6 +145,7 @@
   letter-spacing: 0.04em;
   color: var(--sx-faint);
 }
+.pt-open-figure figcaption { color: var(--sx-text); text-shadow: 0 1px 10px rgba(0, 10, 28, 0.9); }
 
 /* Let's talk about fat: heading and copy share one rule. */
 .pt-fat {
@@ -268,8 +307,20 @@
 }
 .pt-table-pick button[aria-selected="true"] { background: var(--sx-orange); border-color: var(--sx-orange); color: #002b63; }
 
+@media (min-aspect-ratio: 1/1) {
+  .pt-stage { align-items: center; }
+  .pt-open {
+    grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
+    align-items: center;
+  }
+  .pt-film::after {
+    background:
+      linear-gradient(180deg, rgba(0, 18, 48, 0.5) 0%, transparent 18%),
+      linear-gradient(90deg, rgba(0, 18, 48, 0.88) 0%, rgba(0, 18, 48, 0.55) 36%, rgba(0, 18, 48, 0.12) 70%, rgba(0, 18, 48, 0.22) 100%);
+  }
+}
 @media (min-width: 60rem) {
-  .pt-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .pt-open { grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr); align-items: center; }
   .pt-fat { grid-template-columns: 1fr; }
   .pt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-ask .pt-cols { grid-template-columns: 1fr; }
@@ -738,6 +789,12 @@
   color: var(--sx-orange);
 }
 .sf-thumb { width: clamp(4.5rem, 8vw, 6.5rem); aspect-ratio: 1 / 1; }
+.sf-site-head img.sf-thumb {
+  display: block;
+  object-fit: contain;
+  background: none;
+  padding: 0;
+}
 .sf-thumb > span { font-size: var(--type-tag); letter-spacing: var(--track-label); }
 .sf-site-body { display: grid; gap: 0.85rem; }
 .sf-site-body p { font-size: var(--type-small); }

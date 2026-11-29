@@ -25,7 +25,13 @@ jobs:
       - uses: actions/configure-pages@v5
 
       - name: Stage public site files
+        env:
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
         run: |
+          if [ -n "$GOOGLE_MAPS_KEY" ]; then
+            python3 -c 'import json,os; open("labs/lipoderma-version/js/maps-key.js","w").write("export const GOOGLE_MAPS_KEY = %s;\n" % json.dumps(os.environ["GOOGLE_MAPS_KEY"]))'
+          fi
+
           rsync -a --delete \
             --exclude '.git/' \
             --exclude '.github/' \

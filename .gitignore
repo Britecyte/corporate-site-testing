@@ -8,4 +8,5 @@ _shots/
 
 # Local-only tooling
 .dev/
+labs/lipoderma-version/js/maps-key.js
 node_modules/
