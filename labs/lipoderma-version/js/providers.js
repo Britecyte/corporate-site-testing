@@ -214,6 +214,7 @@ export async function initProviders() {
     selectedOrigin: null,    // a place picked from the suggestions
     places: [],              // place suggestions for the current query
     placeStatus: 'idle',     // idle | loading | ready | empty
+    reach: 'near',           // near (100 mi) | state | all — widened only on request
     locationStatus: 'idle',  // idle | loading | ready | blocked
     picked: false,           // a provider was picked from the suggestions
     cursor: -1,              // keyboard position in the suggestion list
@@ -235,32 +236,108 @@ export async function initProviders() {
   }
 
   function sortOrigin() {
-    // Distance order only after a place is chosen or location is shared.
-    // A guessed place must not reshuffle the list while someone is still typing.
     return state.selectedOrigin || state.userLocation || null;
   }
 
-  function visibleProviders(origin) {
-    if (origin) {
-      return providers
-        .map((p) => ({ p, d: distanceMi(origin, p) }))
-        .sort((a, b) => a.d - b.d);
+  function placeFieldMatches(q) {
+    if (!q || q.length < 2) return null;
+    const abbr = stateQuery(q, { abbreviations: false });
+    if (abbr) return providers.filter((p) => p.state === abbr);
+    return providers.filter((p) => tokensMatch([p.city, p.address, p.zip], q));
+  }
+
+  function nameMatches(q) {
+    if (!q || q.length < 2) return [];
+    return providers.filter((p) => matchesName(p, q));
+  }
+
+  function placeScore(origin) {
+    if (origin.scope === 'state' && origin.state) {
+      return 1000 + providers.filter((p) => p.state === origin.state).length;
     }
-    const q = normalizedQuery();
+    let near = 0;
+    let inState = 0;
+    providers.forEach((p) => {
+      if (origin.state && p.state === origin.state) inState += 1;
+      if (distanceMi(origin, p) <= RADIUS_MI) near += 1;
+    });
+    return near * 100 + inState;
+  }
+
+  const RADIUS_MI = 100;
+  const NEAREST_CAP = 8;
+
+  function rankedFrom(origin) {
     return providers
-      .filter((p) => matchesQuery(p, q))
-      .sort(byFeatured)
-      .map((p) => ({ p, d: Infinity }));
+      .map((p) => ({ p, d: distanceMi(origin, p) }))
+      .sort((a, b) => a.d - b.d);
+  }
+
+  function showingPlace(origin) {
+    const q = normalizedQuery();
+    const local = placeFieldMatches(q);
+    if (local && local.length) return false;
+    return Boolean(origin) && (q.length >= 2 || Boolean(state.userLocation));
+  }
+
+  function visibleProviders(origin) {
+    const q = normalizedQuery();
+    const local = placeFieldMatches(q);
+    if (local && local.length) {
+      return local.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+    }
+    if (showingPlace(origin)) {
+      const ranked = rankedFrom(origin);
+      const inState = origin.state
+        ? ranked.filter(({ p }) => p.state === origin.state)
+        : [];
+      if (origin.scope === 'state' && origin.state) return inState;
+      if (state.reach === 'all') return ranked.slice(0, NEAREST_CAP);
+      if (state.reach === 'state' && origin.state) return inState;
+      return ranked.filter(({ d }) => d <= RADIUS_MI);
+    }
+    // A name fills the list only when the letters are not a place.
+    if (q.length >= 2 && state.placeStatus !== 'loading') {
+      const names = nameMatches(q);
+      if (names.length) return names.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+    }
+    if (!q) return providers.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+    return [];
+  }
+
+  function widenOffer(origin, rows) {
+    if (!showingPlace(origin) || origin.scope === 'state' || state.reach === 'all') return null;
+    const shown = new Set(rows.map(({ p }) => p.id));
+    if (state.reach === 'near' && origin.state) {
+      const rest = providers.filter((p) => p.state === origin.state && !shown.has(p.id));
+      if (rest.length) {
+        return {
+          reach: 'state',
+          label: `Show the rest of ${STATE_NAMES[origin.state] || origin.state} (${rest.length})`,
+        };
+      }
+    }
+    if (!rows.length) {
+      const farther = providers.filter((p) => !shown.has(p.id)).length;
+      if (farther) return { reach: 'all', label: `Show the nearest providers` };
+    }
+    return null;
   }
 
   function statusText(origin) {
     let text = '';
-    if (state.selectedOrigin) text = `Sorted by distance from ${state.selectedOrigin.label}.`;
-    else if (state.userLocation) text = 'Sorted by distance from your location.';
-    else if (origin) text = `Showing nearest providers to ${origin.label}.`;
-    else if (state.query.trim().length >= 2 && queryIsName()) text = `Showing providers matching “${state.query.trim()}”.`;
+    const q = normalizedQuery();
+    const abbr = stateQuery(q, { abbreviations: false });
+    const local = placeFieldMatches(q);
+    if (local && local.length && abbr) text = `Providers in ${STATE_NAMES[abbr]}.`;
+    else if (local && local.length) text = `Showing providers matching “${state.query.trim()}”.`;
+    else if (q.length >= 2 && state.placeStatus !== 'loading' && nameMatches(q).length && !showingPlace(origin)) text = `Showing providers matching “${state.query.trim()}”.`;
+    else if (showingPlace(origin) && origin.scope === 'state' && origin.state) text = `Providers in ${STATE_NAMES[origin.state] || origin.label}.`;
+    else if (showingPlace(origin) && state.reach === 'state' && origin.state) text = `Providers in ${STATE_NAMES[origin.state] || origin.state}, nearest to ${origin.label} first.`;
+    else if (showingPlace(origin) && state.reach === 'all') text = `Nearest providers to ${origin.label || 'you'}.`;
+    else if (showingPlace(origin)) text = `Providers within ${RADIUS_MI} miles of ${origin.label || 'you'}.`;
     else if (state.placeStatus === 'loading') text = 'Looking for matching locations.';
-    else if (state.placeStatus === 'empty' && state.query.trim().length >= 2) text = 'No matching place found. Showing text matches.';
+    else if (state.placeStatus === 'empty' && q.length >= 2) text = 'No matching place found.';
     if (state.locationStatus === 'blocked') {
       text += `${text ? ' ' : ''}Location access is off. Search still works by name, city, state, or ZIP.`;
     }
@@ -300,23 +377,40 @@ export async function initProviders() {
       const gmap = new maps.Map(mapEl, {
         center: { lat: 39.5, lng: -98.35 },
         zoom: 4,
-        scrollwheel: false,
-        gestureHandling: 'greedy',
+        gestureHandling: 'cooperative',
+        zoomControl: false,
         mapTypeControl: false,
         streetViewControl: false,
         fullscreenControl: false,
         clickableIcons: false,
+        styles: [
+          { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+          { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+          { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#d5e3f2' }] },
+          { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#f3efe8' }] },
+          { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#ffffff' }] },
+          { featureType: 'road', elementType: 'labels', stylers: [{ visibility: 'off' }] },
+          { featureType: 'administrative', elementType: 'labels.text.fill', stylers: [{ color: '#002b63' }] },
+        ],
       });
+      const zoom = document.createElement('div');
+      zoom.className = 'map-zoom';
+      zoom.innerHTML = '<button type="button" data-zoom="in" aria-label="Zoom in">+</button><button type="button" data-zoom="out" aria-label="Zoom out">−</button>';
+      zoom.addEventListener('click', (event) => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        const current = gmap.getZoom() ?? 4;
+        gmap.setZoom(button.dataset.zoom === 'in' ? current + 1 : current - 1);
+      });
+      gmap.controls[maps.ControlPosition.RIGHT_TOP].push(zoom);
       map = {
-        flyTo(pair, zoom) {
+        flyTo(pair, zoomLevel) {
           gmap.panTo({ lat: pair[0], lng: pair[1] });
-          gmap.setZoom(zoom);
+          gmap.setZoom(zoomLevel);
         },
         getZoom() { return gmap.getZoom() ?? 4; },
         invalidateSize() { maps.event.trigger(gmap, 'resize'); },
       };
-      gmap.addListener('click', () => gmap.setOptions({ scrollwheel: true }));
-      mapEl.addEventListener('mouseleave', () => gmap.setOptions({ scrollwheel: false }));
 
       // The whole network stays on the map; searching reorders the list, not the pins.
       const bounds = new maps.LatLngBounds();
@@ -392,7 +486,18 @@ export async function initProviders() {
     const origin = sortOrigin();
     const rows = visibleProviders(origin);
 
-    listEl.innerHTML = rows.length ? rows.map(({ p, d }) => `
+    const offer = widenOffer(origin, rows);
+    const widen = offer
+      ? `<button type="button" class="provider-widen" data-provider-reach="${offer.reach}">${escapeHtml(offer.label)}</button>`
+      : '';
+    const q = state.query.trim();
+    const waiting = q.length >= 2 && !rows.length && state.placeStatus === 'loading';
+    const empty = waiting
+      ? `<p class="provider-empty">Finding providers near ${escapeHtml(q)}…</p>`
+      : origin && state.reach === 'near'
+        ? `<p class="provider-empty">No providers within ${RADIUS_MI} miles.</p>`
+        : '<p class="provider-empty">No providers match that search. Try a state, city, ZIP, or a provider name.</p>';
+    listEl.innerHTML = (rows.length ? rows.map(({ p, d }) => `
       <article class="provider-item${p.id === state.active ? ' is-active' : ''}" data-id="${escapeHtml(p.id)}">
         <button type="button" class="p-main">
           <span class="p-name">${escapeHtml(p.doctor || p.practice)}</span>
@@ -407,7 +512,7 @@ export async function initProviders() {
           ${p.website ? `<a class="p-btn" data-track="provider_website_click" href="${escapeHtml(p.website)}" target="_blank" rel="noopener">${websiteLabel(p.website)}</a>` : ''}
         </span>
       </article>
-    `).join('') : '<p class="provider-empty">No providers match that search. Try a state, city, ZIP, or a provider name.</p>';
+    `).join('') : empty) + widen;
 
     if (resetScroll) listEl.scrollTop = 0;
     setStatus(statusText(origin) || `${rows.length} provider${rows.length === 1 ? '' : 's'}`);
@@ -420,18 +525,23 @@ export async function initProviders() {
   }
 
   /* ── suggestions ─────────────────────────────────────────── */
+  function searchIsCommitted() {
+    return state.picked || (state.selectedOrigin && state.selectedOrigin.label === state.query.trim());
+  }
+
   function providerSuggestions() {
     const q = normalizedQuery();
-    if (q.length < 2 || state.selectedOrigin || state.picked) return [];
+    if (q.length < 2 || searchIsCommitted()) return [];
     return providers.filter((p) => matchesName(p, q))
       .sort(byFeatured)
       .slice(0, 5);
   }
 
   function suggestionItems() {
+    if (searchIsCommitted()) return [];
     const provs = providerSuggestions().map((p) => ({ kind: 'provider', p }));
-    const places = (state.selectedOrigin || state.picked ? [] : state.places).map((s) => ({ kind: 'place', s }));
-    return [...provs, ...places];
+    const places = state.places.map((s) => ({ kind: 'place', s }));
+    return [...places, ...provs];
   }
 
   function renderSuggestions() {
@@ -449,7 +559,8 @@ export async function initProviders() {
     let index = 0;
     const row = (item) => {
       const i = index++;
-      const on = i === state.cursor ? ' is-cursor' : '';
+      const preview = state.cursor < 0 && item.kind === 'place' && item.s.id === state.selectedOrigin?.id;
+      const on = i === state.cursor || preview ? ' is-cursor' : '';
       if (item.kind === 'provider') {
         const { p } = item;
         return `<button type="button" role="option" class="provider-suggest-item${on}" data-i="${i}" data-pick-provider="${escapeHtml(p.id)}">
@@ -462,8 +573,8 @@ export async function initProviders() {
       </button>`;
     };
     suggestEl.innerHTML = `
+      ${places.length ? `<p class="provider-suggest-head">Locations</p>${places.map(row).join('')}` : ''}
       ${provs.length ? `<p class="provider-suggest-head">Providers</p>${provs.map(row).join('')}` : ''}
-      ${places.length ? `<p class="provider-suggest-head">${provs.length ? 'Locations' : 'Choose a location to sort by nearest'}</p>${places.map(row).join('')}` : ''}
     `;
     suggestEl.hidden = false;
     searchEl?.setAttribute('aria-expanded', 'true');
@@ -489,6 +600,7 @@ export async function initProviders() {
 
   function pickPlace(s) {
     state.picked = false;
+    state.reach = 'near';
     state.query = s.label;
     if (searchEl) searchEl.value = s.label;
     state.selectedOrigin = s;
@@ -499,7 +611,7 @@ export async function initProviders() {
     state.cursor = -1;
     renderSuggestions();
     renderList({ resetScroll: true });
-    if (map) map.flyTo([s.lat, s.lng], 6, { duration: 0.8 });
+    if (map) map.flyTo([s.lat, s.lng], s.zoom || 8, { duration: 0.8 });
   }
 
   function pickAt(i) {
@@ -510,23 +622,81 @@ export async function initProviders() {
   }
 
   /* ── place search (ZIP + city/state) ─────────────────────── */
+  const STATE_ABBR = {
+    Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO',
+    Connecticut: 'CT', Delaware: 'DE', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Idaho: 'ID',
+    Illinois: 'IL', Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA',
+    Maine: 'ME', Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
+    Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE', Nevada: 'NV',
+    'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY',
+    'North Carolina': 'NC', 'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR',
+    Pennsylvania: 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD',
+    Tennessee: 'TN', Texas: 'TX', Utah: 'UT', Vermont: 'VT', Virginia: 'VA', Washington: 'WA',
+    'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY', 'District of Columbia': 'DC',
+  };
+  const STATE_NAMES = Object.fromEntries(Object.entries(STATE_ABBR).map(([name, abbr]) => [abbr, name]));
+
+  function stateCode(name) {
+    if (!name) return '';
+    const trimmed = String(name).trim();
+    if (STATE_ABBR[trimmed]) return STATE_ABBR[trimmed];
+    const upper = trimmed.toUpperCase();
+    return STATE_NAMES[upper] ? upper : '';
+  }
+
+  function stateQuery(q, { abbreviations = true } = {}) {
+    if (!q) return '';
+    if (abbreviations && q.length === 2 && STATE_NAMES[q.toUpperCase()]) return q.toUpperCase();
+    if (q.length < 4) return '';
+    const hits = Object.entries(STATE_ABBR).filter(([name]) => name.toLowerCase().startsWith(q));
+    return hits.length === 1 ? hits[0][1] : '';
+  }
+
+  function placeLabel(place) {
+    const address = place.address || {};
+    const kind = place.addresstype || place.type;
+    if (kind === 'state' && address.state) return address.state;
+    const city = address.city || address.town || address.village || address.hamlet || address.municipality;
+    const state = stateCode(address.state) || address.state;
+    if (city && state) return `${city}, ${state}`;
+    if (address.county && state) return `${address.county}, ${state}`;
+    if (state) return state;
+    return place.display_name.split(',').slice(0, 2).join(',').trim();
+  }
+
+  function applyPlacePreview(places) {
+    const local = placeFieldMatches(normalizedQuery());
+    if (local && local.length) {
+      state.selectedOrigin = null;
+      return;
+    }
+    if (!places.length) {
+      state.selectedOrigin = null;
+      return;
+    }
+    const best = places[0];
+    const changed = state.selectedOrigin?.id !== best.id;
+    state.selectedOrigin = best;
+    state.userLocation = null;
+    state.locationStatus = 'idle';
+    state.reach = 'near';
+    if (changed && map) map.flyTo([best.lat, best.lng], best.zoom || 8, { duration: 0.8 });
+  }
+
   function scheduleGeocode(raw, commitPlace = false) {
     window.clearTimeout(geoTimer);
     geoAbort?.abort();
     if (state.selectedOrigin?.label === raw) return;
-    state.selectedOrigin = null;
     if (raw.length < 2) {
       state.places = [];
       state.placeStatus = 'idle';
       renderSuggestions();
-      renderList({ resetScroll: true });
       return;
     }
     geoAbort = new AbortController();
     const { signal } = geoAbort;
     geoTimer = window.setTimeout(async () => {
       state.placeStatus = 'loading';
-      renderList();
       try {
         const found = [];
         const zip = raw.match(/\b\d{5}\b/)?.[0];
@@ -539,6 +709,9 @@ export async function initProviders() {
                 id: `zip-${zip}`,
                 lat: Number(place.latitude),
                 lng: Number(place.longitude),
+                zoom: 10,
+                scope: 'place',
+                state: place['state abbreviation'],
                 label: `${place['place name']}, ${place['state abbreviation']} ${zip}`,
               });
             }
@@ -549,23 +722,45 @@ export async function initProviders() {
           { signal },
         );
         if (nr.ok) {
-          (await nr.json()).forEach((place) => {
-            const label = place.display_name.split(',').slice(0, 4).join(',');
-            if (!found.some((f) => f.label === label)) {
-              found.push({ id: `place-${place.place_id}`, lat: Number(place.lat), lng: Number(place.lon), label });
-            }
+          const places = await nr.json();
+          const wantsCounty = /\bcounty\b/i.test(raw);
+          const kindOf = (place) => place.addresstype || place.type || '';
+          const states = places.filter((place) => kindOf(place) === 'state');
+          const cities = places.filter((place) => (
+            ['city', 'town', 'village', 'hamlet', 'municipality', 'postcode', 'suburb'].includes(kindOf(place))
+          ));
+          const pool = stateQuery(raw.toLowerCase()) && states.length
+            ? states
+            : (cities.length && !wantsCounty ? cities : places);
+          pool.forEach((place) => {
+            const label = placeLabel(place);
+            if (!label || found.some((item) => item.label === label)) return;
+            const scope = kindOf(place) === 'state' ? 'state' : 'place';
+            found.push({
+              id: `place-${place.place_id}`,
+              lat: Number(place.lat),
+              lng: Number(place.lon),
+              zoom: scope === 'state' ? 6 : (kindOf(place) === 'postcode' ? 10 : 8),
+              scope,
+              state: stateCode(place.address?.state),
+              label,
+            });
           });
         }
-        state.places = found.slice(0, 5);
-        state.placeStatus = found.length ? 'ready' : 'empty';
-        if (commitPlace && state.places[0] && !queryIsName()) {
+        found.sort((a, b) => placeScore(b) - placeScore(a));
+        const useful = found.filter((place) => placeScore(place) > 0);
+        state.places = useful.slice(0, 5);
+        state.placeStatus = useful.length ? 'ready' : 'empty';
+        if (commitPlace && state.places[0]) {
           pickPlace(state.places[0]);
           return;
         }
+        applyPlacePreview(state.places);
       } catch {
         if (signal.aborted) return;
         state.places = [];
         state.placeStatus = 'empty';
+        applyPlacePreview([]);
       }
       renderSuggestions();
       renderList({ resetScroll: true });
@@ -574,6 +769,12 @@ export async function initProviders() {
 
   /* ── events ──────────────────────────────────────────────── */
   listEl.addEventListener('click', (e) => {
+    const widen = e.target.closest('[data-provider-reach]');
+    if (widen) {
+      state.reach = widen.dataset.providerReach;
+      renderList();
+      return;
+    }
     const link = e.target.closest('a[data-track]');
     const item = e.target.closest('.provider-item');
     const p = item && providers.find((x) => x.id === item.dataset.id);
@@ -586,12 +787,22 @@ export async function initProviders() {
     state.query = searchEl.value;
     state.picked = false;
     state.cursor = -1;
+    const q = normalizedQuery();
+    const local = placeFieldMatches(q);
+    const rewrite = !q || (local && local.length) || q.length >= 2;
+    if (!q || state.selectedOrigin?.label !== state.query.trim()) {
+      state.selectedOrigin = null;
+      state.userLocation = null;
+      state.locationStatus = 'idle';
+      state.reach = 'near';
+    }
+    if (q.length >= 2 && !(local && local.length)) state.placeStatus = 'loading';
     const commitPlace = searchEl.dataset.commit === 'place';
     searchEl.dataset.commit = '';
-    scheduleGeocode(state.query.trim(), commitPlace);
+    scheduleGeocode(q, commitPlace);
     renderSuggestions();
     window.clearTimeout(renderTimer);
-    renderTimer = window.setTimeout(() => renderList({ resetScroll: true }), 140);
+    if (rewrite) renderList({ resetScroll: true });
     wantMap();
   });
 
@@ -600,8 +811,10 @@ export async function initProviders() {
     if (e.key === 'ArrowDown' && n) { e.preventDefault(); state.cursor = (state.cursor + 1) % n; renderSuggestions(); }
     else if (e.key === 'ArrowUp' && n) { e.preventDefault(); state.cursor = (state.cursor - 1 + n) % n; renderSuggestions(); }
     else if (e.key === 'Enter') {
-      if (state.cursor >= 0) { e.preventDefault(); pickAt(state.cursor); }
-      else { state.cursor = -1; renderSuggestions(); }
+      e.preventDefault();
+      if (state.cursor >= 0) pickAt(state.cursor);
+      else if (n) pickAt(0);
+      else scheduleGeocode(state.query.trim(), true);
     } else if (e.key === 'Escape' && n) {
       state.places = [];
       state.cursor = -1;
@@ -628,6 +841,7 @@ export async function initProviders() {
     state.selectedOrigin = null;
     state.places = [];
     state.placeStatus = 'idle';
+    state.reach = 'near';
     state.locationStatus = 'loading';
     renderSuggestions();
     renderList();
