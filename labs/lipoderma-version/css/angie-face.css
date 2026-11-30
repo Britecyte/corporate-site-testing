@@ -99,16 +99,20 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 2.25rem;
+    gap: clamp(1rem, 3.2cqw, 2.25rem);
   }
   .angie-lab .structure-copy { order: 1; min-height: 0; align-content: start; }
   .angie-lab .structure-stage { order: 2; width: 105%; align-self: flex-end; margin: 0 -4.5% 0 0; }
+  /* glass.css gives every .structure-stage a frosted card; here the diagram sits straight on the photo */
+  .angie-lab .structure-stage { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* .patients p (full body size) was beating .structure-note; keep the citation small */
+  .angie-lab .structure-note { margin-top: 0.65rem; max-width: 28ch; font-size: var(--type-micro); line-height: var(--lead-small); }
   .angie-lab .structure-stage svg text { font-size: 17px; }
   .angie-lab .structure-stage svg #cs-time { font-size: 19px; }
   .angie-lab .structure-stage svg { max-height: none; background: none; }
   .angie-lab .cs-guides { stroke-opacity: 0.04; }
-  .angie-lab .structure-step h3 { margin-top: 0; font-size: clamp(1.55rem, 2.4vw, 2.15rem); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
-  .angie-lab .structure-step p { margin-top: 0.7rem; max-width: none; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
+  .angie-lab .structure-step h3 { margin-top: 0; font-size: clamp(1.1rem, 3cqw, 2.15rem); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
+  .angie-lab .structure-step p { margin-top: 0.7rem; max-width: none; font-size: clamp(0.78rem, 1.5cqw, 1.06rem); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
   .angie-lab .structure-inner { container-type: inline-size; }
   /* the progress line follows the diagram: same width, same right edge, same label size (17 units of the 640-unit diagram) */
   .angie-lab .structure-meter {
@@ -118,21 +122,103 @@
   }
   .angie-lab .structure-meter-track { max-width: none; }
 
+  /* ---------- Portrait: photo, then diagram, then copy. A flex column (not a grid), sized from the screen height
+     so nothing overlaps or gets clipped from small phones up to tablets. ---------- */
   @media (max-aspect-ratio: 1/1) {
-    .angie-lab .structure-sticky { align-items: flex-start; padding-top: 3rem; }
+    .angie-lab .structure-sticky { align-items: flex-start; padding: 0; overflow: hidden; }
     .angie-lab .structure-inner {
       width: 100%;
+      height: 100%;
       aspect-ratio: auto;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 1rem;
-      padding-inline: 1rem;
+      align-items: center;
+      gap: clamp(0.35rem, 1.2svh, 0.7rem);
+      padding: 0.65rem 1rem 0.4rem;
     }
-    .angie-face { position: relative; inset: auto; width: 100%; aspect-ratio: 3 / 2; flex: none; }
-    .angie-face::after { background: linear-gradient(0deg, rgba(7, 12, 22, 0.45), transparent 30%); }
-    .face-aside { position: static; width: auto; gap: 1.25rem; }
-    .angie-lab .structure-stage { width: 100%; align-self: stretch; margin: 0; }
-    .angie-lab .structure-meter { width: 100%; margin: 1.1rem 0 0; font-size: calc((100cqw - 2rem) * 17 / 640); }
-    .angie-lab .structure-step h3 { font-size: 1.45rem; }
+    /* The masks and the after photo are registered to this 3/2 frame. */
+    .angie-face {
+      order: 1;
+      position: relative;
+      inset: auto;
+      flex: none;
+      width: min(100%, 40svh * 1.5);
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+    .angie-lab .face-stack { transform: none; }
+    .angie-face::after { background: none; }
+    .face-aside { display: contents; }
+    .angie-lab .structure-stage {
+      order: 2;
+      flex: none;
+      position: relative;
+      width: min(100%, 30rem, 46svh);
+      margin: 0;
+      align-self: center;
+    }
+    .angie-lab .structure-stage svg { margin-bottom: 0; overflow: visible; }
+    .angie-lab .structure-copy {
+      order: 3;
+      flex: none;
+      width: min(100%, 36rem);
+      align-content: start;
+      min-height: 0;
+    }
+    .angie-lab .structure-meter {
+      width: 100%;
+      margin: 0.6rem 0 0;
+      font-size: calc(min(100cqw, 30rem, 46svh) * 17 / 640);
+    }
+    .angie-lab .structure-step h3 { font-size: clamp(1.1rem, 3.4svh, 1.4rem); text-shadow: none; }
+    .angie-lab .structure-step p { margin-top: 0.4rem; font-size: clamp(0.8rem, 2.2svh, 0.95rem); line-height: 1.45; text-shadow: none; }
+    .angie-lab .structure-note { margin-top: 0.3rem; }
+  }
+
+  /* very short portrait screens (older small phones): tighten so the copy is never cut off */
+  @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+    .angie-face { width: min(100%, 30svh * 1.5); }
+    .angie-lab .structure-stage { width: min(100%, 30rem, 38svh); }
+    .angie-lab .structure-meter { font-size: calc(min(100cqw, 30rem, 38svh) * 17 / 640); }
+    .angie-lab .structure-step h3 { font-size: clamp(1rem, 3svh, 1.2rem); }
+    .angie-lab .structure-step p { font-size: 0.78rem; line-height: 1.4; }
+  }
+
+  /* ---------- Short landscape (phones on their side): photo left, copy and diagram right ---------- */
+  @media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+    .angie-lab .structure-sticky { align-items: center; padding: 0; overflow: hidden; }
+    .angie-lab .structure-inner {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      aspect-ratio: auto;
+      display: grid;
+      grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+      padding: 0.4rem 1rem;
+      container-type: normal;
+    }
+    .angie-face {
+      position: relative;
+      inset: auto;
+      width: min(54vw, calc((100svh - 4.5rem) * 1.5));
+      height: auto;
+      aspect-ratio: 3 / 2;
+    }
+    .angie-lab .face-stack { transform: none; }
+    .angie-face::after { background: none; }
+    .face-aside {
+      position: static;
+      width: auto;
+      min-width: 0;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .angie-lab .structure-stage { width: min(100%, 15rem, 38svh * 1.99); align-self: flex-start; margin: 0; }
+    .angie-lab .structure-meter { width: 100%; margin: 0.4rem 0 0; font-size: 0.6rem; }
+    .angie-lab .structure-step h3 { font-size: clamp(0.95rem, 4.2svh, 1.15rem); text-shadow: none; }
+    .angie-lab .structure-step p { margin-top: 0.3rem; font-size: clamp(0.68rem, 3svh, 0.8rem); line-height: 1.4; text-shadow: none; }
+    .angie-lab .structure-note { margin-top: 0.2rem; }
+    .angie-face figcaption { font-size: 0.65rem; padding: 0.2rem 0.5rem; left: 0.5rem; top: 0.5rem; }
   }

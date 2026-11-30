@@ -16,13 +16,12 @@
   const root = script.dataset.root || '';
   const page = document.body.dataset.page || 'home';
 
-  const FILES = { home: 'index.html', patients: 'patients.html', safety: 'safety.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
+  const FILES = { home: 'index.html', patients: 'patients.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
   const NAV = [
     { label: 'Meet Lipoderma', to: 'home', hash: 'reframe' },
     { label: 'Patients', to: 'patients' },
     { label: 'How it works', to: 'patients', hash: 'structure-detail', nav: false },
     { label: 'Results', to: 'gallery' },
-    { label: 'Safety', to: 'safety' },
     { label: 'FAQ', to: 'faq' },
     { label: 'Contact', to: 'home', hash: 'contact' },
   ];
