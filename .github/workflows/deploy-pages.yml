@@ -49,6 +49,10 @@ jobs:
 
           rm -f _site/CNAME
 
+          # Stamp every ?v= on CSS/JS URLs with the commit, so browsers refetch after each deploy.
+          find _site \( -name '*.html' -o -name '*.js' \) -not -path '*/vendor/*' -print0 \
+            | xargs -0 sed -i -E "s/(\.(css|js))\?v=[A-Za-z0-9._-]+/\1?v=${GITHUB_SHA::10}/g"
+
           # This fork must never serve the live domains.
           if [ -f CNAME ]; then
             echo "Refusing to publish a CNAME from this preview fork."

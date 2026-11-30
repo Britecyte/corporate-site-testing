@@ -37,8 +37,6 @@ main.subpage > section.patients { padding-top: 0; }
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(#000 0%, #000 86%, transparent 100%);
 }
 .pt-film video {
   position: absolute;
@@ -55,9 +53,7 @@ main.subpage > section.patients { padding-top: 0; }
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(0, 18, 48, 0.55) 0%, transparent 24%, transparent 70%, rgba(0, 18, 48, 0.45) 100%),
-    linear-gradient(90deg, rgba(0, 18, 48, 0.72) 0%, rgba(0, 18, 48, 0.34) 48%, rgba(0, 18, 48, 0.16) 100%);
+  background: rgba(0, 18, 48, 0.5);
 }
 .patients > .wrap { position: relative; z-index: 1; display: grid; gap: var(--sx-gap); }
 .patients p { margin: 0; font-size: var(--type-body); line-height: var(--lead-body); color: var(--sx-soft); }
@@ -314,9 +310,7 @@ main.subpage > section.patients { padding-top: 0; }
     align-items: center;
   }
   .pt-film::after {
-    background:
-      linear-gradient(180deg, rgba(0, 18, 48, 0.5) 0%, transparent 18%),
-      linear-gradient(90deg, rgba(0, 18, 48, 0.88) 0%, rgba(0, 18, 48, 0.55) 36%, rgba(0, 18, 48, 0.12) 70%, rgba(0, 18, 48, 0.22) 100%);
+    background: rgba(0, 18, 48, 0.5);
   }
 }
 @media (min-width: 60rem) {
