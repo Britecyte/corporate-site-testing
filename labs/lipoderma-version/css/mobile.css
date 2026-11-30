@@ -1,0 +1,15 @@
+/* Phone-size legibility and tap targets. Loaded last, so it only raises minimums. */
+@media (max-width: 40rem) {
+  .btn, .p-btn, .filter-btn, .contact-portal, button.btn { font-size: 0.8125rem; min-height: 44px; }
+  .compare-tag, .case-region, .rc-tag, .pt-count, figcaption, small { font-size: 0.75rem; }
+  .site-footer h3, footer h3 { font-size: 0.75rem; }
+  .brand { min-height: 44px; display: inline-flex; align-items: center; }
+  .site-footer a, footer a, .faq-link, .arrow-link { display: inline-block; padding-block: 0.65rem; }
+  .hero-links a, .brief-links a { display: inline-block; padding-block: 0.7rem; }
+  input, select, textarea { font-size: 16px; min-height: 44px; }
+  body .btn, body .p-btn, body button.btn, [data-provider-locate] { font-size: 0.8125rem !important; min-height: 44px; }
+  .hero-find-sub a, .expect-note a, .p-btn { display: inline-flex; align-items: center; padding-block: 0.6rem; }
+  .expect-note { line-height: 2.2; }
+  label:has(input[type="radio"]), label:has(input[type="checkbox"]) { font-size: 0.8125rem; min-height: 44px; display: inline-flex; align-items: center; }
+  sup.tm { font-size: 0.75em; }
+}
