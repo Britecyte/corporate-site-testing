@@ -197,15 +197,20 @@ main#main.subpage > section:last-child {
 }
 main#main > section#contact,
 .contact-stage > section#contact {
-  min-height: 0;
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--site-header-h));
   height: auto;
   margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow: visible;
   padding-block: clamp(2rem, 5svh, 3.5rem) clamp(1.25rem, 3svh, 2rem);
 }
 #contact {
   position: relative;
-  overflow: hidden;
-  min-height: 0;
+  overflow: visible;
+  min-height: calc(100svh - var(--site-header-h));
   margin-bottom: 0;
 }
 #contact + .site-footer,
@@ -711,6 +716,49 @@ body[data-page="faq"] #faq {
   text-decoration: none;
 }
 #contact .contact-address a:hover { color: #fd893c; }
+
+/* Phone: one column, title then the form. The desktop statement size
+   and the portrait rule that shrinks every paragraph were fighting. */
+@media (max-aspect-ratio: 1/1) {
+  main#main > section#contact,
+  .contact-stage > section#contact,
+  #contact {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding-block: 1.5rem 2.25rem;
+    background-size: cover;
+    background-position: 62% 30%;
+  }
+  #contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+  #contact .contact-aside { display: contents; }
+  #contact .contact-layout h2.contact-perk {
+    grid-row: 1;
+    max-width: 11ch;
+    margin: 0;
+    font-size: var(--type-h2);
+    line-height: 1.02;
+  }
+  #contact .contact-card { grid-row: 2; padding: 1.15rem 1rem; gap: 0.85rem; }
+  #contact .contact-layout p.contact-card-title {
+    font-size: var(--type-h3);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  #contact .contact-portal {
+    grid-row: 3;
+    justify-self: stretch;
+    text-align: center;
+  }
+  #contact .contact-address { grid-row: 4; margin-top: 0.15rem; }
+  #contact .contact-form-split { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  #contact .contact-form-input,
+  #contact select.contact-form-input { font-size: 1rem; }
+}
 
 /* No frames. The heavier top edge was the glass highlight. */
 body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style, .gm-style *, .ld-marker, .hero, .hero *, .contact-form-input, .is-low)) {

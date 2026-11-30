@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="css/motion.css?v=20261114w" />
 <link rel="stylesheet" href="css/layout.css?v=20261120w" />
 <link rel="stylesheet" href="css/brief.css?v=20261120w" />
-<link rel="stylesheet" href="css/sections.css?v=20261129i" />
+<link rel="stylesheet" href="css/sections.css?v=20261129z" />
+<link rel="stylesheet" href="css/angie-face.css?v=20261129z" />
 <link rel="stylesheet" href="css/chrome.css?v=20261124zzh" />
 <link rel="stylesheet" href="css/mobile.css?v=2" />
 </head>
@@ -50,151 +51,108 @@
             </ul>
           </div>
         </div>
-        <figure class="pt-open-figure reveal">
-          <div class="compare pt-compare" data-compare role="group" aria-label="Before and after, midface">
-            <img class="compare-before" src="img/gallery/midface-cheek-beccio-before.webp" alt="Midface before" width="1000" height="707" />
-            <img class="compare-after" src="img/gallery/midface-cheek-beccio-after.webp" alt="Midface after" width="1000" height="707" />
-            <span class="compare-handle" aria-hidden="true"></span>
-            <span class="compare-tag compare-tag--before">Before</span>
-            <span class="compare-tag compare-tag--after">After</span>
-            <input type="range" min="0" max="100" value="50" step="1" class="visually-hidden" aria-label="Reveal before or after, midface" data-compare-range />
-          </div>
-          <figcaption>Drag to compare. Midface, before and after.</figcaption>
-        </figure>
       </div>
 
     </div>
     </div>
 
-    <div class="structure pt-how" id="structure-detail" data-detail data-theme="light" data-cross-section aria-labelledby="structure-title-2">
+    <div class="structure pt-how angie-lab" id="structure-detail" data-theme="light" data-cross-section aria-labelledby="structure-title">
       <div class="structure-sticky">
         <div class="structure-inner">
-
-          <div class="structure-visual">
-          <div class="structure-stage" aria-hidden="true">
-            <svg viewBox="-24 160 660 410" id="cross-section-2" role="presentation">
-              <defs>
-                <linearGradient id="cs-band-2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fd893c" stop-opacity="0.62"/>
-                  <stop offset="55%" stop-color="#fd893c" stop-opacity="0.30"/>
-                  <stop offset="100%" stop-color="#fd893c" stop-opacity="0.12"/>
-                </linearGradient>
-                <linearGradient id="cs-skin-2" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.35"/>
-                  <stop offset="48%" stop-color="#f7f2eb" stop-opacity="0.95"/>
-                  <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.35"/>
-                </linearGradient>
-                <linearGradient id="cs-dermis-2" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.06"/>
-                </linearGradient>
-                <clipPath id="cs-clip-2"><path id="cs-clip-path-2" d=""/></clipPath>
-              </defs>
-
-              <g id="cs-subject-2">
-              <!-- depth guides -->
-              <g class="cs-guides" stroke="#f7f2eb" stroke-opacity="0.16" fill="none">
-                <path d="M0 250h560M0 340h560M0 430h560M0 520h560"/>
-                <path d="M80 200v340M200 200v340M320 200v340M440 200v340"/>
-              </g>
-
-              <!-- skin: dermis under the surface line -->
-              <path id="cs-dermis-path-2" d="" fill="url(#cs-dermis-2)"/>
-              <path id="cs-basement-2" d="" stroke="#f7f2eb" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
-
-              <!-- adipose band -->
-              <path id="cs-band-path-2" d="" fill="url(#cs-band-2)"/>
-
-              <!-- adipocyte cells, clipped to band -->
-              <g clip-path="url(#cs-clip-2)" id="cs-cells-2" stroke="#ffd2ab" stroke-opacity="0.5" fill="#ffcf9f" fill-opacity="0.10"></g>
-
-              <!-- skin surface -->
-              <path id="cs-skin-path-2" d="" stroke="url(#cs-skin-2)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <!-- muscle plane -->
-              <path id="cs-muscle-path-2" d="" stroke="#f7f2eb" stroke-opacity="0.55" stroke-width="1.2" fill="none" stroke-dasharray="5 6"/>
-
-              <!-- host vessels (detail) -->
-              <g id="cs-vessels-2" fill="none" stroke="#e08a7a" stroke-opacity="0.8" stroke-width="1.4" stroke-linecap="round"></g>
-
-              <text id="cs-measure-label-2" x="520" y="200" fill="#f7f2eb" fill-opacity="0.8" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="end">ADIPOSE LAYER</text>
-              <text id="cs-time-2" data-timeline x="560" y="500" fill="#fd893c" font-size="11" font-weight="600" letter-spacing="1.6" text-anchor="end"></text>
-              <g fill="#f7f2eb" font-size="10" font-weight="600" letter-spacing="1.6" fill-opacity="0.72">
-                <text id="cs-skin-label-2" x="0" y="220">SKIN</text>
-                <text id="cs-muscle-label-2" x="0" y="446">MUSCLE / FASCIA</text>
-              </g>
-              <path id="cs-cannula-2" d="" stroke="#fd893c" stroke-width="3" stroke-linecap="round" fill="none"/>
-              </g>
-
-              <!-- refinement tray: hidden under the face until step 3, when it takes the stage -->
-              <g id="cs-tray-2" opacity="0"></g>
-            </svg>
-            <div class="cs-glow-stage" id="cs-glow-stage" data-glow-chart>
-              <svg viewBox="0 0 600 328" role="img" aria-label="Illustration: fullness rises right away, may soften as tissue remodels, then settles into a natural contour.">
-                <g class="pt-glow-grid">
-                  <path d="M40 250H580"/>
-                  <path d="M40 40V250"/>
-                  <path d="M200 40V250M380 40V250" stroke-dasharray="3 6"/>
+          <figure class="angie-face">
+            <span class="face-stack">
+              <img class="compare-before" src="images/gallery/angie-full-face-before.jpg" alt="Angie before Lipoderma, full face" />
+              <span class="face-after">
+                <span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="Angie after Lipoderma, full face" /></span>
+              </span>
+              <span class="face-zone" data-zone="1" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+              <span class="face-zone" data-zone="2" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+              <span class="face-zone" data-zone="3" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+              <span class="face-zone" data-zone="4" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+              <span class="face-zone" data-zone="5" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+              <span class="face-zone" data-zone="6" aria-hidden="true"><span class="after-xf"><img class="compare-after" src="images/gallery/angie-full-face-after.jpg" alt="" /></span></span>
+            </span>
+            <figcaption data-face-caption>Angie, before</figcaption>
+          </figure>
+    
+          <div class="face-aside">
+            <div class="structure-copy">
+              <h2 class="visually-hidden" id="structure-title">The layer under everything</h2>
+    
+              <div class="structure-step is-active" data-step="0">
+                <h3>A face is a stack of layers.<br>One of them does the shaping.</h3>
+                <p>Skin on top. Muscle and bone beneath. Between them, a layer of fat that holds the shape of everything above it.</p>
+              </div>
+    
+              <div class="structure-step" data-step="1">
+                <h3>Age and weight loss<br>take that layer first.</h3>
+                <p>As we age and lose facial fat, we can begin to look tired or older than we feel. Over time, whether through aging, weight loss, or other factors, these fat pads can diminish or shift, changing the contours we've come to recognize as our own.</p>
+              </div>
+    
+              <div class="structure-step" data-step="2">
+                <h3>Lipoderma is that tissue.<br>Donated and left whole.</h3>
+                <p>Human adipose tissue, processed to remove what the immune system reacts to and nothing else. The fat cells and the structure around them arrive intact.</p>
+              </div>
+    
+              <div class="structure-step" data-step="3">
+                <h3>Placed where it was lost.</h3>
+                <p>Through a cannula, into the layer beneath the skin. Volume is there right away because it is real tissue, not a stand-in for it. The skin above has something to rest on again.</p>
+              </div>
+    
+              <div class="structure-step" data-step="4">
+                <h3>Then your body takes over.</h3>
+                <p>The body's own cells and new blood vessels move in and gradually replace the donor tissue with tissue that is theirs. The initial fullness settles into a natural contour.</p>
+              </div>
+    
+              <div class="structure-meter" aria-hidden="true">
+                <span id="cs-step-label">01 / 05</span>
+                <span class="structure-meter-track"><span class="structure-meter-fill" id="cs-meter"></span></span>
+                <span id="cs-stage-label">Healthy layer</span>
+              </div>
+              <p class="structure-note">Based on Danilkovitch et al., 2026 and Chernoff, 2026.</p>
+            </div>
+    
+            <div class="structure-stage" aria-hidden="true">
+              <svg viewBox="0 232 640 322" id="cross-section" role="presentation">
+                <defs>
+                  <linearGradient id="cs-band" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fd893c" stop-opacity="0.62"/>
+                    <stop offset="55%" stop-color="#fd893c" stop-opacity="0.30"/>
+                    <stop offset="100%" stop-color="#fd893c" stop-opacity="0.12"/>
+                  </linearGradient>
+                  <linearGradient id="cs-skin" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+                    <stop offset="48%" stop-color="#f7f2eb" stop-opacity="0.92"/>
+                    <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.30"/>
+                  </linearGradient>
+                  <linearGradient id="cs-dermis" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f7f2eb" stop-opacity="0.20"/>
+                    <stop offset="100%" stop-color="#f7f2eb" stop-opacity="0.05"/>
+                  </linearGradient>
+                  <clipPath id="cs-clip"><path id="cs-clip-path" d=""/></clipPath>
+                </defs>
+                <g class="cs-guides" stroke="#f7f2eb" stroke-opacity="0.09" fill="none">
+                  <path d="M0 250h560M0 340h560M0 430h560M0 520h560"/>
+                  <path d="M80 200v340M200 200v340M320 200v340M440 200v340"/>
                 </g>
-                <path class="pt-glow-base" d="M40 210H70"/>
-                <path class="pt-glow-line" pathLength="1" d="M70 210C76 210 78 92 92 88C150 72 190 112 250 128C300 140 330 134 380 120C440 104 500 104 580 104"/>
-                <circle class="pt-glow-dot" cx="92" cy="88" r="5"/>
-                <circle class="pt-glow-dot" cx="250" cy="128" r="5"/>
-                <circle class="pt-glow-dot" cx="580" cy="104" r="5"/>
-                <text x="40" y="276">Day 1<tspan class="pt-glow-note" x="40" dy="18">Immediate volume</tspan></text>
-                <text x="200" y="276">Months 1–3<tspan class="pt-glow-note" x="200" dy="18">Gradual remodeling</tspan></text>
-                <text x="380" y="276">Months 3–6<tspan class="pt-glow-note" x="380" dy="18">Your own tissue takes over</tspan></text>
-                <text class="pt-glow-axis" x="34" y="34" text-anchor="start">Fullness</text>
+                <path id="cs-dermis-path" d="" fill="url(#cs-dermis)"/>
+                <path id="cs-basement" d="" stroke="#f7f2eb" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 5" fill="none"/>
+                <path id="cs-band-path" d="" fill="url(#cs-band)"/>
+                <g clip-path="url(#cs-clip)" id="cs-cells" stroke="#ffd2ab" stroke-opacity="0.5" fill="#ffcf9f" fill-opacity="0.10"></g>
+                <path id="cs-skin-path" d="" stroke="url(#cs-skin)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path id="cs-muscle-path" d="" stroke="#f7f2eb" stroke-opacity="0.28" stroke-width="1.2" fill="none" stroke-dasharray="5 6"/>
+                <g id="cs-vessels" fill="none" stroke="#e08a7a" stroke-opacity="0.85" stroke-width="1.4" stroke-linecap="round" clip-path="url(#cs-clip)" opacity="0"></g>
+                <path id="cs-cannula" d="" stroke="#fd893c" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <text id="cs-measure-label" x="520" y="200" fill="#f7f2eb" fill-opacity="0.55" font-size="10" font-weight="600" letter-spacing="1.6" text-anchor="end">ADIPOSE LAYER</text>
+                <text id="cs-time" data-timeline x="560" y="545" fill="#fd893c" font-size="11" font-weight="600" letter-spacing="1.6" text-anchor="end"></text>
+                <g fill="#f7f2eb" font-size="10" font-weight="600" letter-spacing="1.6" fill-opacity="0.34">
+                  <text id="cs-skin-label" x="0" y="220">SKIN</text>
+                  <text id="cs-muscle-label" x="0" y="446">MUSCLE</text>
+                </g>
               </svg>
             </div>
+    
           </div>
-            <div class="structure-meter" aria-hidden="true">
-              <span id="cs-step-label-2">01 / 07</span>
-              <span class="structure-meter-track"><span class="structure-meter-fill" id="cs-meter-2"></span></span>
-              <span id="cs-stage-label-2">Healthy layer</span>
-            </div>
-            <p class="structure-note">Based on Danilkovitch et al., 2026 and Chernoff, 2026.</p>
-          </div>
-
-          <div class="structure-copy">
-            <h2 class="visually-hidden" id="structure-title-2">The layer under everything</h2>
-
-            <div class="structure-step is-active" data-step="0">
-              <h3>There's more to fat than losing it.</h3>
-              <p>Fat plays an important role in giving our faces their natural contours, softness, and fullness.</p>
-            </div>
-
-            <div class="structure-step" data-step="1">
-              <h3>Age and weight loss<br>take that layer first.</h3>
-              <p>As we age and lose facial fat, we can begin to look tired or older than we feel. Over time, whether through aging, weight loss, or other factors, these fat pads can diminish or shift, changing the contours we've come to recognize as our own.</p>
-            </div>
-
-            <div class="structure-step" data-step="2">
-              <h3>Preserving what makes fat, fat.</h3>
-              <p>Donated fat arrives with blood cells and immune cells that would be rejected. Washing and processing remove them. The fat cells stay intact, so what triggers inflammation stays locked inside them.</p>
-            </div>
-
-            <div class="structure-step" data-step="3">
-              <h3>Placed where it was lost.</h3>
-              <p>Through a cannula, into the layer beneath the skin. The tissue goes in as real structure, cell by cell, exactly where the layer thinned.</p>
-            </div>
-
-            <div class="structure-step" data-step="4">
-              <h3>Volume, right away.</h3>
-              <p>The layer refills behind the cannula, and the skin above has something to rest on again.</p>
-            </div>
-
-            <div class="structure-step" data-step="5">
-              <h3>Fat has a glow-up era, too.</h3>
-              <p>Lipoderma provides immediate volume, but the journey doesn't stop there. Some patients may notice a temporary softening in fullness as the implanted tissue gradually remodels over the first few months — and your provider may recommend a touch-up to optimize contours.</p>
-            </div>
-
-            <div class="structure-step" data-step="6">
-              <h3>Then your body takes over.</h3>
-              <p>The body's own cells and new blood vessels move in and gradually replace the donor tissue with tissue that is theirs. The initial fullness settles into a natural contour.</p>
-            </div>
-
-          </div>
-
         </div>
       </div>
     </div>
@@ -362,5 +320,6 @@
 <script src="js/chrome.js?v=20261128a" data-part="footer"></script>
 
 <script type="module" src="js/main.js?v=20261129c"></script>
+<script src="js/angie-face.js?v=20261129z"></script>
 </body>
 </html>

@@ -69,11 +69,10 @@ main.subpage > section.patients { padding-top: 0; }
 }
 .pt-cols { display: grid; gap: 1rem clamp(1.5rem, 3vw, 3rem); }
 
-/* Opening: big promise on the left, the proof on the right. */
+/* Opening copy sits over the film. */
 .pt-open {
   display: grid;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: center;
+  max-width: 40rem;
 }
 .pt-title {
   margin: 0;
@@ -97,27 +96,33 @@ main.subpage > section.patients { padding-top: 0; }
   text-transform: none;
   color: var(--sx-orange);
 }
-.pt-open-lead {
+.patients .pt-open-lead {
   margin: clamp(1.5rem, 3.5svh, 2.25rem) 0 0;
-  max-width: none;
+  max-width: 34rem;
+  color: var(--sx-text);
 }
 .pt-open-split {
   display: grid;
   gap: 1.25rem 2rem;
-  align-items: center;
-  margin-top: 0.9rem;
-}
-@media (min-width: 40rem) {
-  .pt-open-split { grid-template-columns: minmax(0, 1.35fr) minmax(11rem, 0.7fr); }
+  align-items: start;
+  margin-top: 1.25rem;
 }
 .pt-open-body { display: grid; gap: 0.9rem; margin-top: 0; max-width: none; }
-.pt-concerns {
+.pt-open-body p { color: var(--sx-text); }
+.patients .pt-concerns {
   display: grid;
   gap: 0.85rem;
   margin: 0;
-  padding: 0.15rem 0 0 1.15rem;
+  padding: 0.35rem 0 0.35rem 1.15rem;
   list-style: none;
-  border-left: 2px solid var(--sx-orange);
+  position: relative;
+}
+.patients .pt-concerns::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--sx-orange);
 }
 .pt-concerns li {
   font-size: var(--type-small);
@@ -125,15 +130,6 @@ main.subpage > section.patients { padding-top: 0; }
   line-height: var(--lead-small);
   color: var(--sx-text);
 }
-.pt-open-figure { margin: 0; }
-.patients .pt-compare {
-  width: 100%;
-  max-width: none;
-  max-height: none;
-  aspect-ratio: 1000 / 707;
-  margin: 0;
-}
-.pt-open-figure figcaption,
 .pt-story figcaption,
 .pt-glow-chart figcaption {
   margin-top: 0.65rem;
@@ -141,8 +137,6 @@ main.subpage > section.patients { padding-top: 0; }
   letter-spacing: 0.04em;
   color: var(--sx-faint);
 }
-.pt-open-figure figcaption { color: var(--sx-text); text-shadow: 0 1px 10px rgba(0, 10, 28, 0.9); }
-
 /* Let's talk about fat: heading and copy share one rule. */
 .pt-fat {
   display: grid;
@@ -305,16 +299,13 @@ main.subpage > section.patients { padding-top: 0; }
 
 @media (min-aspect-ratio: 1/1) {
   .pt-stage { align-items: center; }
-  .pt-open {
-    grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
-    align-items: center;
-  }
+  .pt-open { max-width: 42rem; }
   .pt-film::after {
     background: rgba(0, 18, 48, 0.5);
   }
 }
 @media (min-width: 60rem) {
-  .pt-open { grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr); align-items: center; }
+  .pt-open { max-width: 44rem; }
   .pt-fat { grid-template-columns: 1fr; }
   .pt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-ask .pt-cols { grid-template-columns: 1fr; }
