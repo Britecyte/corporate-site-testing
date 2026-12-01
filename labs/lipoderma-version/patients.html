@@ -15,21 +15,21 @@
 <link rel="stylesheet" href="css/motion.css?v=20261114w" />
 <link rel="stylesheet" href="css/layout.css?v=20261120w" />
 <link rel="stylesheet" href="css/brief.css?v=20261120w" />
-<link rel="stylesheet" href="css/sections.css?v=20261129z" />
-<link rel="stylesheet" href="css/angie-face.css?v=20261130s" />
-<link rel="stylesheet" href="css/chrome.css?v=20261130c" />
+<link rel="stylesheet" href="css/sections.css?v=20261130a3" />
+<link rel="stylesheet" href="css/angie-face.css?v=20261130z" />
+<link rel="stylesheet" href="css/chrome.css?v=20261130x" />
 <link rel="stylesheet" href="css/mobile.css?v=2" />
 </head>
 <body data-page="patients">
 
 <div class="bg-field" aria-hidden="true"><div class="bg-shift"><i></i><i></i><i></i></div></div>
 
-<script src="js/chrome.js?v=20261130i" data-part="header"></script>
+<script src="js/chrome.js?v=20261130k" data-part="header"></script>
 
 <main id="main" class="subpage">
 
   <!-- ── Patients ─────────────────────────────────────────── -->
-  <section class="patients" id="audience" data-theme="light" aria-label="Patients">
+  <section class="patients" id="audience" data-theme="light" aria-label="Why fat matters">
     <div class="pt-stage">
     <div class="pt-film" aria-hidden="true">
       <video class="pt-chernoff" muted autoplay loop playsinline preload="auto" src="https://media.lipoderma.com/videos/SEXY%20CHERNOFF%20(1).mp4#t=24"></video>
@@ -55,7 +55,37 @@
 
     </div>
     </div>
+  </section>
 
+  <section class="section between-videos" id="angie-ba" data-theme="light" aria-label="Angie, full face, before and after">
+    <div class="wrap">
+      <figure class="between-ba">
+        <div class="compare align-angie" data-compare role="group" aria-label="Before and after, Angie, full face">
+          <img class="compare-before" src="images/gallery/angie-full-face-before.jpg?v=20261124" alt="Angie before Lipoderma, full face" loading="lazy" />
+          <img class="compare-after" src="images/gallery/angie-full-face-after.jpg?v=20261124" alt="Angie after Lipoderma, full face" loading="lazy" />
+          <span class="compare-handle" aria-hidden="true"></span>
+          <span class="compare-tag compare-tag--before">Before</span>
+          <span class="compare-tag compare-tag--after">After</span>
+          <input type="range" min="0" max="100" value="35" class="visually-hidden" aria-label="Reveal before or after" data-compare-range />
+        </div>
+        <figcaption>Angie · full face</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section between-videos" id="face-time" data-theme="light" aria-labelledby="face-time-title">
+    <div class="wrap between-grid">
+      <div class="between-copy">
+        <h2 class="display h2" id="face-time-title">Give fat some <span class="serif-italic">face time.</span></h2>
+        <p>Beneath the skin are naturally occurring pockets of fat that give our faces their shape, support, and softness.</p>
+        <p>As we age or lose weight, these fat pads can diminish or shift. Cheeks may become hollow, shadows may deepen beneath the eyes, and we can start to look more tired than we feel.</p>
+        <p>Collagen plays an important role in maintaining skin firmness, and topical products can help improve the appearance of the skin. But neither replaces the underlying fat that's been lost.</p>
+        <p>Looking refreshed is about more than adding volume. More than building collagen. It's about recognizing what's actually been lost. Fat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="patients">
     <div class="structure pt-how angie-lab" id="structure-detail" data-theme="light" data-cross-section aria-labelledby="structure-title">
       <div class="structure-sticky">
         <div class="structure-inner">
@@ -77,6 +107,7 @@
     
           <div class="face-aside">
             <div class="structure-copy">
+              <p class="angie-scroll">Scroll to see how it works</p>
               <h2 class="visually-hidden" id="structure-title">The layer under everything</h2>
     
               <div class="structure-step is-active" data-step="0">
@@ -156,7 +187,31 @@
         </div>
       </div>
     </div>
+  </section>
 
+  <section class="section between-videos" id="hands-lesson" data-theme="light" aria-labelledby="hands-title">
+    <div class="wrap between-copy">
+      <h2 class="display h2" id="hands-title">A hands-on <span class="serif-italic">lesson in fat.</span></h2>
+      <p>Sometimes, the difference fat makes is easier to see than explain.</p>
+      <figure class="lesson-photo" id="hands">
+        <img src="images/gallery/angie-hands.jpg?v=20261130u" alt="Angie's hands. One hand received Lipoderma." />
+        <figcaption>Same person. Two hands. Only one received Lipoderma, 3 cc in the left hand.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section between-videos" id="transfer" data-theme="light" aria-labelledby="transfer-title">
+    <div class="wrap between-copy">
+      <h2 class="display h2" id="transfer-title">Fat isn't new <span class="serif-italic">to aesthetics.</span></h2>
+      <p>In fact, plastic surgeons have been restoring lost facial fat for decades through a procedure known as fat transfer.</p>
+      <p>The idea is pretty simple: take fat from somewhere it's not wanted and put it somewhere it is. It makes sense. Why not replace lost fat with fat?</p>
+      <p>Traditionally, this has required harvesting fat from another area of the body through liposuction. While fat transfer remains a valuable option, not everyone is looking for a surgical procedure.</p>
+      <p>Turns out, getting fat back doesn't have to be such a big production.</p>
+      <p class="hero-find-sub"><a href="meet.html">Meet Lipoderma</a></p>
+    </div>
+  </section>
+
+  <section class="patients">
     <div class="wrap">
 
       <div class="pt-fat">
@@ -168,16 +223,24 @@
         <p class="pt-ask-q reveal">Restore What's Yours.<sup class="tm">™</sup></p>
       </div>
 
-      <div class="pt-stories">
+      <div class="pt-stories pt-interviews">
         <figure class="pt-story reveal">
           <div class="pt-story-frame">
-            <video controls playsinline preload="metadata" src="https://media.lipoderma.com/videos/patient-laura.mp4#t=2"></video>
+            <video controls playsinline preload="metadata" src="https://media.lipoderma.com/2026/02/Lipoderma-Provider-Interview-Dr.-Chernoff.mp4#t=2"></video>
           </div>
+          <figcaption>Provider Interview: Dr. Gregory Chernoff</figcaption>
         </figure>
         <figure class="pt-story reveal">
           <div class="pt-story-frame">
-            <video controls playsinline preload="metadata" src="https://media.lipoderma.com/videos/happy-client.mp4#t=2"></video>
+            <video controls playsinline preload="metadata" src="https://media.lipoderma.com/2026/05/Lipoderma-Provider-Interview-Dr.-Regina-Fearmonti-1.mp4#t=2"></video>
           </div>
+          <figcaption>Provider Interview: Dr. Regina Fearmonti</figcaption>
+        </figure>
+        <figure class="pt-story reveal">
+          <div class="pt-story-frame">
+            <video controls playsinline preload="metadata" src="https://media.lipoderma.com/2026/05/Lipoderma-Provider-Interview-Dr.-Saami-Khalifian.mp4#t=2"></video>
+          </div>
+          <figcaption>Provider Interview: Dr. Saami Khalifian</figcaption>
         </figure>
       </div>
 
@@ -317,9 +380,34 @@
 
 </main>
 
-<script src="js/chrome.js?v=20261130i" data-part="footer"></script>
+<script src="js/chrome.js?v=20261130k" data-part="footer"></script>
 
 <script type="module" src="js/main.js?v=20261129c"></script>
-<script src="js/angie-face.js?v=20261129z"></script>
+<script src="js/angie-face.js?v=20261130x"></script>
+<script>
+document.querySelectorAll("[data-compare]").forEach((el) => {
+  const range = el.querySelector("[data-compare-range]");
+  const set = (pct) => {
+    const v = Math.min(100, Math.max(0, pct));
+    el.style.setProperty("--pos", v + "%");
+    if (range) range.value = String(Math.round(v));
+  };
+  const fromEvent = (e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    return (x / r.width) * 100;
+  };
+  let dragging = false;
+  el.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    set(fromEvent(e));
+    try { el.setPointerCapture?.(e.pointerId); } catch (err) {}
+  });
+  el.addEventListener("pointermove", (e) => { if (dragging) set(fromEvent(e)); });
+  el.addEventListener("pointerup", () => { dragging = false; });
+  el.addEventListener("pointercancel", () => { dragging = false; });
+  set(range ? Number(range.value) : 50);
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
  * The map is Google Maps. The key is read from maps-key.js, which is gitignored.
  *
  * Hybrid of the live site's search and the testing build's presentation:
- *   - live: place search (ZIP via Zippopotam, cities/states via Nominatim), provider-name
+ *   - live: place search (Google Places; ZIP and Nominatim only if the key is missing), provider-name
  *     suggestions, name matches beat guessed places, featured providers first by default,
  *     the whole network always on the map, lazy map load, keyboard-friendly suggestions.
  *   - testing: miles on every card, Call / Website actions, text filter that also reads
@@ -225,6 +225,8 @@ export async function initProviders() {
   let markers = new Map();
   let geoTimer = 0;
   let geoAbort = null;
+  let placesLib = null;
+  let placesFailed = false;
   let renderTimer = 0;
 
   /* ── derived state ───────────────────────────────────────── */
@@ -598,7 +600,14 @@ export async function initProviders() {
     focusProvider(p);
   }
 
-  function pickPlace(s) {
+  async function pickPlace(s) {
+    if (!Number.isFinite(s.lat) && s.placeId) {
+      try {
+        const located = await locateGooglePlace(s);
+        if (located) Object.assign(s, located);
+      } catch { /* leave the suggestion unpicked */ }
+    }
+    if (!Number.isFinite(s.lat)) return;
     state.picked = false;
     state.reach = 'near';
     state.query = s.label;
@@ -670,17 +679,187 @@ export async function initProviders() {
       state.selectedOrigin = null;
       return;
     }
-    if (!places.length) {
+    const best = places[0];
+    if (!best || !Number.isFinite(best.lat)) {
       state.selectedOrigin = null;
       return;
     }
-    const best = places[0];
     const changed = state.selectedOrigin?.id !== best.id;
     state.selectedOrigin = best;
     state.userLocation = null;
     state.locationStatus = 'idle';
     state.reach = 'near';
     if (changed && map) map.flyTo([best.lat, best.lng], best.zoom || 8, { duration: 0.8 });
+  }
+
+  function placeText(value) {
+    if (!value) return '';
+    if (typeof value === 'string') return value;
+    return value.text || String(value);
+  }
+
+  async function googlePlaces() {
+    if (placesLib) return placesLib;
+    const maps = await loadGoogleMaps();
+    placesLib = await maps.importLibrary('places');
+    return placesLib;
+  }
+
+  function labelFromPrediction(prediction) {
+    const types = prediction.types || [];
+    const main = placeText(prediction.mainText);
+    const secondary = placeText(prediction.secondaryText);
+    const isState = types.includes('administrative_area_level_1') && !types.includes('locality');
+    if (isState) return main || placeText(prediction.text).replace(/, USA$/i, '');
+    const state = (secondary.match(/\b([A-Z]{2})\b/) || [])[1] || '';
+    if (main && state) return `${main}, ${state}`;
+    return placeText(prediction.text).replace(/, USA$/i, '');
+  }
+
+  async function locateGooglePlace(item) {
+    const { Place } = await googlePlaces();
+    const place = new Place({ id: item.placeId });
+    await place.fetchFields({ fields: ['location', 'addressComponents', 'types'] });
+    const loc = place.location;
+    if (!loc) return null;
+    const comps = place.addressComponents || [];
+    const part = (type) => comps.find((c) => (c.types || []).includes(type));
+    const state = part('administrative_area_level_1')?.shortText || item.state || '';
+    const city = part('locality')?.longText || part('postal_town')?.longText || '';
+    const zip = part('postal_code')?.longText || '';
+    const types = place.types || [];
+    const isState = types.includes('administrative_area_level_1') && !city;
+    return {
+      lat: typeof loc.lat === 'function' ? loc.lat() : loc.lat,
+      lng: typeof loc.lng === 'function' ? loc.lng() : loc.lng,
+      state,
+      scope: isState ? 'state' : 'place',
+      zoom: isState ? 6 : (zip && !city ? 10 : 8),
+      label: isState
+        ? (STATE_NAMES[state] || item.label)
+        : (city && state ? `${city}, ${state}${zip ? ` ${zip}` : ''}` : item.label),
+    };
+  }
+
+  async function googlePlaceSuggestions(raw) {
+    const { AutocompleteSuggestion } = await googlePlaces();
+    const { suggestions } = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: raw,
+      includedRegionCodes: ['us'],
+      includedPrimaryTypes: ['locality', 'administrative_area_level_1', 'postal_code'],
+      language: 'en-US',
+      region: 'us',
+    });
+    const found = suggestions.map((s) => s.placePrediction).filter(Boolean).slice(0, 5).map((prediction) => {
+      const types = prediction.types || [];
+      const isState = types.includes('administrative_area_level_1') && !types.includes('locality');
+      const secondary = placeText(prediction.secondaryText);
+      return {
+        id: `google-${prediction.placeId}`,
+        placeId: prediction.placeId,
+        label: labelFromPrediction(prediction),
+        lat: NaN,
+        lng: NaN,
+        zoom: isState ? 6 : (types.includes('postal_code') ? 10 : 8),
+        scope: isState ? 'state' : 'place',
+        state: isState ? stateCode(placeText(prediction.mainText)) : ((secondary.match(/\b([A-Z]{2})\b/) || [])[1] || ''),
+      };
+    }).filter((place) => place.label);
+    if (found[0]) {
+      const located = await locateGooglePlace(found[0]);
+      if (located) Object.assign(found[0], located);
+    }
+    return found;
+  }
+
+  // Cities already in the directory, so a prefix like "new" can offer New York
+  // before an outside gazetteer returns a hamlet with that exact name.
+  function directoryPlaces(raw) {
+    const q = raw.trim().toLowerCase();
+    const out = [];
+    const abbr = stateQuery(q);
+    if (abbr) {
+      const same = providers.filter((p) => p.state === abbr);
+      if (same.length) {
+        out.push({
+          id: `dir-state-${abbr}`,
+          lat: same.reduce((sum, p) => sum + p.lat, 0) / same.length,
+          lng: same.reduce((sum, p) => sum + p.lng, 0) / same.length,
+          zoom: 6,
+          scope: 'state',
+          state: abbr,
+          label: STATE_NAMES[abbr] || abbr,
+        });
+      }
+    }
+    const seen = new Set();
+    providers.forEach((p) => {
+      const city = String(p.city || '').trim();
+      const label = `${city}, ${p.state}`;
+      if (city.length < 3 || !city.toLowerCase().startsWith(q) || seen.has(label)) return;
+      seen.add(label);
+      const same = providers.filter((x) => x.city === p.city && x.state === p.state);
+      out.push({
+        id: `dir-${label}`,
+        lat: same.reduce((sum, x) => sum + x.lat, 0) / same.length,
+        lng: same.reduce((sum, x) => sum + x.lng, 0) / same.length,
+        zoom: 8,
+        scope: 'place',
+        state: p.state,
+        label,
+      });
+    });
+    return out;
+  }
+
+  async function nominatimPlaces(raw, signal) {
+    const found = directoryPlaces(raw);
+    const zip = raw.match(/\b\d{5}\b/)?.[0];
+    if (zip) {
+      const zr = await fetch(`https://api.zippopotam.us/us/${zip}`, { signal });
+      if (zr.ok) {
+        const place = (await zr.json()).places?.[0];
+        if (place) {
+          found.unshift({
+            id: `zip-${zip}`,
+            lat: Number(place.latitude),
+            lng: Number(place.longitude),
+            zoom: 10,
+            scope: 'place',
+            state: place['state abbreviation'],
+            label: `${place['place name']}, ${place['state abbreviation']} ${zip}`,
+          });
+        }
+      }
+    }
+    const nr = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=us&limit=8&q=${encodeURIComponent(raw)}`,
+      { signal, headers: { 'Accept-Language': 'en' } },
+    );
+    if (nr.ok) {
+      const places = (await nr.json()).slice().sort((a, b) => (b.importance || 0) - (a.importance || 0));
+      const kindOf = (place) => place.addresstype || place.type || '';
+      const states = places.filter((place) => kindOf(place) === 'state');
+      const cities = places.filter((place) => (
+        ['city', 'town', 'village', 'municipality', 'postcode'].includes(kindOf(place))
+      ));
+      const pool = stateQuery(raw.toLowerCase()) && states.length ? states : cities;
+      pool.forEach((place) => {
+        const label = placeLabel(place);
+        if (!label || found.some((item) => item.label === label)) return;
+        const scope = kindOf(place) === 'state' ? 'state' : 'place';
+        found.push({
+          id: `place-${place.place_id}`,
+          lat: Number(place.lat),
+          lng: Number(place.lon),
+          zoom: scope === 'state' ? 6 : (kindOf(place) === 'postcode' ? 10 : 8),
+          scope,
+          state: stateCode(place.address?.state),
+          label,
+        });
+      });
+    }
+    return found.filter((place) => placeScore(place) > 0).slice(0, 5);
   }
 
   function scheduleGeocode(raw, commitPlace = false) {
@@ -698,59 +877,21 @@ export async function initProviders() {
     geoTimer = window.setTimeout(async () => {
       state.placeStatus = 'loading';
       try {
-        const found = [];
-        const zip = raw.match(/\b\d{5}\b/)?.[0];
-        if (zip) {
-          const zr = await fetch(`https://api.zippopotam.us/us/${zip}`, { signal });
-          if (zr.ok) {
-            const place = (await zr.json()).places?.[0];
-            if (place) {
-              found.push({
-                id: `zip-${zip}`,
-                lat: Number(place.latitude),
-                lng: Number(place.longitude),
-                zoom: 10,
-                scope: 'place',
-                state: place['state abbreviation'],
-                label: `${place['place name']}, ${place['state abbreviation']} ${zip}`,
-              });
-            }
+        let found = null;
+        if (!placesFailed && await mapsKey()) {
+          try {
+            found = await googlePlaceSuggestions(raw);
+          } catch (err) {
+            if (signal.aborted) return;
+            placesFailed = true;
+            found = null;
           }
         }
-        const nr = await fetch(
-          `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=us,ca&limit=5&q=${encodeURIComponent(raw)}`,
-          { signal },
-        );
-        if (nr.ok) {
-          const places = await nr.json();
-          const wantsCounty = /\bcounty\b/i.test(raw);
-          const kindOf = (place) => place.addresstype || place.type || '';
-          const states = places.filter((place) => kindOf(place) === 'state');
-          const cities = places.filter((place) => (
-            ['city', 'town', 'village', 'hamlet', 'municipality', 'postcode', 'suburb'].includes(kindOf(place))
-          ));
-          const pool = stateQuery(raw.toLowerCase()) && states.length
-            ? states
-            : (cities.length && !wantsCounty ? cities : places);
-          pool.forEach((place) => {
-            const label = placeLabel(place);
-            if (!label || found.some((item) => item.label === label)) return;
-            const scope = kindOf(place) === 'state' ? 'state' : 'place';
-            found.push({
-              id: `place-${place.place_id}`,
-              lat: Number(place.lat),
-              lng: Number(place.lon),
-              zoom: scope === 'state' ? 6 : (kindOf(place) === 'postcode' ? 10 : 8),
-              scope,
-              state: stateCode(place.address?.state),
-              label,
-            });
-          });
-        }
-        found.sort((a, b) => placeScore(b) - placeScore(a));
-        const useful = found.filter((place) => placeScore(place) > 0);
-        state.places = useful.slice(0, 5);
-        state.placeStatus = useful.length ? 'ready' : 'empty';
+        if (signal.aborted) return;
+        if (!found) found = await nominatimPlaces(raw, signal);
+        if (signal.aborted) return;
+        state.places = found.slice(0, 5);
+        state.placeStatus = state.places.length ? 'ready' : 'empty';
         if (commitPlace && state.places[0]) {
           pickPlace(state.places[0]);
           return;

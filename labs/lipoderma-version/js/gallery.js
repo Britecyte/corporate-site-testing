@@ -2,17 +2,8 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261128i', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261130x', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LOW_DPI = new Set([
-  'loren-12mo',
-  'manu-6mo',
-  'under-eyes-ptak',
-  'midface-platform',
-  'hands-2mo',
-  'hands-12mo',
-]);
-
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
@@ -20,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261121`;
+  return `../${p.replace(/^\.\//, '')}?v=20261130x`;
 }
 
 function framesFor(ex) {
@@ -143,14 +134,13 @@ async function boot() {
 
     shown.forEach((cat) => {
       cat.examples.forEach((ex) => {
-        const low = LOW_DPI.has(ex.slug) ? ' is-low' : '';
         const photo = ex.image
           ? `<img class="case-photo" src="${fmt(resolvePath(ex.image))}" alt="${fmt(ex.title || 'Before and after')}" loading="lazy" />`
           : caseMedia(ex);
         const credit = ex.courtesy ? `<span class="case-credit">Courtesy of ${fmt(ex.courtesy)}</span>` : '';
         cards.push(`
           <article class="case" data-slug="${fmt(ex.slug)}" data-title="${fmt(cat.label)}" data-credit="${fmt(ex.courtesy || '')}">
-            <div class="case-media${low}">
+            <div class="case-media">
               ${photo}
             </div>
             <div class="case-body">

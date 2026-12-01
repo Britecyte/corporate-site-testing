@@ -73,6 +73,23 @@
   .face-zone[data-zone="4"] { opacity: var(--c4, 0); -webkit-mask-image: var(--zm4); mask-image: var(--zm4); }
   .face-zone[data-zone="5"] { opacity: var(--c5, 0); -webkit-mask-image: var(--zm5); mask-image: var(--zm5); }
   .face-zone[data-zone="6"] { opacity: var(--c6, 0); -webkit-mask-image: var(--zm6); mask-image: var(--zm6); }
+  .angie-lab .angie-scroll {
+    position: static;
+    z-index: 4;
+    margin: 0 0 0.55rem;
+    transform: none;
+    font-size: var(--type-micro);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    line-height: 1;
+    color: rgba(246, 241, 234, 0.78);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .angie-lab.is-scrolled .angie-scroll { opacity: 0; }
+
   .angie-face figcaption {
     position: absolute;
     z-index: 3;
@@ -101,7 +118,9 @@
     justify-content: center;
     gap: clamp(1rem, 3.2cqw, 2.25rem);
   }
-  .angie-lab .structure-copy { order: 1; min-height: 0; align-content: start; }
+  .angie-lab .structure-copy { order: 1; min-height: 0; align-content: start; grid-template-rows: auto auto; }
+  .angie-lab .angie-scroll { grid-area: 1 / 1; align-self: start; }
+  .angie-lab .structure-step { grid-area: 2 / 1; }
   .angie-lab .structure-stage { order: 2; width: 105%; align-self: flex-end; margin: 0 -4.5% 0 0; }
   /* glass.css gives every .structure-stage a frosted card; here the diagram sits straight on the photo */
   .angie-lab .structure-stage { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -145,6 +164,17 @@
       width: min(100%, 40svh * 1.5);
       height: auto;
       aspect-ratio: 3 / 2;
+    }
+    .angie-lab .structure-inner { padding-top: 1.55rem; }
+    .angie-lab .structure-copy { position: static; }
+    .angie-lab .angie-scroll {
+      position: absolute;
+      top: 0.55rem;
+      left: 0;
+      right: 0;
+      margin: 0;
+      text-align: center;
+      text-shadow: none;
     }
     .angie-lab .face-stack { transform: none; }
     .angie-face::after { background: none; }

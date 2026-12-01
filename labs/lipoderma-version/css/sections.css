@@ -22,6 +22,12 @@
   color: var(--sx-text);
 }
 main.subpage > section.patients { padding-top: 0; }
+main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0; }
+#angie-ba .between-ba { max-width: 52rem; margin-inline: auto; }
+#hands-lesson .lesson-photo { width: min(32rem, 100%); justify-self: start; }
+#hands-lesson .between-copy,
+#transfer .between-copy,
+#face-time .between-copy { max-width: 46rem; }
 .pt-stage {
   position: relative;
   display: grid;
@@ -175,6 +181,7 @@ main.subpage > section.patients { padding-top: 0; }
 
 /* Patient stories */
 .pt-stories { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+.pt-interviews { margin-top: clamp(1rem, 2vw, 1.5rem); }
 .pt-story { margin: 0; }
 .pt-story-frame {
   position: relative;
@@ -310,6 +317,7 @@ main.subpage > section.patients { padding-top: 0; }
   .pt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-ask .pt-cols { grid-template-columns: 1fr; }
   .pt-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pt-interviews { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pt-glow { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
   .pt-table table, .pt-table thead, .pt-table tbody { display: block; }
   .pt-table tbody {

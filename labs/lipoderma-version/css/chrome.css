@@ -759,11 +759,10 @@ body[data-page="faq"] #faq {
 }
 
 /* No frames. The heavier top edge was the glass highlight. */
-body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style, .gm-style *, .ld-marker, .hero, .hero *, .contact-form-input, .is-low)) {
+body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style, .gm-style *, .ld-marker, .hero, .hero *, .contact-form-input)) {
   border: 0 !important;
   outline: 0;
 }
-.is-low { border: 2px solid #e10600 !important; }
 
 /* The provider list is one frosted panel, same glass as the contact card.
    Rows are separated by hairlines. No photo behind the list. */
@@ -836,7 +835,7 @@ body :where(:not(svg, svg *, .leaflet-container, .leaflet-container *, .gm-style
     width: calc((100cqi - clamp(1.75rem, 4vw, 3.5rem)) * 1.15 / 3);
     justify-self: end;
   }
-  #face-time .between-grid { grid-template-columns: minmax(0, 1fr) auto; }
+  #face-time .between-grid { grid-template-columns: minmax(0, 46rem); }
   #face-time .between-copy p { max-width: none; }
 }
 @media (max-aspect-ratio: 1/1) {
