@@ -8,6 +8,11 @@
   color: var(--on-dark);
   overflow: hidden;
 }
+body[data-page="gallery"] .page-head {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
 
 .page-head::before {
   content: "";

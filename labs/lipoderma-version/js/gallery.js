@@ -11,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261201t`;
+  return `../${p.replace(/^\.\//, '')}?v=20261202a`;
 }
 
 function framesFor(ex) {
