@@ -92,8 +92,12 @@ function installPin(maps) {
     if (!projection || !this.div) return;
     const point = projection.fromLatLngToDivPixel(this.position);
     if (!point) return;
-    this.div.style.left = `${point.x}px`;
-    this.div.style.top = `${point.y - 24}px`;
+    const n = this.stack || 1;
+    const i = this.stackIndex || 0;
+    const radius = n > 1 ? 16 : 0;
+    const angle = n > 1 ? (2 * Math.PI * i) / n : 0;
+    this.div.style.left = `${point.x + Math.cos(angle) * radius}px`;
+    this.div.style.top = `${point.y - 24 + Math.sin(angle) * radius}px`;
   };
   Pin.prototype.onRemove = function onRemove() {
     this.div?.remove();
@@ -313,7 +317,7 @@ export async function initProviders() {
   }
 
   function placeFieldMatches(q) {
-    if (!q || q.length < 2) return null;
+    if (!q || q.length < 2 || /^\d{5}$/.test(q)) return null;
     const abbr = stateQuery(q, { abbreviations: false });
     if (abbr) return providers.filter((p) => p.state === abbr);
     return providers.filter((p) => tokensMatch([p.city, p.address, p.zip], q));
@@ -443,7 +447,7 @@ export async function initProviders() {
     if (map) return;
     if (!(await mapsKey())) {
       mapEl.innerHTML = '<p class="provider-map-note">Map unavailable. The list is still current.</p>';
-      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {} };
+      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {}, fitTo() {} };
       return;
     }
     try {
@@ -489,15 +493,37 @@ export async function initProviders() {
         },
         getZoom() { return gmap.getZoom() ?? 4; },
         invalidateSize() { maps.event.trigger(gmap, 'resize'); },
+        fitTo(points) {
+          const pts = points.filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+          if (!pts.length) return;
+          if (pts.length === 1) {
+            gmap.setCenter(pts[0]);
+            gmap.setZoom(11);
+            return;
+          }
+          const bounds = new maps.LatLngBounds();
+          pts.forEach((p) => bounds.extend(p));
+          gmap.fitBounds(bounds, 64);
+        },
       };
 
+      const stacks = new Map();
+      providers.forEach((p) => {
+        const key = `${Number(p.lat).toFixed(3)},${Number(p.lng).toFixed(3)}`;
+        if (!stacks.has(key)) stacks.set(key, []);
+        stacks.get(key).push(p);
+      });
       const bounds = new maps.LatLngBounds();
       providers.forEach((p) => {
+        const key = `${Number(p.lat).toFixed(3)},${Number(p.lng).toFixed(3)}`;
+        const group = stacks.get(key);
         const label = [p.doctor || p.practice, p.practice && p.doctor ? p.practice : '', [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' — ');
         const pin = new Pin(maps, { lat: p.lat, lng: p.lng }, () => {
           trackProviderClick('provider_map_marker_select', p);
           focusProvider(p, { fly: false });
         }, label);
+        pin.stack = group.length;
+        pin.stackIndex = group.indexOf(p);
         pin.setMap(gmap);
         markers.set(p.id, pin);
         bounds.extend(pin.position);
@@ -510,7 +536,7 @@ export async function initProviders() {
       scheduleMapRefresh();
     } catch {
       mapEl.innerHTML = '<p class="provider-map-note">Map unavailable. The list is still current.</p>';
-      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {} };
+      map = { flyTo() {}, getZoom() { return 4; }, invalidateSize() {}, fitTo() {} };
       setStatus('Map unavailable. The list is still current.');
     }
   }
@@ -606,6 +632,11 @@ export async function initProviders() {
 
     if (resetScroll) listEl.scrollTop = 0;
     setStatus(statusText(origin) || `${rows.length} provider${rows.length === 1 ? '' : 's'}`);
+    if (filtering && rows.length && map?.fitTo) {
+      const points = rows.map(({ p }) => ({ lat: p.lat, lng: p.lng }));
+      if (origin && Number.isFinite(origin.lat)) points.push({ lat: origin.lat, lng: origin.lng });
+      map.fitTo(points);
+    }
 
     if (locateBtn) {
       locateBtn.textContent = state.locationStatus === 'loading' ? 'Locating…'

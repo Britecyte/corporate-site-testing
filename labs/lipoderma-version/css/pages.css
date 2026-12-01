@@ -40,7 +40,33 @@ body[data-page="gallery"] .gallery-page__grid {
   width: 100%;
   max-width: none;
   padding-inline: var(--gutter);
-  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  padding-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+body[data-page="gallery"] .gallery-kicker {
+  margin: 0 0 0.75rem;
+  font-size: var(--type-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: #f6f1ea;
+}
+
+body[data-page="gallery"] .gallery-chapter__title {
+  margin: 0;
+  padding-inline: var(--gutter);
+  font-family: var(--font-display);
+  font-weight: var(--weight-body);
+  font-size: var(--type-h2);
+  line-height: var(--lead-heading);
+  color: #f6f1ea;
+}
+
+body[data-page="gallery"] .gallery-chapter__lede {
+  margin: 0.75rem 0 1.25rem;
+  padding-inline: var(--gutter);
+  max-width: min(46rem, 100%);
+  color: rgba(246, 241, 234, 0.86);
 }
 
 .page-head::before {

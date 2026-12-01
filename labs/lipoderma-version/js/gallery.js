@@ -2,7 +2,7 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261202c', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261202o', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -11,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261202a`;
+  return `../${p.replace(/^\.\//, '')}?v=20261202p`;
 }
 
 function framesFor(ex) {
@@ -107,6 +107,7 @@ function bindCompare(el) {
 }
 
 async function boot() {
+  const year = document.querySelector('[data-year-cases]');
   const grid = document.querySelector('[data-cases]');
   const lb = document.querySelector('[data-lightbox]');
   if (!grid) return;
@@ -145,17 +146,22 @@ async function boot() {
     `;
   };
 
+  const yearNames = {
+    'manu-jaw-row': 'Manu',
+    'hands-row': 'Hand patient',
+  };
   const rowCards = [];
   const otherCards = [];
   categories.forEach((cat) => {
     cat.examples.forEach((ex) => {
-      if (Array.isArray(ex.row)) rowCards.push(cardHtml(cat, ex));
+      if (Array.isArray(ex.row)) rowCards.push(cardHtml({ ...cat, label: yearNames[ex.slug] || cat.label }, { ...ex, caption: '' }));
       else otherCards.push(cardHtml(cat, ex));
     });
   });
 
-  grid.innerHTML = [...rowCards, ...otherCards].join('') || '<p class="case-empty">No cases yet.</p>';
-  grid.querySelectorAll('[data-case-compare]').forEach((el) => {
+  if (year) year.innerHTML = rowCards.join('');
+  grid.innerHTML = otherCards.join('') || '<p class="case-empty">No cases yet.</p>';
+  document.querySelectorAll('[data-case-compare]').forEach((el) => {
     bindCompare(el);
     const frames = readFrames(el);
     if (frames.length > 2) {
@@ -257,10 +263,11 @@ async function boot() {
 
   const onCardClick = (e) => {
     const card = e.target.closest('.case');
-    if (!card || !grid.contains(card)) return;
+    if (!card) return;
     open(card);
   };
   grid.addEventListener('click', onCardClick);
+  year?.addEventListener('click', onCardClick);
 
   // Capture phase so the close control wins even if the photo layer sits on top.
   document.addEventListener('pointerdown', (e) => {
