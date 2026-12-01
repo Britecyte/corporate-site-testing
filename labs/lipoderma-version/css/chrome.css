@@ -45,8 +45,7 @@ html.nav-open .site-header { padding-right: var(--scrollbar-w, 0px); }
 }
 .mobile-nav .mobile-nav-cta:hover { color: #002b63; }
 
-/* Current page in the bar and footer. */
-.footer-col a[aria-current="page"] { color: #c45a1a; }
+/* Current page in the footer uses the same orange as the landscape nav. */
 
 /* Subpages: the first block clears the fixed header; sections size naturally (including on mobile/portrait). */
 .subpage > section:first-child { padding-top: calc(var(--site-header-h) + clamp(2.5rem, 8svh, 5.5rem)); }
@@ -60,7 +59,7 @@ main#main.subpage > section:last-child {
 .brief-section.subpage-close p.subpage-close-cta { margin-top: clamp(2.75rem, 6svh, 4rem); display: flex; justify-content: center; }
 
 /* ---------- Header bar (was in brief.css and layout.css) ---------- */
-.header-nav { gap: clamp(0.65rem, 0.9vw, 1.05rem); }
+.header-nav { gap: clamp(1rem, 1.8vw, 1.85rem); }
 .mobile-nav-links a { box-shadow: inset 0 -1px 0 rgba(246, 241, 234, 0.2); }
 .mobile-nav-links a:last-child { box-shadow: none; }
 .header-nav a { letter-spacing: 0.11em; font-size: var(--type-label); }
@@ -124,6 +123,7 @@ main#main.subpage > section:last-child {
   gap: 1.25rem 1.75rem;
   align-items: start;
 }
+.footer-tagline .tm { font-size: 0.45em; vertical-align: super; margin-left: 0.06em; color: inherit; font-family: var(--font-sans); font-style: normal; }
 .footer-col h3 {
   margin-bottom: 0.45rem;
   font-family: var(--font-sans);
@@ -133,12 +133,31 @@ main#main.subpage > section:last-child {
   color: rgba(246, 241, 234, 0.7);
 }
 .footer-col a {
+  position: relative;
+  width: fit-content;
   padding-block: 0.22rem;
   font-size: var(--type-small);
   line-height: var(--lead-small);
   color: #f6f1ea;
 }
-.footer-col a:hover { color: #fd893c; }
+.footer-col a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.12rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out);
+}
+.footer-col a:hover { color: #f6f1ea; }
+.footer-col a.is-current,
+.footer-col a[aria-current="page"] { color: #fd893c; }
+.footer-col a:hover::after,
+.footer-col a.is-current::after,
+.footer-col a[aria-current="page"]::after { transform: scaleX(1); }
 .footer-cols .footer-col:first-child {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -904,6 +923,10 @@ main.subpage > section.expect { padding-top: 0; }
   font-size: var(--type-h2);
   line-height: var(--lead-title);
 }
+
+.expect-aside-q em,
+.expect-aside-q span { color: var(--sx-orange); font-style: italic; }
+.expect-aside-q .tm { font-size: 0.45em; vertical-align: super; margin-left: 0.06em; font-style: normal; font-family: var(--font-sans); }
 
 .between-copy .expect-note {
   font-size: var(--type-caption);

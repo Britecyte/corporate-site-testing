@@ -6,19 +6,18 @@
       "desc": "Full-face volume after time or weight change.",
       "examples": [
         {
-          "slug": "loren-12mo",
-          "image": "images/gallery/loren-sheet.jpg",
-          "caption": "Loren · before and 12 months"
-        },
-        {
           "slug": "angie-full-face",
           "before": "images/gallery/angie-full-face-before.jpg",
           "after": "images/gallery/angie-full-face-after.jpg"
         },
         {
-          "slug": "manu-6mo",
-          "image": "images/gallery/manu-6mo.jpg",
-          "caption": "Manu · 6 months"
+          "slug": "manu-jaw-row",
+          "caption": "Before, after, and 6 months",
+          "row": [
+            { "src": "images/gallery/case-01-jawline-beccio-before.png", "label": "Before" },
+            { "src": "images/gallery/case-01-jawline-beccio-after.png", "label": "After" },
+            { "src": "images/gallery/manu-6mo.jpg", "label": "6 months" }
+          ]
         }
       ]
     },
@@ -93,14 +92,6 @@
       "quizInterest": "Facial volume",
       "examples": [
         {
-          "slug": "jawline-beccio-profile",
-          "title": "Familiar from every angle.",
-          "story": "Jawline support restored without changing the face you know.",
-          "before": "images/gallery/case-01-jawline-beccio-before.png",
-          "after": "images/gallery/case-01-jawline-beccio-after.png",
-          "courtesy": "Michelle Beccio, FNP-BC"
-        },
-        {
           "slug": "jawline-fearmonti-male",
           "title": "Restored, not reshaped.",
           "story": "Lower-face volume replaced with restraint.",
@@ -117,17 +108,13 @@
       "quizInterest": "Hands",
       "examples": [
         {
-          "slug": "hands-12mo",
-          "image": "images/gallery/hands-12mo-after.jpg",
-          "caption": "Hands · 12 months"
-        },
-        {
-          "slug": "hands-woodby",
-          "title": "Cushion restored, structure softened.",
-          "story": "Veins and tendons less prominent across the back of the hand.",
-          "before": "images/gallery/case-06-hands-woodby-before.png",
-          "after": "images/gallery/case-06-hands-woodby-after.png",
-          "courtesy": "Carrie Woodby, NP"
+          "slug": "hands-row",
+          "caption": "Before, after, and 12 months",
+          "row": [
+            { "src": "images/gallery/case-06-hands-woodby-before.png", "label": "Before" },
+            { "src": "images/gallery/case-06-hands-woodby-after.png", "label": "After" },
+            { "src": "images/gallery/hands-12mo-after.png", "label": "12 months" }
+          ]
         },
         {
           "slug": "hands-beccio-ring",

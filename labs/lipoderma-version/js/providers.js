@@ -4,7 +4,7 @@
  *
  * Hybrid of the live site's search and the testing build's presentation:
  *   - live: place search (Google Places; ZIP and Nominatim only if the key is missing), provider-name
- *     suggestions, name matches beat guessed places, featured providers first by default,
+ *     suggestions, name matches beat guessed places, default list A–Z by provider first name,
  *     the whole network always on the map, lazy map load, keyboard-friendly suggestions.
  *   - testing: miles on every card, Call / Website actions, text filter that also reads
  *     address and specialties, and list scrolling that never moves the page.
@@ -153,27 +153,80 @@ function matchesName(p, normalized) {
   return Boolean(normalized) && tokensMatch([p.doctor, p.practice], normalized);
 }
 
-function featuredRank(p) {
-  const rank = Number(p?.featuredRank);
-  return Number.isFinite(rank) && rank > 0 ? rank : Number.POSITIVE_INFINITY;
-}
-
-// A–Z by practice name (ignoring a leading "The"), then by doctor's last name.
-// Featured rank no longer reorders the list.
-function lastNameKey(p) {
-  const parts = String(p?.doctor || '').replace(/\b(dr|md|do|facs)\b\.?,?/gi, '').trim().split(/\s+/);
-  const last = parts.length > 1 ? parts[parts.length - 1] : parts[0] || '';
-  return `${last} ${parts.slice(0, -1).join(' ')}`.trim();
+function parseDoctorName(doctor) {
+  const parts = String(doctor || '').replace(/\b(dr|md|do|facs|np|pa)\b\.?,?/gi, '').trim().split(/\s+/).filter(Boolean);
+  const first = parts[0] || '';
+  const last = parts.length > 1 ? parts[parts.length - 1] : '';
+  return { first, last, full: parts.join(' ') };
 }
 
 function practiceKey(p) {
   return String(p?.practice || p?.doctor || '').trim().replace(/^the\s+/i, '');
 }
 
-function byFeatured(a, b) {
-  const diff = practiceKey(a).localeCompare(practiceKey(b), undefined, { sensitivity: 'base' });
+/** Default directory order: first name, then last name, then practice. */
+function byFirstName(a, b) {
+  const da = parseDoctorName(a.doctor);
+  const db = parseDoctorName(b.doctor);
+  let diff = da.first.localeCompare(db.first, undefined, { sensitivity: 'base' });
   if (diff !== 0) return diff;
-  return lastNameKey(a).localeCompare(lastNameKey(b), undefined, { sensitivity: 'base' });
+  diff = da.last.localeCompare(db.last, undefined, { sensitivity: 'base' });
+  if (diff !== 0) return diff;
+  return practiceKey(a).localeCompare(practiceKey(b), undefined, { sensitivity: 'base' });
+}
+
+/** Search order: stronger text matches first, then default name order. */
+function matchRelevance(p, q) {
+  const query = String(q || '').trim().toLowerCase();
+  if (!query) return 0;
+  const tokens = query.split(/\s+/).filter(Boolean);
+  const { first, last, full } = parseDoctorName(p.doctor);
+  const doctor = full.toLowerCase();
+  const practice = practiceKey(p).toLowerCase();
+  const firstL = first.toLowerCase();
+  const lastL = last.toLowerCase();
+  let score = 0;
+
+  if (tokens.length === 1) {
+    const t = tokens[0];
+    if (firstL === t) score += 1000;
+    else if (firstL.startsWith(t)) score += 850;
+    else if (lastL === t) score += 750;
+    else if (lastL.startsWith(t)) score += 650;
+    else if (doctor.startsWith(t)) score += 500;
+    else if (practice.startsWith(t)) score += 450;
+  }
+
+  tokens.forEach((t) => {
+    if (firstL.includes(t)) score += 80;
+    if (lastL.includes(t)) score += 60;
+    if (doctor.includes(t)) score += 40;
+    if (practice.includes(t)) score += 35;
+    const city = String(p.city || '').toLowerCase();
+    const state = String(p.state || '').toLowerCase();
+    const zip = String(p.zip || '').toLowerCase();
+    if (city.includes(t)) score += 30;
+    if (state === t || state.includes(t)) score += 25;
+    if (zip.startsWith(t)) score += 20;
+    (p.specialties || []).forEach((s) => {
+      if (String(s).toLowerCase().includes(t)) score += 10;
+    });
+    const doctorIdx = doctor.indexOf(t);
+    if (doctorIdx >= 0) score += Math.max(0, 15 - doctorIdx);
+    const practiceIdx = practice.indexOf(t);
+    if (practiceIdx >= 0) score += Math.max(0, 12 - practiceIdx);
+  });
+
+  return score;
+}
+
+function byRelevance(q) {
+  const query = String(q || '').trim().toLowerCase();
+  return (a, b) => {
+    const diff = matchRelevance(b, query) - matchRelevance(a, query);
+    if (diff !== 0) return diff;
+    return byFirstName(a, b);
+  };
 }
 
 function websiteLabel() {
@@ -286,7 +339,7 @@ export async function initProviders() {
     const q = normalizedQuery();
     const local = placeFieldMatches(q);
     if (local && local.length) {
-      return local.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+      return local.slice().sort(byRelevance(q)).map((p) => ({ p, d: Infinity }));
     }
     if (showingPlace(origin)) {
       const ranked = rankedFrom(origin);
@@ -301,9 +354,9 @@ export async function initProviders() {
     // A name fills the list only when the letters are not a place.
     if (q.length >= 2 && state.placeStatus !== 'loading') {
       const names = nameMatches(q);
-      if (names.length) return names.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+      if (names.length) return names.slice().sort(byRelevance(q)).map((p) => ({ p, d: Infinity }));
     }
-    if (!q) return providers.slice().sort(byFeatured).map((p) => ({ p, d: Infinity }));
+    if (!q) return providers.slice().sort(byFirstName).map((p) => ({ p, d: Infinity }));
     return [];
   }
 
@@ -535,7 +588,7 @@ export async function initProviders() {
     const q = normalizedQuery();
     if (q.length < 2 || searchIsCommitted()) return [];
     return providers.filter((p) => matchesName(p, q))
-      .sort(byFeatured)
+      .sort(byRelevance(q))
       .slice(0, 5);
   }
 

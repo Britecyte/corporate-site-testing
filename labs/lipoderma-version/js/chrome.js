@@ -18,7 +18,7 @@
 
   const FILES = { home: 'index.html', patients: 'patients.html', expect: 'expect.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
   const NAV = [
-    { label: 'Meet Lipoderma', to: 'home', hash: 'reframe' },
+    { label: 'Meet Lipoderma', to: 'home', hash: 'reframe', nav: false },
     { label: 'Why fat matters', to: 'patients' },
     { label: 'What to expect', to: 'expect' },
     { label: 'How it works', to: 'patients', hash: 'structure-detail', nav: false },
@@ -77,7 +77,7 @@ ${links}
     <div class="footer-top">
       <div class="footer-brand">
         <img src="${root}img/logos/lipoderma-logo.svg" width="124" height="30" alt="Lipoderma" />
-        <p class="footer-tagline">Restore what's <span>yours.</span></p>
+        <p class="footer-tagline">Restore What's <span>Yours.</span><sup class="tm">™</sup></p>
       </div>
       <div class="footer-cols">
       <div class="footer-col">
@@ -162,7 +162,7 @@ ${SOCIAL.map(([label, url]) => `        <a href="${url}" target="_blank" rel="no
       }
     });
 
-    const wide = window.matchMedia('(min-width: 48rem)');
+    const wide = window.matchMedia('(min-aspect-ratio: 1/1)');
     const headerInner = document.querySelector('.header-inner');
     const bar = document.querySelector('.header-nav');
     const brand = document.querySelector('.brand');
@@ -171,7 +171,7 @@ ${SOCIAL.map(([label, url]) => `        <a href="${url}" target="_blank" rel="no
     let lastWidth = -1;
     const navFits = (force) => {
       if (!wide.matches || !headerInner || !bar || !brand || !actions) {
-        rootEl.classList.remove('is-nav-collapsed', 'is-nav-tight');
+        rootEl.classList.remove('is-nav-collapsed');
         lastWidth = -1;
         return;
       }
@@ -179,7 +179,7 @@ ${SOCIAL.map(([label, url]) => `        <a href="${url}" target="_blank" rel="no
       if (force !== true && w === lastWidth) return;
       lastWidth = w;
       const was = rootEl.classList.contains('is-nav-collapsed');
-      rootEl.classList.remove('is-nav-collapsed', 'is-nav-tight');
+      rootEl.classList.remove('is-nav-collapsed');
       const cs = getComputedStyle(headerInner);
       const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
       const gap = parseFloat(cs.columnGap) || 0;
@@ -187,16 +187,11 @@ ${SOCIAL.map(([label, url]) => `        <a href="${url}" target="_blank" rel="no
       const items = Array.from(bar.querySelectorAll(':scope > a'));
       const need = items.reduce((sum, link) => sum + link.getBoundingClientRect().width, 0)
         + navGap * Math.max(0, items.length - 1);
-      const button = actions.querySelector('.btn');
-      const buttonW = button ? button.getBoundingClientRect().width : 0;
       const available = w - padX
         - brand.getBoundingClientRect().width
         - actions.getBoundingClientRect().width
         - gap * 2;
-      const linksOnly = available + buttonW;
-      const collapse = need > linksOnly + 1;
-      rootEl.classList.toggle('is-nav-collapsed', collapse);
-      rootEl.classList.toggle('is-nav-tight', !collapse && need > available + 1);
+      rootEl.classList.toggle('is-nav-collapsed', need > available + 1);
       if (was && !rootEl.classList.contains('is-nav-collapsed')) setOpen(false);
     };
 

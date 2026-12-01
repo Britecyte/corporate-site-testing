@@ -476,7 +476,7 @@ p, li { text-wrap: pretty; }
 .header-nav a.is-current::after { transform: scaleX(1); }
 
 .header-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
-.header-actions .btn { padding: 0.8rem 1.3rem; font-size: var(--type-micro); white-space: nowrap; }
+.header-actions .btn { display: none; padding: 0.8rem 1.3rem; font-size: var(--type-micro); white-space: nowrap; }
 
 .menu-btn {
   display: inline-flex;
@@ -500,16 +500,13 @@ p, li { text-wrap: pretty; }
 
 .site-header.is-over-light .menu-btn { border-color: transparent; }
 
-@media (min-width: 48rem) {
+@media (min-aspect-ratio: 1/1) {
   .header-nav { display: flex; }
   .menu-btn { display: none; }
-  html.is-nav-tight .header-actions .btn { display: none; }
+  .header-actions .btn { display: inline-flex; }
   html.is-nav-collapsed .header-nav { display: none; }
   html.is-nav-collapsed .menu-btn { display: inline-flex; }
   html.is-nav-collapsed .header-actions .btn { display: none; }
-}
-@media (max-width: 47.99rem) {
-  .header-actions .btn { display: none; }
 }
 
 /* Mobile nav sheet */

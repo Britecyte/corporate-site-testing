@@ -2,7 +2,7 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261130v', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261201i', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -11,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261130w`;
+  return `../${p.replace(/^\.\//, '')}?v=20261201f`;
 }
 
 function framesFor(ex) {
@@ -134,7 +134,13 @@ async function boot() {
 
     shown.forEach((cat) => {
       cat.examples.forEach((ex) => {
-        const photo = ex.image
+        const photo = Array.isArray(ex.row)
+          ? `<div class="case-row">${ex.row.map((frame) => `
+              <figure>
+                <img src="${fmt(resolvePath(frame.src))}" alt="${fmt(frame.label || 'Hands')}" loading="lazy" />
+                ${frame.label ? `<figcaption>${fmt(frame.label)}</figcaption>` : ''}
+              </figure>`).join('')}</div>`
+          : ex.image
           ? `<img class="case-photo" src="${fmt(resolvePath(ex.image))}" alt="${fmt(ex.title || 'Before and after')}" loading="lazy" />`
           : caseMedia(ex);
         const credit = ex.courtesy ? `<span class="case-credit">Courtesy of ${fmt(ex.courtesy)}</span>` : '';
@@ -198,9 +204,28 @@ async function boot() {
 
   const open = (card) => {
     const compare = card.querySelector('[data-case-compare]');
-    if (!compare) return;
-    lastFocus = document.activeElement;
+    const row = card.querySelector('.case-row');
     const lbCompare = lb.querySelector('[data-lightbox-compare]');
+    const lbRow = lb.querySelector('[data-lb-row]');
+    if (!compare && !row) return;
+    lastFocus = document.activeElement;
+    if (row) {
+      lbCompare.hidden = true;
+      lbRow.hidden = false;
+      lbRow.innerHTML = row.innerHTML;
+      lbTitle.textContent = card.dataset.title || '';
+      const caption = card.querySelector('.case-body .case-credit');
+      lbCredit.textContent = card.dataset.credit
+        ? `Courtesy of ${card.dataset.credit}`
+        : (caption?.textContent || '');
+      lb.classList.add('is-open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lb.querySelector('[data-lightbox-close]')?.focus();
+      return;
+    }
+    lbRow.hidden = true;
+    lbCompare.hidden = false;
     lbCompare.classList.toggle('align-angie', card.dataset.slug === 'angie-full-face');
     const frames = readFrames(compare);
     const framePhoto = lbCompare.querySelector('[data-lb-frame]');

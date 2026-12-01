@@ -74,6 +74,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 /* Opening copy sits over the film. */
 .pt-open {
   display: grid;
+  gap: clamp(1.25rem, 3svh, 2rem);
   max-width: 40rem;
 }
 .pt-title {
@@ -81,7 +82,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-body);
   font-size: var(--sx-title);
-  line-height: var(--lead-display);
+  line-height: var(--lead-title);
   letter-spacing: var(--track-tight);
   color: var(--sx-text);
   text-wrap: balance;
@@ -98,15 +99,12 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   text-transform: none;
   color: var(--sx-orange);
 }
-.patients .pt-open-lead {
-  margin: clamp(1.5rem, 3.5svh, 2.25rem) 0 0;
+.pt-open-lead {
+  margin: 0;
   max-width: 34rem;
   font-size: var(--type-body);
   line-height: var(--lead-body);
   color: var(--sx-text);
-}
-.pt-open-split {
-  display: grid;
   gap: 1.25rem 2rem;
   align-items: start;
   margin-top: 1.25rem;

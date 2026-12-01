@@ -898,11 +898,6 @@ body.no-header main#main > section:not(.hero):not(.reframe-film) { min-height: 0
   font-size: var(--type-lede);
   line-height: var(--lead-subhead);
 }
-#faq .faq-foot {
-  width: 100%;
-  margin: 1rem auto 0;
-  text-align: center;
-}
 #faq .faq-a p { padding-bottom: 0.85rem; }
 #faq .faq-group-head {
   padding: 1.5rem 0 1.1rem;
