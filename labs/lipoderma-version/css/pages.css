@@ -262,9 +262,9 @@ body[data-page="gallery"] .gallery-page__grid {
 
 .lightbox-figure .compare {
   aspect-ratio: 4 / 3;
-  height: min(72svh, 42rem);
-  width: auto;
-  max-width: 100%;
+  height: auto;
+  width: min(100%, calc(min(72svh, 42rem) * 4 / 3));
+  max-height: min(72svh, 42rem);
   margin-inline: auto;
   border-radius: 0;
   background: #263252;
@@ -325,12 +325,15 @@ body[data-page="gallery"] .gallery-page__grid {
 
 .lightbox-close {
   position: absolute;
+  z-index: 20;
+  pointer-events: auto;
   top: clamp(1rem, 3vw, 2rem);
   right: clamp(1rem, 3vw, 2rem);
   width: 2.75rem;
   height: 2.75rem;
   display: grid;
   place-items: center;
+  cursor: pointer;
   border: 1px solid #f7f2eb;
   border-radius: 0;
   background: #17130f;

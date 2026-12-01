@@ -52,9 +52,12 @@ async function loadGoogleMaps() {
 }
 
 // HTML pin so the teardrop in glass.css stays the marker. Google's default pin does not.
-function Pin(maps, position, onClick) {
+function Pin(maps, position, onClick, label = '') {
   this.position = new maps.LatLng(position.lat, position.lng);
   this.onClick = onClick;
+  this.label = label;
+  this.visible = true;
+  this.active = false;
   this.div = null;
   maps.OverlayView.call(this);
 }
@@ -65,8 +68,17 @@ function installPin(maps) {
     const div = document.createElement('button');
     div.type = 'button';
     div.className = 'ld-marker';
+    if (this.label) {
+      div.title = this.label;
+      div.setAttribute('aria-label', this.label);
+    }
     div.style.position = 'absolute';
     div.style.cursor = 'pointer';
+    div.style.display = this.visible ? '' : 'none';
+    if (this.active) {
+      div.classList.add('is-active');
+      div.style.zIndex = '2';
+    }
     div.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -88,9 +100,15 @@ function installPin(maps) {
     this.div = null;
   };
   Pin.prototype.setActive = function setActive(on) {
+    this.active = Boolean(on);
     if (!this.div) return;
-    this.div.classList.toggle('is-active', on);
-    this.div.style.zIndex = on ? '2' : '1';
+    this.div.classList.toggle('is-active', this.active);
+    this.div.style.zIndex = this.active ? '2' : '1';
+  };
+  Pin.prototype.setVisible = function setVisible(on) {
+    this.visible = Boolean(on);
+    if (!this.div) return;
+    this.div.style.display = this.visible ? '' : 'none';
   };
 }
 
@@ -400,9 +418,15 @@ export async function initProviders() {
   }
 
   /* ── map ─────────────────────────────────────────────────── */
-  function refreshMarkers() {
+  let visibleMarkerIds = null;
+
+  function refreshMarkers(visibleIds = visibleMarkerIds) {
+    visibleMarkerIds = visibleIds;
     if (!map) return;
-    markers.forEach((pin, id) => pin.setActive(id === state.active));
+    markers.forEach((pin, id) => {
+      pin.setActive(id === state.active);
+      pin.setVisible(!visibleIds || visibleIds.has(id));
+    });
   }
 
   function refreshMapSize() {
@@ -467,17 +491,18 @@ export async function initProviders() {
         invalidateSize() { maps.event.trigger(gmap, 'resize'); },
       };
 
-      // The whole network stays on the map; searching reorders the list, not the pins.
       const bounds = new maps.LatLngBounds();
       providers.forEach((p) => {
+        const label = [p.doctor || p.practice, p.practice && p.doctor ? p.practice : '', [p.city, p.state].filter(Boolean).join(', ')].filter(Boolean).join(' — ');
         const pin = new Pin(maps, { lat: p.lat, lng: p.lng }, () => {
           trackProviderClick('provider_map_marker_select', p);
           focusProvider(p, { fly: false });
-        });
+        }, label);
         pin.setMap(gmap);
         markers.set(p.id, pin);
         bounds.extend(pin.position);
       });
+      refreshMarkers();
       if (providers.length) gmap.fitBounds(bounds, 48);
 
       window.addEventListener('resize', refreshMapSize);
@@ -532,6 +557,14 @@ export async function initProviders() {
   }
 
   function focusProvider(p, { fly = true } = {}) {
+    if (p && !itemEl(p.id)) {
+      state.query = '';
+      state.picked = null;
+      state.selectedOrigin = null;
+      state.reach = 'all';
+      if (searchEl) searchEl.value = '';
+      renderList({ resetScroll: false });
+    }
     setActive(p);
     if (map && fly) map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 9), { duration: 0.8 });
     revealInList(itemEl(p.id));
@@ -540,6 +573,8 @@ export async function initProviders() {
   function renderList({ resetScroll = false } = {}) {
     const origin = sortOrigin();
     const rows = visibleProviders(origin);
+    const filtering = Boolean(state.query.trim() || state.selectedOrigin || state.picked);
+    refreshMarkers(filtering ? new Set(rows.map(({ p }) => p.id)) : null);
 
     const offer = widenOffer(origin, rows);
     const widen = offer

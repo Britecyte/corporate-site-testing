@@ -194,7 +194,8 @@ async function boot() {
     lbRow.hidden = true;
     lbRow.innerHTML = '';
     lbCompare.hidden = false;
-    lbCompare.classList.toggle('align-angie', card.dataset.slug === 'angie-full-face');
+    const isAngie = card.dataset.slug === 'angie-full-face';
+    lbCompare.classList.toggle('align-angie', isAngie);
     const frames = readFrames(compare);
     const framePhoto = lbCompare.querySelector('[data-lb-frame]');
     const ticks = lbCompare.querySelector('[data-lb-ticks]');
@@ -212,7 +213,9 @@ async function boot() {
     } else {
       delete lbCompare.dataset.frames;
       const beforeEl = compare.querySelector('.compare-before');
-      if (beforeEl?.naturalWidth && beforeEl?.naturalHeight) {
+      if (isAngie) {
+        lbCompare.style.aspectRatio = '';
+      } else if (beforeEl?.naturalWidth && beforeEl?.naturalHeight) {
         lbCompare.style.aspectRatio = `${beforeEl.naturalWidth} / ${beforeEl.naturalHeight}`;
       } else {
         lbCompare.style.aspectRatio = '';
@@ -221,7 +224,7 @@ async function boot() {
         before.hidden = false;
         before.src = beforeEl?.src || '';
         before.onload = () => {
-          if (before.naturalWidth && before.naturalHeight) {
+          if (!isAngie && before.naturalWidth && before.naturalHeight) {
             lbCompare.style.aspectRatio = `${before.naturalWidth} / ${before.naturalHeight}`;
           }
         };
@@ -249,19 +252,29 @@ async function boot() {
     lb.classList.remove('is-open');
     lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    lastFocus?.focus?.();
+    try { lastFocus?.focus?.(); } catch { /* ignore */ }
   };
 
   const onCardClick = (e) => {
     const card = e.target.closest('.case');
-    if (!card) return;
+    if (!card || !grid.contains(card)) return;
     open(card);
   };
   grid.addEventListener('click', onCardClick);
-  featured?.addEventListener('click', onCardClick);
 
-  lb.querySelector('[data-lightbox-close]')?.addEventListener('click', close);
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  // Capture phase so the close control wins even if the photo layer sits on top.
+  document.addEventListener('pointerdown', (e) => {
+    if (!lb.classList.contains('is-open')) return;
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest('[data-lightbox-close]')) {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      return;
+    }
+    if (t.closest('[data-lightbox]') && !t.closest('[data-lightbox-compare], [data-lb-row]')) close();
+  }, true);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lb.classList.contains('is-open')) close();
   });
