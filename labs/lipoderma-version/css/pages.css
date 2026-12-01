@@ -8,10 +8,39 @@
   color: var(--on-dark);
   overflow: hidden;
 }
-body[data-page="gallery"] .page-head {
-  min-height: 100svh;
-  display: grid;
-  align-items: center;
+body[data-page="gallery"] .gallery-page {
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  background: transparent;
+}
+
+body[data-page="gallery"] .gallery-page__head.page-head {
+  min-height: 0;
+  display: block;
+  background: transparent;
+  padding-top: calc(var(--site-header-h) + clamp(1.25rem, 3.5vh, 2rem));
+  padding-bottom: clamp(1.25rem, 3vh, 2rem);
+  padding-inline: var(--gutter);
+  width: 100%;
+  max-width: none;
+}
+
+body[data-page="gallery"] .gallery-page__head .page-title {
+  margin-top: 0;
+  max-width: none;
+}
+
+body[data-page="gallery"] .gallery-page__head .page-lede {
+  margin-top: 1rem;
+  max-width: min(52rem, 100%);
+}
+
+body[data-page="gallery"] .gallery-page__grid {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--gutter);
+  padding-bottom: clamp(2.5rem, 5vh, 4rem);
 }
 
 .page-head::before {

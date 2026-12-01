@@ -9,7 +9,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/instrument-serif.woff2" crossorigin />
 <link rel="icon" href="../img/logos/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="../css/site.css?v=20261201j" />
-<link rel="stylesheet" href="../css/pages.css?v=20261202i" />
+<link rel="stylesheet" href="../css/pages.css?v=20261202k" />
 <link rel="stylesheet" href="../css/glass.css?v=20261124zzb" />
 <link rel="stylesheet" href="../css/motion.css?v=20261114w" />
 <link rel="stylesheet" href="../css/chrome.css?v=20261202v" />
@@ -23,8 +23,8 @@
 
 <main id="main">
 
-  <section class="page-head" data-theme="light" aria-labelledby="gallery-title">
-    <div class="wrap">
+  <section class="gallery-page" data-theme="light" aria-labelledby="gallery-title">
+    <header class="page-head gallery-page__head">
       <h1 class="page-title" id="gallery-title">
         The result should look<br>like <em>the person.</em>
       </h1>
@@ -32,13 +32,8 @@
         Fat gets around. See where else Lipoderma has been used to restore lost volume.
         Click any image to compare.
       </p>
-    </div>
-  </section>
-
-  <section class="section section--bone" data-theme="light" aria-label="Case gallery">
-    <div class="wrap">
-      <div class="cases" data-cases></div>
-    </div>
+    </header>
+    <div class="gallery-page__grid cases" data-cases aria-label="Case gallery"></div>
   </section>
 
   <section class="closing" data-theme="light">
