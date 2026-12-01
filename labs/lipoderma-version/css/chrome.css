@@ -530,9 +530,7 @@ body[data-page="faq"] #faq {
 }
 .lightbox-figure {
   padding: clamp(0.75rem, 2vw, 1.25rem);
-  background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
+  background: #263252;
 }
 .lightbox-meta,
 .lightbox-meta strong { color: #f6f1ea; }
@@ -889,6 +887,7 @@ main.subpage > section.expect { padding-top: 0; }
   display: grid;
   gap: clamp(1.75rem, 4svh, 2.75rem);
 }
+#aftercare .between-copy p { max-width: none; }
 .expect-cols {
   display: grid;
   gap: clamp(1rem, 2.5vw, 2.5rem);

@@ -27,7 +27,7 @@
     zones.forEach(([a, b], i) => face.style.setProperty("--c" + (i + 1), smooth(seg(p, a, b)).toFixed(3)));
     face.style.setProperty("--rest", smooth(seg(p, 0.70, 0.90)).toFixed(3));
     const current = [...zones].reverse().find((z) => p >= z[0]);
-    caption.textContent = "Angie, " + (p >= 0.9 ? "restored" : p >= 0.7 ? "settling" : current ? current[2] : "before");
+    caption.textContent = p >= 0.9 ? "Restored" : p >= 0.7 ? "Settling" : current ? current[2] : "Before";
     section.classList.toggle("is-scrolled", p > 0.015);
   };
 

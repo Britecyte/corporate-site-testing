@@ -2,7 +2,7 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261201i', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261202c', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -11,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261201f`;
+  return `../${p.replace(/^\.\//, '')}?v=20261201t`;
 }
 
 function framesFor(ex) {
@@ -42,7 +42,8 @@ function caseMedia(ex) {
   const before = frames[0];
   const after = frames[1];
   const align = ex.slug === 'angie-full-face' ? ' align-angie' : '';
-  return `<div class="compare${align}" data-case-compare>
+  const portrait = ['under-eyes-ptak', 'midface-platform', 'midface-front-beccio'].includes(ex.slug) ? ' is-portrait' : '';
+  return `<div class="compare${align}${portrait}" data-case-compare>
     <img class="compare-before" src="${fmt(before.src)}" alt="${fmt(before.label)}" loading="lazy" />
     <img class="compare-after" src="${fmt(after.src)}" alt="${fmt(after.label)}" loading="lazy" />
     <span class="compare-handle" aria-hidden="true"></span>
@@ -107,6 +108,7 @@ function bindCompare(el) {
 
 async function boot() {
   const grid = document.querySelector('[data-cases]');
+  const featured = document.querySelector('[data-featured-rows]');
   const rail = document.querySelector('[data-filters]');
   const lb = document.querySelector('[data-lightbox]');
   if (!grid) return;
@@ -122,40 +124,64 @@ async function boot() {
 
   let active = 'all';
 
-  const tabs = [{ id: 'all', label: 'All cases' }, ...categories.map(c => ({ id: c.id, label: c.label }))];
+  const tabs = categories.map(c => ({ id: c.id, label: c.label }));
   rail.innerHTML = tabs.map(t => `
     <button type="button" class="filter-btn${t.id === active ? ' is-active' : ''}"
             role="tab" aria-selected="${t.id === active}" data-filter="${fmt(t.id)}">${fmt(t.label)}</button>
   `).join('');
 
+  const cardHtml = (cat, ex) => {
+    const photo = Array.isArray(ex.row)
+      ? `<div class="case-row">${ex.row.map((frame) => `
+          <figure>
+            <img src="${fmt(resolvePath(frame.src))}" alt="${fmt(frame.label || 'Hands')}" loading="lazy" />
+            ${frame.label ? `<figcaption>${fmt(frame.label)}</figcaption>` : ''}
+          </figure>`).join('')}</div>`
+      : ex.image
+      ? `<img class="case-photo" src="${fmt(resolvePath(ex.image))}" alt="${fmt(ex.title || 'Before and after')}" loading="lazy" />`
+      : caseMedia(ex);
+    const credit = ex.courtesy ? `<span class="case-credit">Courtesy of ${fmt(ex.courtesy)}</span>` : '';
+    return `
+      <article class="case" data-slug="${fmt(ex.slug)}" data-title="${fmt(cat.label)}" data-credit="${fmt(ex.courtesy || '')}">
+        <div class="case-media">
+          ${photo}
+        </div>
+        <div class="case-body">
+          <span class="case-region">${fmt(cat.label)}</span>
+          ${ex.caption ? `<span class="case-credit">${fmt(ex.caption)}</span>` : ''}
+          ${credit}
+        </div>
+      </article>
+    `;
+  };
+
+  if (featured) {
+    const rowCards = [];
+    categories.forEach((cat) => {
+      cat.examples.forEach((ex) => {
+        if (Array.isArray(ex.row)) rowCards.push(cardHtml(cat, ex));
+      });
+    });
+    featured.innerHTML = rowCards.join('');
+    featured.hidden = rowCards.length === 0;
+  }
+
+  const gridSection = grid.closest('section');
+
   const render = () => {
-    const shown = categories.filter(c => active === 'all' || c.id === active);
+    if (active === 'all') {
+      grid.innerHTML = '';
+      if (gridSection) gridSection.hidden = true;
+      return;
+    }
+    if (gridSection) gridSection.hidden = false;
+    const shown = categories.filter(c => c.id === active);
     const cards = [];
 
     shown.forEach((cat) => {
       cat.examples.forEach((ex) => {
-        const photo = Array.isArray(ex.row)
-          ? `<div class="case-row">${ex.row.map((frame) => `
-              <figure>
-                <img src="${fmt(resolvePath(frame.src))}" alt="${fmt(frame.label || 'Hands')}" loading="lazy" />
-                ${frame.label ? `<figcaption>${fmt(frame.label)}</figcaption>` : ''}
-              </figure>`).join('')}</div>`
-          : ex.image
-          ? `<img class="case-photo" src="${fmt(resolvePath(ex.image))}" alt="${fmt(ex.title || 'Before and after')}" loading="lazy" />`
-          : caseMedia(ex);
-        const credit = ex.courtesy ? `<span class="case-credit">Courtesy of ${fmt(ex.courtesy)}</span>` : '';
-        cards.push(`
-          <article class="case" data-slug="${fmt(ex.slug)}" data-title="${fmt(cat.label)}" data-credit="${fmt(ex.courtesy || '')}">
-            <div class="case-media">
-              ${photo}
-            </div>
-            <div class="case-body">
-              <span class="case-region">${fmt(cat.label)}</span>
-              ${ex.caption ? `<span class="case-credit">${fmt(ex.caption)}</span>` : ''}
-              ${credit}
-            </div>
-          </article>
-        `);
+        if (featured && Array.isArray(ex.row)) return;
+        cards.push(cardHtml(cat, ex));
       });
     });
 
@@ -173,9 +199,9 @@ async function boot() {
   rail.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-filter]');
     if (!btn) return;
-    active = btn.dataset.filter;
+    active = active === btn.dataset.filter ? 'all' : btn.dataset.filter;
     rail.querySelectorAll('[data-filter]').forEach(b => {
-      const on = b === btn;
+      const on = b.dataset.filter === active;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', String(on));
     });
@@ -184,6 +210,9 @@ async function boot() {
     if (active === 'all') url.searchParams.delete('filter');
     else url.searchParams.set('filter', active);
     history.replaceState(null, '', url);
+    if (active !== 'all') {
+      grid.closest('section')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    }
   });
 
   // Initial filter from URL
@@ -225,6 +254,7 @@ async function boot() {
       return;
     }
     lbRow.hidden = true;
+    lbRow.innerHTML = '';
     lbCompare.hidden = false;
     lbCompare.classList.toggle('align-angie', card.dataset.slug === 'angie-full-face');
     const frames = readFrames(compare);
@@ -243,7 +273,21 @@ async function boot() {
       lbCompare.style.setProperty('--pos', `${100 / frames.length / 2}%`);
     } else {
       delete lbCompare.dataset.frames;
-      if (before) { before.hidden = false; before.src = compare.querySelector('.compare-before')?.src || ''; }
+      const beforeEl = compare.querySelector('.compare-before');
+      if (beforeEl?.naturalWidth && beforeEl?.naturalHeight) {
+        lbCompare.style.aspectRatio = `${beforeEl.naturalWidth} / ${beforeEl.naturalHeight}`;
+      } else {
+        lbCompare.style.aspectRatio = '';
+      }
+      if (before) {
+        before.hidden = false;
+        before.src = beforeEl?.src || '';
+        before.onload = () => {
+          if (before.naturalWidth && before.naturalHeight) {
+            lbCompare.style.aspectRatio = `${before.naturalWidth} / ${before.naturalHeight}`;
+          }
+        };
+      }
       if (after) { after.hidden = false; after.src = compare.querySelector('.compare-after')?.src || ''; }
       if (tagAfter) tagAfter.hidden = false;
       if (framePhoto) framePhoto.hidden = true;
@@ -270,11 +314,13 @@ async function boot() {
     lastFocus?.focus?.();
   };
 
-  grid.addEventListener('click', (e) => {
+  const onCardClick = (e) => {
     const card = e.target.closest('.case');
     if (!card) return;
     open(card);
-  });
+  };
+  grid.addEventListener('click', onCardClick);
+  featured?.addEventListener('click', onCardClick);
 
   lb.querySelector('[data-lightbox-close]')?.addEventListener('click', close);
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
