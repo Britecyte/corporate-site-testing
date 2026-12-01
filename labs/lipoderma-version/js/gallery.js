@@ -108,8 +108,6 @@ function bindCompare(el) {
 
 async function boot() {
   const grid = document.querySelector('[data-cases]');
-  const featured = document.querySelector('[data-featured-rows]');
-  const rail = document.querySelector('[data-filters]');
   const lb = document.querySelector('[data-lightbox]');
   if (!grid) return;
 
@@ -121,14 +119,6 @@ async function boot() {
     grid.innerHTML = '<p class="case-empty">Case documentation is temporarily unavailable.</p>';
     return;
   }
-
-  let active = 'all';
-
-  const tabs = categories.map(c => ({ id: c.id, label: c.label }));
-  rail.innerHTML = tabs.map(t => `
-    <button type="button" class="filter-btn${t.id === active ? ' is-active' : ''}"
-            role="tab" aria-selected="${t.id === active}" data-filter="${fmt(t.id)}">${fmt(t.label)}</button>
-  `).join('');
 
   const cardHtml = (cat, ex) => {
     const photo = Array.isArray(ex.row)
@@ -155,76 +145,24 @@ async function boot() {
     `;
   };
 
-  if (featured) {
-    const rowCards = [];
-    categories.forEach((cat) => {
-      cat.examples.forEach((ex) => {
-        if (Array.isArray(ex.row)) rowCards.push(cardHtml(cat, ex));
-      });
+  const rowCards = [];
+  const otherCards = [];
+  categories.forEach((cat) => {
+    cat.examples.forEach((ex) => {
+      if (Array.isArray(ex.row)) rowCards.push(cardHtml(cat, ex));
+      else otherCards.push(cardHtml(cat, ex));
     });
-    featured.innerHTML = rowCards.join('');
-    featured.hidden = rowCards.length === 0;
-  }
-
-  const gridSection = grid.closest('section');
-
-  const render = () => {
-    if (active === 'all') {
-      grid.innerHTML = '';
-      if (gridSection) gridSection.hidden = true;
-      return;
-    }
-    if (gridSection) gridSection.hidden = false;
-    const shown = categories.filter(c => c.id === active);
-    const cards = [];
-
-    shown.forEach((cat) => {
-      cat.examples.forEach((ex) => {
-        if (featured && Array.isArray(ex.row)) return;
-        cards.push(cardHtml(cat, ex));
-      });
-    });
-
-    grid.innerHTML = cards.join('') || '<p class="case-empty">No cases in this region yet.</p>';
-    grid.querySelectorAll('[data-case-compare]').forEach((el) => {
-      bindCompare(el);
-      const frames = readFrames(el);
-      if (frames.length > 2) {
-        const range = el.querySelector('[data-compare-range]');
-        range?.dispatchEvent(new Event('input'));
-      }
-    });
-  };
-
-  rail.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-filter]');
-    if (!btn) return;
-    active = active === btn.dataset.filter ? 'all' : btn.dataset.filter;
-    rail.querySelectorAll('[data-filter]').forEach(b => {
-      const on = b.dataset.filter === active;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-    render();
-    const url = new URL(window.location.href);
-    if (active === 'all') url.searchParams.delete('filter');
-    else url.searchParams.set('filter', active);
-    history.replaceState(null, '', url);
-    if (active !== 'all') {
-      grid.closest('section')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
-    }
   });
 
-  // Initial filter from URL
-  const initial = new URLSearchParams(window.location.search).get('filter');
-  if (initial && categories.some(c => c.id === initial)) active = initial;
-  rail.querySelectorAll('[data-filter]').forEach(b => {
-    const on = b.dataset.filter === active;
-    b.classList.toggle('is-active', on);
-    b.setAttribute('aria-selected', String(on));
+  grid.innerHTML = [...rowCards, ...otherCards].join('') || '<p class="case-empty">No cases yet.</p>';
+  grid.querySelectorAll('[data-case-compare]').forEach((el) => {
+    bindCompare(el);
+    const frames = readFrames(el);
+    if (frames.length > 2) {
+      const range = el.querySelector('[data-compare-range]');
+      range?.dispatchEvent(new Event('input'));
+    }
   });
-
-  render();
 
   /* ── lightbox ─────────────────────────────────────────── */
   const lbTitle = lb.querySelector('[data-lb-title]');

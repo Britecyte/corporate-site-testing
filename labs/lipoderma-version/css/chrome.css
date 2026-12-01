@@ -203,7 +203,7 @@ main#main.subpage > section:last-child {
   background-color: #001a42;
   background-image:
     linear-gradient(110deg, rgba(0, 26, 66, 0.58) 0%, rgba(0, 26, 66, 0.22) 55%, rgba(0, 26, 66, 0.45) 100%),
-    url("../img/product/jar-plate%20copy%202.jpg");
+    url("../img/product/jar-plate%20copy%202.jpg?v=20261201b");
   background-repeat: no-repeat;
   background-size: 134vw auto;
   background-position: -30vw center;
