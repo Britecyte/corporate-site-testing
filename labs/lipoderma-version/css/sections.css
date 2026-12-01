@@ -23,11 +23,6 @@
 }
 main.subpage > section.patients { padding-top: 0; }
 main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0; }
-#angie-ba .between-ba { max-width: 52rem; margin-inline: auto; }
-#hands-lesson .lesson-photo { width: min(32rem, 100%); justify-self: start; }
-#hands-lesson .between-copy,
-#transfer .between-copy,
-#face-time .between-copy { max-width: 46rem; }
 .pt-stage {
   position: relative;
   display: grid;

@@ -6,28 +6,9 @@
       "desc": "Full-face volume after time or weight change.",
       "examples": [
         {
-          "slug": "loren-front",
-          "title": "The front, twelve months on.",
-          "story": "Full-face volume, seen straight on.",
-          "before": "images/gallery/loren-front-before.jpg",
-          "after": "images/gallery/loren-front-after.jpg",
-          "caption": "Loren · front, 12 months"
-        },
-        {
-          "slug": "loren-threequarter",
-          "title": "The turn of the cheek.",
-          "story": "The same twelve months, from the three-quarter view.",
-          "before": "images/gallery/loren-threequarter-before.jpg",
-          "after": "images/gallery/loren-threequarter-after.jpg",
-          "caption": "Loren · three-quarter, 12 months"
-        },
-        {
-          "slug": "loren-profile",
-          "title": "The profile, twelve months on.",
-          "story": "Jawline and cheek, seen from the side.",
-          "before": "images/gallery/loren-profile-before.jpg",
-          "after": "images/gallery/loren-profile-after.jpg",
-          "caption": "Loren · profile, 12 months"
+          "slug": "loren-12mo",
+          "image": "images/gallery/loren-sheet.jpg",
+          "caption": "Loren · before and 12 months"
         },
         {
           "slug": "angie-full-face",

@@ -16,14 +16,13 @@
   const root = script.dataset.root || '';
   const page = document.body.dataset.page || 'home';
 
-  const FILES = { home: 'index.html', patients: 'patients.html', meet: 'meet.html', expect: 'expect.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
+  const FILES = { home: 'index.html', patients: 'patients.html', gallery: 'gallery/', publications: 'publications.html', faq: 'faq.html' };
   const NAV = [
+    { label: 'Meet Lipoderma', to: 'home', hash: 'reframe' },
     { label: 'Why fat matters', to: 'patients' },
-    { label: 'Meet Lipoderma', to: 'meet' },
-    { label: 'What to expect', to: 'expect' },
     { label: 'How it works', to: 'patients', hash: 'structure-detail', nav: false },
-    { label: 'Real results', to: 'gallery' },
-    { label: 'Fat facts', to: 'faq' },
+    { label: 'Results', to: 'gallery' },
+    { label: 'FAQ', to: 'faq' },
     { label: 'Contact', to: 'home', hash: 'contact' },
   ];
   const SOCIAL = [
