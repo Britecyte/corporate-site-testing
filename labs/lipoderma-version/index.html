@@ -23,14 +23,14 @@
 <link rel="preload" as="font" type="font/woff" href="fonts/BodoniFLF-Roman.woff" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="fonts/fba5a26ea33df6a3-s.p.18rizl4rsrl42.woff2" crossorigin />
 <link rel="icon" href="img/logos/favicon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="css/site.css?v=20261120w" />
+<link rel="stylesheet" href="css/site.css?v=20261202b" />
 <link rel="stylesheet" href="css/glass.css?v=20261124zzb" />
 <link rel="stylesheet" href="css/motion.css?v=20261114w" />
-<link rel="stylesheet" href="css/layout.css?v=20261124m" />
+<link rel="stylesheet" href="css/layout.css?v=20261201e" />
 <link rel="stylesheet" href="css/brief.css?v=20261120w" />
-<link rel="stylesheet" href="css/sections.css?v=20261120w" />
-<link rel="stylesheet" href="css/chrome.css?v=20261130w" />
-<link rel="stylesheet" href="css/mobile.css?v=2" />
+<link rel="stylesheet" href="css/sections.css?v=20261201b" />
+<link rel="stylesheet" href="css/chrome.css?v=20261202l" />
+<link rel="stylesheet" href="css/mobile.css?v=3" />
 <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text summary for assistants" />
 <script type="application/ld+json">
 [
@@ -135,18 +135,21 @@
 
 <div class="bg-field" aria-hidden="true"><div class="bg-shift"><i></i><i></i><i></i></div></div>
 
-<script src="js/chrome.js?v=20261130j" data-part="header"></script>
+<script src="js/chrome.js?v=20261202e" data-part="header"></script>
 
 <main id="main">
 
   <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" data-film aria-labelledby="hero-title">
     <div class="hero-visual" aria-hidden="true">
       <div class="hero-visual-frame">
         <video class="hero-laura" muted autoplay loop playsinline preload="auto" src="https://media.lipoderma.com/videos/patient-laura.mp4"></video>
       </div>
     </div>
-    <button class="hero-sound" type="button" data-hero-sound aria-pressed="false">Sound off</button>
+    <div class="film-controls">
+      <button class="hero-sound" type="button" data-film-play aria-pressed="true">Pause</button>
+      <button class="hero-sound" type="button" data-film-sound aria-pressed="false">Sound off</button>
+    </div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="hero-grid-lines" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -170,7 +173,7 @@
               <input id="hero-find-q" type="search" name="q" placeholder="City, state, or ZIP" autocomplete="postal-code" />
               <button class="btn" type="submit">Find a provider</button>
             </div>
-            <p class="hero-find-sub"><a href="patients.html">Why fat matters</a> · <a href="gallery/">Results</a> · <a href="faq.html">FAQ</a></p>
+            <p class="hero-find-sub"><a href="patients.html">Why fat matters</a> · <a href="gallery/">Real results</a> · <a href="faq.html">Fat facts</a></p>
           </form>
         </div>
       </div>
@@ -184,7 +187,7 @@
       <div class="between-copy reveal">
         <h2 class="display h2" id="rethink-title">There's more to fat than <span class="serif-italic">losing it.</span></h2>
         <p>Fat has a bit of an image problem. Yet it's one of the very things that gives our faces their natural contours, softness, and fullness. As we lose facial volume with age, those features begin to change, leaving us looking tired, hollow, or older than we feel.</p>
-        <p>For something that does so much for us, it gets a pretty bad rap. Maybe it's time we gave fat a little more credit.</p>
+        <p>For something that does so much for us, it gets a pretty bad rap. <strong>Maybe it's time we gave fat a little more credit.</strong></p>
         <p class="hero-find-sub"><a href="gallery/">View all results</a></p>
       </div>
       <figure class="between-ba reveal">
@@ -206,18 +209,14 @@
     <video class="reframe-unbox" autoplay muted loop playsinline preload="auto" src="https://media.lipoderma.com/videos/oh-yeah-unboxing.mp4#t=9.8"></video>
     <div class="reframe-overlay wrap">
       <h2 class="display h2" id="reframe-title">Meet <span>Lipoderma</span>.</h2>
+      <h2 class="display h2" id="product-title">Restore What’s <span>Yours</span>.<sup class="tm">™</sup></h2>
       <p>A new approach to looking naturally refreshed. Lipoderma is fat. Human adipose (fat) tissue used to restore exactly what's missing. And it's the only product that stays true to fat's original design.</p>
-      <p>Fat for fat. Because you deserve more than a stand-in.</p>
+      <p><strong>Fat for fat.</strong> Because you deserve more than a stand-in.</p>
       <div id="product">
-        <h2 class="display h2" id="product-title">Restore What’s <span>Yours</span>.<sup class="tm">™</sup></h2>
-        <ul class="fact-list">
-          <li><p>Fat for fat, put back where it was lost</p></li>
-          <li><p>Ready to use when you are</p></li>
-          <li><p>Native architecture — intact adipocytes and the matrix that holds them</p></li>
-        </ul>
-        <p class="hero-find-sub"><a href="patients.html">Why fat matters</a> · <a href="gallery/">Results</a> · <a href="faq.html">FAQ</a></p>
+        <p class="hero-find-sub"><a href="patients.html">Why fat matters</a> · <a href="gallery/">Real results</a> · <a href="faq.html">Fat facts</a> · <a href="https://www.facebook.com/LipodermaRestoreWhatsYours/" target="_blank" rel="noopener">Facebook</a></p>
       </div>
     </div>
+    <p class="unbox-note">Product packaging shown is for illustrative purposes only. Actual packaging may vary.</p>
   </section>
 
   <!-- Before/after comparison, kept for a later section. -->
@@ -463,12 +462,12 @@
       </address>
     </div>
   </section>
-  <script src="js/chrome.js?v=20261130j" data-part="footer"></script>
+  <script src="js/chrome.js?v=20261202e" data-part="footer"></script>
   </div>
 
 </main>
 
-<script type="module" src="js/main.js?v=20261130v"></script>
+<script type="module" src="js/main.js?v=20261202a"></script>
 <script type="module" src="js/motion.js?v=20261124k"></script>
 </body>
 </html>

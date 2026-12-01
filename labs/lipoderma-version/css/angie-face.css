@@ -1,4 +1,7 @@
-/* One box holds the photo, the copy and the diagram, so everything aligns to it. */
+/* One box holds the photo, the copy and the diagram, so everything aligns to it.
+   The before/after registration is tuned to this exact 3/2 frame (width: min(100%, 126svh)).
+   Do not change .structure-inner's size, .angie-face's inset, .face-stack's transform, or .after-xf. */
+  #structure-detail { scroll-margin-top: var(--site-header-h); }
   .angie-lab .structure-sticky { align-items: center; justify-content: center; }
   .angie-lab .structure-inner {
     position: relative;
@@ -88,7 +91,6 @@
     pointer-events: none;
     transition: opacity 0.4s ease;
   }
-  .angie-lab.is-scrolled .angie-scroll { opacity: 0; }
 
   .angie-face figcaption {
     position: absolute;
@@ -135,14 +137,14 @@
   .angie-lab .structure-inner { container-type: inline-size; }
   /* the progress line follows the diagram: same width, same right edge, same label size (17 units of the 640-unit diagram) */
   .angie-lab .structure-meter {
+    order: 3;
     width: 105%;
     margin: 1.1rem -4.5% 0 0;
     font-size: calc(min(23rem, 34cqw) * 1.05 * 17 / 640);
   }
   .angie-lab .structure-meter-track { max-width: none; }
 
-  /* ---------- Portrait: photo, then diagram, then copy. A flex column (not a grid), sized from the screen height
-     so nothing overlaps or gets clipped from small phones up to tablets. ---------- */
+  /* ---------- Portrait: photo, then the slide copy, then the diagram. ---------- */
   @media (max-aspect-ratio: 1/1) {
     .angie-lab .structure-sticky { align-items: flex-start; padding: 0; overflow: hidden; }
     .angie-lab .structure-inner {
@@ -180,7 +182,7 @@
     .angie-face::after { background: none; }
     .face-aside { display: contents; }
     .angie-lab .structure-stage {
-      order: 2;
+      order: 3;
       flex: none;
       position: relative;
       width: min(100%, 30rem, 46svh);
@@ -189,14 +191,16 @@
     }
     .angie-lab .structure-stage svg { margin-bottom: 0; overflow: visible; }
     .angie-lab .structure-copy {
-      order: 3;
+      order: 2;
       flex: none;
       width: min(100%, 36rem);
       align-content: start;
       min-height: 0;
     }
     .angie-lab .structure-meter {
-      width: 100%;
+      order: 4;
+      align-self: center;
+      width: min(100%, 30rem, 46svh);
       margin: 0.6rem 0 0;
       font-size: calc(min(100cqw, 30rem, 46svh) * 17 / 640);
     }
@@ -209,7 +213,7 @@
   @media (max-aspect-ratio: 1/1) and (max-height: 700px) {
     .angie-face { width: min(100%, 30svh * 1.5); }
     .angie-lab .structure-stage { width: min(100%, 30rem, 38svh); }
-    .angie-lab .structure-meter { font-size: calc(min(100cqw, 30rem, 38svh) * 17 / 640); }
+    .angie-lab .structure-meter { width: min(100%, 30rem, 38svh); font-size: calc(min(100cqw, 30rem, 38svh) * 17 / 640); }
     .angie-lab .structure-step h3 { font-size: clamp(1rem, 3svh, 1.2rem); }
     .angie-lab .structure-step p { font-size: 0.78rem; line-height: 1.4; }
   }

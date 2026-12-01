@@ -117,11 +117,15 @@ main section[id],
 .hero .hero-find-sub { color: #f7f2eb; }
 .hero .hero-find-sub a { color: #fff; }
 .hero-visual-tag { z-index: 2; top: auto; right: var(--gutter); bottom: 1.25rem; left: auto; }
-.hero-sound {
+.film-controls {
   position: absolute;
   z-index: 3;
   left: var(--gutter);
   bottom: 1.25rem;
+  display: flex;
+  gap: 0.4rem;
+}
+.hero-sound {
   padding: 0.733rem 1.2rem;
   border: 0;
   background: #002b63;
@@ -178,6 +182,17 @@ main section[id],
   display: flex;
   align-items: center;
   color: #f6f1ea;
+}
+.reframe-film .unbox-note {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 0.75rem;
+  margin: 0;
+  font-size: var(--type-micro);
+  line-height: 1.35;
+  color: rgba(246, 241, 234, 0.72);
 }
 .reframe-film .reframe-unbox {
   position: absolute;
@@ -843,7 +858,7 @@ body.no-header main#main > section:not(.hero):not(.reframe-film) { min-height: 0
 }
 #faq .faq-intro {
   margin-top: 0.7rem;
-  font-size: var(--type-small);
+  font-size: var(--type-body);
   line-height: var(--lead-body);
   color: rgba(0, 43, 99, 0.72);
   max-width: 40ch;
@@ -1466,7 +1481,7 @@ section#product .product-meet-cards {
   padding-block: 4svh;
 }
 @media (max-aspect-ratio: 1/1) {
-  #reframe.reframe-film { align-items: flex-end; }
+  #reframe.reframe-film { align-items: center; }
   #reframe.reframe-film::before {
     background: linear-gradient(180deg, rgba(0, 18, 48, 0.15) 0%, rgba(0, 18, 48, 0.72) 58%, rgba(0, 18, 48, 0.86) 100%);
   }
@@ -1476,6 +1491,13 @@ section#product .product-meet-cards {
   font-size: var(--type-h2);
   max-width: 16ch;
   line-height: var(--lead-title);
+}
+#reframe #product-title {
+  max-width: none;
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  #reframe #product-title { white-space: normal; }
 }
 #reframe #product {
   min-height: 0;

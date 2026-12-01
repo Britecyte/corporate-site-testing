@@ -861,7 +861,7 @@ function loopUntil(video, end, start = 0) {
     const t = video.currentTime;
     if (t >= end || t < start - 0.05) {
       video.currentTime = start;
-      if (video.paused) video.play().catch(() => {});
+      if (video.paused && !video.dataset.hold) video.play().catch(() => {});
     }
   };
   video.addEventListener('loadedmetadata', place);
@@ -870,23 +870,52 @@ function loopUntil(video, end, start = 0) {
   if (video.readyState >= 1) place();
 }
 
-function initHeroLaura() {
-  const video = document.querySelector(".hero-laura");
-  const button = document.querySelector("[data-hero-sound]");
-  loopUntil(video, 88.06);
-  if (!(video instanceof HTMLVideoElement) || !(button instanceof HTMLButtonElement)) return;
+function initFilmControls(root) {
+  const video = root.querySelector("video");
+  const play = root.querySelector("[data-film-play]");
+  const sound = root.querySelector("[data-film-sound]");
+  if (!(video instanceof HTMLVideoElement)) return;
   video.muted = true;
   const paint = () => {
-    const on = !video.muted;
-    button.setAttribute("aria-pressed", String(on));
-    button.textContent = on ? "Sound on" : "Sound off";
+    const playing = !video.paused && !video.dataset.hold;
+    if (play instanceof HTMLButtonElement) {
+      play.setAttribute("aria-pressed", String(playing));
+      play.textContent = playing ? "Pause" : "Play";
+    }
+    if (sound instanceof HTMLButtonElement) {
+      const on = !video.muted;
+      sound.setAttribute("aria-pressed", String(on));
+      sound.textContent = on ? "Sound on" : "Sound off";
+    }
   };
-  button.addEventListener("click", () => {
-    video.muted = !video.muted;
-    if (!video.muted) video.play().catch(() => {});
+  play?.addEventListener("click", () => {
+    if (video.paused || video.dataset.hold) {
+      delete video.dataset.hold;
+      video.play().catch(() => {});
+    } else {
+      video.dataset.hold = "1";
+      video.pause();
+    }
     paint();
   });
+  sound?.addEventListener("click", () => {
+    video.muted = !video.muted;
+    if (!video.muted) {
+      delete video.dataset.hold;
+      video.play().catch(() => {});
+    }
+    paint();
+  });
+  video.addEventListener("play", paint);
+  video.addEventListener("pause", paint);
   paint();
+}
+
+function initHeroLaura() {
+  const hero = document.querySelector(".hero[data-film]");
+  const video = document.querySelector(".hero-laura");
+  loopUntil(video, 88.06);
+  if (hero) initFilmControls(hero);
 }
 
 function initHeroUnbox() {
@@ -953,6 +982,7 @@ function initPageGlow() {
 function boot() {
   initPageGlow();
   initHeroLaura();
+  document.querySelectorAll("[data-film]:not(.hero)").forEach(initFilmControls);
   initHeroUnbox();
   initProductGesture();
   loopUntil(document.querySelector('.reframe-unbox'), 46, 9.8);

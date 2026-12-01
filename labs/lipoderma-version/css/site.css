@@ -500,12 +500,16 @@ p, li { text-wrap: pretty; }
 
 .site-header.is-over-light .menu-btn { border-color: transparent; }
 
-@media (min-aspect-ratio: 1/1) {
+@media (min-width: 48rem) {
   .header-nav { display: flex; }
   .menu-btn { display: none; }
+  html.is-nav-tight .header-actions .btn { display: none; }
   html.is-nav-collapsed .header-nav { display: none; }
   html.is-nav-collapsed .menu-btn { display: inline-flex; }
   html.is-nav-collapsed .header-actions .btn { display: none; }
+}
+@media (max-width: 47.99rem) {
+  .header-actions .btn { display: none; }
 }
 
 /* Mobile nav sheet */

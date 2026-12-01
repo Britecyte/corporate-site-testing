@@ -26,7 +26,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 .pt-stage {
   position: relative;
   display: grid;
-  align-items: end;
+  align-items: center;
   min-height: 100svh;
   padding-top: calc(var(--site-header-h) + clamp(1rem, 3svh, 2rem));
   padding-bottom: clamp(1.5rem, 5svh, 3rem);
@@ -54,7 +54,8 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 18, 48, 0.5);
+  background: rgb(0, 18, 48);
+  opacity: var(--scrim, 0.25);
 }
 .patients > .wrap { position: relative; z-index: 1; display: grid; gap: var(--sx-gap); }
 .patients p { margin: 0; font-size: var(--type-body); line-height: var(--lead-body); color: var(--sx-soft); }
@@ -62,7 +63,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--weight-body);
-  font-size: var(--sx-h);
+  font-size: var(--type-h2);
   line-height: var(--lead-title);
   letter-spacing: var(--track-heading);
   color: var(--sx-text);
@@ -100,6 +101,8 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 .patients .pt-open-lead {
   margin: clamp(1.5rem, 3.5svh, 2.25rem) 0 0;
   max-width: 34rem;
+  font-size: var(--type-body);
+  line-height: var(--lead-body);
   color: var(--sx-text);
 }
 .pt-open-split {
@@ -165,7 +168,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 .patients .pt-ask-q {
   max-width: 16ch;
   font-family: var(--font-display);
-  font-size: var(--type-statement);
+  font-size: var(--type-h3);
   line-height: var(--lead-title);
   letter-spacing: var(--track-tight);
   color: var(--sx-text);
@@ -411,8 +414,8 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 .brief-section .bs-lede {
   margin-top: clamp(1.1rem, 2.5svh, 1.6rem);
   max-width: 46ch;
-  font-size: var(--type-lede);
-  line-height: var(--lead-small);
+  font-size: var(--type-body);
+  line-height: var(--lead-body);
   color: var(--sx-text);
 }
 .bs-h {
@@ -660,7 +663,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   margin: 0;
   padding-top: 1.15rem;
   box-shadow: inset 0 1px 0 rgba(246, 241, 234, 0.16);
-  font-size: var(--type-md);
+  font-size: var(--type-body);
   font-weight: 500;
   line-height: var(--lead-body);
   color: #f6f1ea;
@@ -969,7 +972,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 }
 
 /* ---------- Merged blocks ---------- */
-.patients > .pt-how { margin-block: 0 var(--sx-gap); }
+.patients > .pt-how { margin-block: 0; }
 .sf-receipts .bs-h em { color: var(--sx-orange); }
 .sf-receipts .rc-list { margin-top: clamp(1.25rem, 3svh, 2rem); }
 .sf-cta .arrow-link { justify-self: center; }
