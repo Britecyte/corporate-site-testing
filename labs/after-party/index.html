@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The After Party</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+  :root {
+    --navy: #233051;
+    --navy-deep: #1a2742;
+    --ink: #f4efe6;
+    --gold: #d4af5a;
+    --gold-light: #f3e2a8;
+    --paper: #f7f1e8;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 50% 28%, #3d4e6b 0%, #1a2230 68%);
+    color: var(--ink);
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  }
+  body.mode-card {
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    min-height: 100vh;
+    padding-bottom: 7vh;
+  }
+  body.mode-party {
+    display: block;
+    background: #f3eee6;
+    color: var(--navy);
+    font-family: "Open Sauce Sans", system-ui, sans-serif;
+  }
+  body.mode-party .stage,
+  body.mode-party #replay { display: none; }
+  body.mode-card .party { display: none; }
+  button.replay {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid rgba(244, 239, 230, 0.4);
+    padding: 0.45rem 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font: 600 0.68rem/1 system-ui, sans-serif;
+    cursor: pointer;
+  }
+  .stage {
+    width: min(92vw, 440px);
+    perspective: 1100px;
+    overflow: hidden;
+  }
+  .stage:has(.open) { overflow: visible; }
+  .envelope {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.62 / 1;
+  }
+  .back, .pocket, .card, .flap {
+    position: absolute;
+  }
+  .back {
+    inset: 0;
+    background: var(--navy-deep);
+    border-radius: 3px;
+    box-shadow:
+      0 28px 50px rgba(0, 0, 0, 0.38),
+      0 1px 0 rgba(212, 175, 90, 0.35) inset;
+    z-index: 1;
+  }
+  .card {
+    left: 7%;
+    right: 7%;
+    top: 5%;
+    z-index: 2;
+    padding: 0 0 1.15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 14% 32%, rgba(126, 164, 214, 0.55), transparent 22%),
+      radial-gradient(circle at 88% 16%, rgba(92, 140, 200, 0.4), transparent 16%),
+      radial-gradient(circle at 76% 78%, rgba(110, 156, 214, 0.32), transparent 24%),
+      radial-gradient(circle at 8% 82%, rgba(140, 176, 220, 0.28), transparent 12%),
+      radial-gradient(circle at 6% 18%, rgba(243, 226, 168, 0.95) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 94% 62%, rgba(243, 226, 168, 0.85) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 18% 88%, rgba(255, 236, 180, 0.8) 0 1px, transparent 1.7px),
+      var(--navy);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transform: translateY(0);
+    transition: transform 0.95s cubic-bezier(.22, .8, .28, 1) 0.5s;
+  }
+  .marks {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.55rem 0.7rem 0.45rem;
+    background: var(--paper);
+  }
+  .marks img { display: block; height: 18px; width: auto; }
+  .greeting {
+    margin: 0.85rem 1rem 0.4rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .greeting em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .body {
+    margin: 0 1rem 0.85rem;
+    max-width: 28em;
+    font-family: system-ui, sans-serif;
+    font-size: 0.74rem;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.92;
+  }
+  .ticket {
+    position: relative;
+    width: calc(100% - 2rem);
+    margin: 0.15rem 1rem 0;
+    padding: 0.6rem 0.85rem 0.65rem;
+    pointer-events: none;
+    color: var(--navy);
+    background: linear-gradient(180deg, #f8edd0, var(--gold) 72%);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+  }
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: var(--navy);
+  }
+  .ticket::before { left: -6px; }
+  .ticket::after { right: -6px; }
+  .ticket span,
+  .ticket small {
+    display: block;
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.52rem;
+    font-weight: 650;
+  }
+  .ticket strong {
+    display: block;
+    margin: 0.12rem 0;
+    font-weight: 500;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .join {
+    margin-top: 0.7rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-family: system-ui, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 0;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease 1.15s, transform 0.4s ease 1.15s;
+  }
+  .open .join {
+    opacity: 1;
+    transform: none;
+  }
+  .pocket {
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .fold { position: absolute; inset: 0; }
+  .fold.left {
+    clip-path: polygon(0 0, 50% 56%, 0 100%);
+    background: linear-gradient(100deg, #31456f 0%, #233051 72%);
+  }
+  .fold.right {
+    clip-path: polygon(100% 0, 100% 100%, 50% 56%);
+    background: linear-gradient(260deg, #2a3c64 0%, #1c2c4c 78%);
+  }
+  .fold.bottom {
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    background: linear-gradient(#3a4e78, #243454);
+    filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.18));
+  }
+  .address, .stamp { transition: opacity 0.3s ease; }
+  .address {
+    position: absolute;
+    left: 18%;
+    right: 22%;
+    bottom: 12%;
+    z-index: 4;
+    text-align: center;
+    color: var(--paper);
+  }
+  .address small {
+    display: block;
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-size: 0.54rem;
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+  .address strong {
+    display: block;
+    margin-top: 0.22rem;
+    font-weight: 500;
+    font-size: 1.15rem;
+  }
+  .flap {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 58%;
+    z-index: 4;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.85s cubic-bezier(.5, .05, .25, 1),
+      z-index 0s linear 0.42s;
+  }
+  .flap .face,
+  .flap .liner {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+  }
+  .flap .face {
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    background: linear-gradient(#3c527f, #233051 55%, #1a2742);
+  }
+  .flap .liner {
+    clip-path: polygon(0 100%, 100% 100%, 50% 0);
+    background:
+      repeating-linear-gradient(
+        115deg,
+        rgba(243, 226, 168, 0.38) 0 6px,
+        transparent 6px 14px
+      ),
+      linear-gradient(#2c406c, #1a2742 70%);
+    transform: rotateX(180deg);
+  }
+  .seal {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 32%, var(--gold-light), var(--gold) 58%, #8c6b24);
+    box-shadow:
+      0 7px 12px rgba(0, 0, 0, 0.28),
+      inset 0 0 0 2px rgba(255, 244, 210, 0.45);
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .stamp {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 5;
+    width: 52px;
+    height: 62px;
+    background: transparent;
+    border: 1px dashed rgba(243, 226, 168, 0.7);
+    display: grid;
+    place-items: center;
+    color: var(--gold-light);
+    font-family: system-ui, sans-serif;
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+  .open .card { transform: translateY(calc(-100% + 0.55rem)); }
+  .open .seal {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  .open .address,
+  .open .stamp { opacity: 0; }
+
+  .party { color: var(--navy); }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 1.4rem 1.25rem 2.4rem;
+    text-align: center;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% 42%, rgba(126, 164, 214, 0.5), transparent 20%),
+      radial-gradient(circle at 92% 16%, rgba(92, 140, 200, 0.38), transparent 16%),
+      radial-gradient(circle at 78% 86%, rgba(110, 156, 214, 0.32), transparent 22%),
+      radial-gradient(circle at 8% 12%, rgba(243, 226, 168, 0.9) 0 1.2px, transparent 2.2px),
+      radial-gradient(circle at 93% 34%, rgba(243, 226, 168, 0.75) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 18% 88%, rgba(255, 236, 180, 0.7) 0 1px, transparent 1.6px),
+      var(--navy);
+  }
+  .hero .marks {
+    display: inline-flex;
+    width: auto;
+    margin: 1.6rem auto 0.9rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .hero .marks img { height: 22px; }
+  .back-card {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: transparent;
+    color: var(--paper);
+    border: 0;
+    padding: 0;
+    font: 600 0.68rem/1 system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .eyebrow {
+    margin: 0;
+    font: 650 0.68rem/1 system-ui, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  .hero h1 {
+    margin: 0.45rem 0 0.6rem;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    letter-spacing: -0.02em;
+  }
+  .hero .lede {
+    max-width: 36rem;
+    margin: 0 auto 1.2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    opacity: 0.92;
+  }
+  .gold {
+    display: inline-block;
+    background: linear-gradient(180deg, #f3e2a8, var(--gold));
+    color: var(--navy);
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+    font: 700 0.72rem/1 system-ui, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.25rem;
+    box-shadow: 0 10px 20px rgba(20, 16, 8, 0.18);
+  }
+  .gold:hover { filter: brightness(1.05); }
+  .wrap {
+    width: min(960px, calc(100% - 2rem));
+    margin: -1.6rem auto 0;
+    display: grid;
+    gap: 0.9rem;
+    padding-bottom: 2rem;
+  }
+  .duo { display: grid; gap: 0.9rem; }
+  @media (min-width: 680px) {
+    .duo { grid-template-columns: 1.05fr 0.95fr; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .steps li { grid-template-columns: 1fr; gap: 0.55rem; }
+  }
+  .panel {
+    background: #fbf7f1;
+    padding: 1.35rem 1.4rem 1.45rem;
+    border: 1px solid rgba(35, 48, 81, 0.08);
+    box-shadow: 0 16px 40px rgba(26, 39, 66, 0.06);
+  }
+  .panel h2 {
+    margin: 0 0 0.45rem;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 500;
+    font-size: 1.45rem;
+  }
+  .panel p, .panel li { font-size: 0.92rem; line-height: 1.5; }
+  .panel p { margin: 0.35rem 0 0; }
+  .steps { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.65rem; }
+  .steps li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; }
+  .steps b {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+  }
+  .prizes { list-style: none; margin: 0.7rem 0 0; padding: 0; }
+  .prizes li { position: relative; padding-left: 1rem; }
+  .prizes li + li { margin-top: 0.4rem; }
+  .prizes li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .draft {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: 0.62;
+  }
+  form.panel { display: grid; gap: 0.75rem; }
+  .fields { display: grid; gap: 0.7rem; }
+  @media (min-width: 640px) {
+    .fields.two { grid-template-columns: 1fr 1fr; }
+  }
+  label.field {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(35, 48, 81, 0.72);
+  }
+  input, select {
+    width: 100%;
+    border: 1px solid transparent;
+    background: #fff;
+    color: var(--navy);
+    font: 400 1rem/1.3 system-ui, sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+    padding: 0.7rem 0.75rem;
+  }
+  input:focus, select:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"] {
+    width: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+  .photos { display: grid; gap: 0.7rem; }
+  @media (min-width: 640px) { .photos { grid-template-columns: 1fr 1fr; } }
+  .photo {
+    border: 1px dashed rgba(212, 175, 90, 0.9);
+    min-height: 168px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    text-align: center;
+    cursor: pointer;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(212, 175, 90, 0.16), transparent 46%),
+      #fff;
+    padding: 0.8rem;
+  }
+  .photo:hover { background-color: #fffaf0; }
+  .photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .photo img { width: 100%; max-height: 180px; object-fit: cover; }
+  .photo span { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650; }
+  .modes { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.88rem; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .modes label { display: flex; gap: 0.4rem; align-items: center; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.9rem; }
+  .sign-box, .link-box, .patient-link {
+    display: grid;
+    gap: 0.65rem;
+    padding: 0.8rem;
+    background: #fff;
+    border: 1px solid rgba(35, 48, 81, 0.12);
+  }
+  .pad-wrap { position: relative; }
+  canvas.pad {
+    width: 100%;
+    height: 132px;
+    background:
+      linear-gradient(transparent 72%, rgba(35, 48, 81, 0.28) 72%, rgba(35, 48, 81, 0.28) 73%, transparent 73%),
+      #f7f1e8;
+    border: 0;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  .clear-pad {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font: 600 0.68rem/1 system-ui, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .check { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.88rem; text-transform: none; letter-spacing: 0; font-weight: 450; line-height: 1.4; }
+  .check input { width: auto; margin-top: 0.2rem; }
+  .status {
+    margin: 0;
+    padding: 0.65rem 0.7rem;
+    background: #e7f0e4;
+    color: #1d3b28;
+    font-size: 0.88rem;
+  }
+  .errors {
+    margin: 0;
+    padding: 0.7rem 0.8rem 0.7rem 1.4rem;
+    background: #f8e8e4;
+    color: #6d241c;
+    font-size: 0.88rem;
+  }
+  .errors:empty { display: none; }
+  button.gold { justify-self: start; }
+  .confirm h2 { margin-bottom: 0.35rem; }
+  .mail {
+    margin-top: 1.1rem;
+    border: 1px solid rgba(35, 48, 81, 0.1);
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(26, 39, 66, 0.05);
+  }
+  .mail header { border-top: 3px solid var(--gold); }
+  .mail header {
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid rgba(35, 48, 81, 0.1);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .mail header b { display: block; font-size: 0.95rem; }
+  .mail .letter { padding: 0.85rem; font-size: 0.92rem; line-height: 1.5; }
+  .site-foot {
+    padding: 1.4rem 1rem 2rem;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    opacity: 0.72;
+  }
+</style>
+</head>
+<body>
+  <button class="replay" type="button" id="replay">Replay</button>
+  <div class="stage">
+    <div class="envelope" id="envelope">
+      <div class="back"></div>
+      <div class="card">
+        <div class="marks">
+          <img src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
+          <img src="../lipoderma-version/img/logos/britecyte-logo.png" alt="Britecyte" />
+        </div>
+        <p class="greeting">The F-word of the season? <em>Fortunate.</em></p>
+        <p class="body">This year, our providers rejuvenated patients with Lipoderma. Thank you for being part of it. Happy holidays from all of us at Britecyte.</p>
+        <div class="ticket">
+          <span>You’re invited</span>
+          <strong>The After Party</strong>
+          <small>Share your best before &amp; afters</small>
+        </div>
+        <button class="join" type="button" id="join">Join The After Party</button>
+      </div>
+      <div class="pocket">
+        <div class="fold left"></div>
+        <div class="fold right"></div>
+        <div class="fold bottom"></div>
+        <div class="address">
+          <small>To</small>
+          <strong>Dr. Ran Stark</strong>
+        </div>
+      </div>
+      <div class="stamp">Lipo<br>derma</div>
+      <div class="flap">
+        <div class="face"></div>
+        <div class="liner"></div>
+      </div>
+      <div class="seal">B</div>
+    </div>
+  </div>
+  <main class="party" id="party">
+    <header class="hero">
+      <button class="back-card" type="button" id="back">Back to the card</button>
+      <div class="marks">
+        <img src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
+        <img src="../lipoderma-version/img/logos/britecyte-logo.png" alt="Britecyte" />
+      </div>
+      <p class="eyebrow">Contest closes January 31</p>
+      <h1>The After Party</h1>
+      <p class="lede">A place for providers to share real Lipoderma before and afters. The holiday card opens the contest. The page stays open after the winners are chosen, and every approved entry joins the library.</p>
+      <a class="gold" href="#entry">Submit an entry</a>
+    </header>
+    <div class="wrap">
+      <section class="panel">
+        <h2>How to enter</h2>
+        <p>About five to ten minutes, starting from the card.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Send the patient an e-consent link, or have them sign on this device in the office.</span></li>
+          <li><b>2</b><span>Add the practice, the rejuvenated area, the product size and amount, and both photos. The signed consent attaches to the entry.</span></li>
+          <li><b>3</b><span>Submit. A confirmation shows here and in an email. Britecyte logs the entry, and reps send a reminder in mid-January.</span></li>
+        </ol>
+      </section>
+      <div class="duo">
+      <section class="panel">
+        <h2>The prize</h2>
+        <ul class="prizes">
+          <li>A provider spotlight on Lipoderma.com, the clinician locator, and social media.</li>
+          <li>Product credit: a 10 cc jar.</li>
+          <li>Honorable-mention spotlights for runners-up.</li>
+        </ul>
+        <p>A small panel picks the winners when the contest closes on January 31. Approved entries stay in the before and after library after that.</p>
+      </section>
+      <section class="panel">
+        <h2>Photo guidelines</h2>
+        <ul class="prizes">
+          <li>Take both photos in the office.</li>
+          <li>Match the angle, the lighting, and the background.</li>
+          <li>Leave filters and retouching off.</li>
+          <li>The only product in that area between the two photos is Lipoderma.</li>
+        </ul>
+      </section>
+      </div>
+      <section class="panel">
+        <h2>Contest rules</h2>
+        <ul class="prizes">
+          <li>At least 30 days between the before and after photos.</li>
+          <li>Patient consent on the Britecyte form, covering marketing use.</li>
+          <li>Photos taken in the office, with the same angle, lighting, and background in both, and no filters or retouching.</li>
+          <li>Lipoderma only in that area between the two photos, with the product size and amount noted.</li>
+          <li>Entering gives Britecyte permission to use the photos, with credit to the provider.</li>
+        </ul>
+        <p class="draft">Working draft for this preview. Rules and the consent form still need review before they go out.</p>
+      </section>
+      <form class="panel" id="entry" novalidate>
+        <h2>Your entry</h2>
+        <ul class="errors" id="errors" role="alert"></ul>
+        <div class="fields two">
+          <label class="field">Practice
+            <input name="practice" required autocomplete="organization" />
+          </label>
+          <label class="field">Provider
+            <input name="provider" value="Dr. Ran Stark" required autocomplete="name" />
+          </label>
+          <label class="field">Email for the confirmation
+            <input name="email" type="email" required autocomplete="email" />
+          </label>
+          <label class="field">City
+            <input name="city" required autocomplete="address-level2" />
+          </label>
+          <label class="field">Rejuvenated area
+            <select name="area" required>
+              <option value="">Choose an area</option>
+              <option>Midface</option>
+              <option>Cheeks</option>
+              <option>Under eyes</option>
+              <option>Jawline</option>
+              <option>Neck</option>
+              <option>Hands</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">Product size
+            <input name="size" placeholder="10 cc" required />
+          </label>
+          <label class="field">Amount used in this area
+            <input name="amount" placeholder="cc" required />
+          </label>
+          <label class="field">Before photo date
+            <input name="beforeDate" type="date" required />
+          </label>
+          <label class="field">After photo date
+            <input name="afterDate" type="date" required />
+          </label>
+        </div>
+        <div class="photos">
+          <label class="photo">
+            <input name="before" type="file" accept="image/*" required />
+            <span>Before photo</span>
+          </label>
+          <label class="photo">
+            <input name="after" type="file" accept="image/*" required />
+            <span>After photo</span>
+          </label>
+        </div>
+
+        <h2>Patient consent</h2>
+        <p>The patient signs the Britecyte form. It covers marketing use of these photos, with credit to the provider.</p>
+        <div class="modes">
+          <label><input type="radio" name="consentMode" value="here" checked /> Patient signs on this device</label>
+          <label><input type="radio" name="consentMode" value="link" /> Send an e-consent link</label>
+        </div>
+        <div class="sign-box" id="sign-here">
+          <label class="field">Patient name
+            <input name="patient" autocomplete="off" />
+          </label>
+          <div class="pad-wrap">
+            <canvas class="pad" id="pad"></canvas>
+            <button class="clear-pad" type="button" id="clear-pad">Clear</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="agree" />
+            <span>I agree that Britecyte may use these before and after photographs for marketing, including Lipoderma.com and social media, with credit to my provider.</span>
+          </label>
+          <button class="gold" type="button" id="sign-now">Attach this signature</button>
+        </div>
+        <div class="link-box" id="sign-link" hidden>
+          <label class="field">Patient email
+            <input name="patientEmail" type="email" autocomplete="off" />
+          </label>
+          <button class="gold" type="button" id="send-link">Send the e-consent link</button>
+          <div class="patient-link" id="patient-link" hidden>
+            <p>This stands in for the link the patient opens. Nothing is emailed from this preview.</p>
+            <label class="field">Patient name
+              <input name="patientLinkName" autocomplete="off" />
+            </label>
+            <div class="pad-wrap">
+              <canvas class="pad" id="pad-link"></canvas>
+              <button class="clear-pad" type="button" id="clear-pad-link">Clear</button>
+            </div>
+            <label class="check">
+              <input type="checkbox" name="agreeLink" />
+              <span>I agree that Britecyte may use these before and after photographs for marketing, including Lipoderma.com and social media, with credit to my provider.</span>
+            </label>
+            <button class="gold" type="button" id="sign-link-now">Sign and send it back</button>
+          </div>
+        </div>
+        <p class="status" id="consent-status" hidden></p>
+        <button class="gold" type="submit" id="submit">Submit</button>
+      </form>
+
+      <section class="panel confirm" id="confirm" hidden>
+        <h2>You’re in.</h2>
+        <p id="confirm-copy"></p>
+        <div class="mail">
+          <header>
+            <b id="mail-subject">Your After Party entry</b>
+            <span id="mail-to"></span>
+          </header>
+          <div class="letter" id="mail-body"></div>
+        </div>
+      </section>
+    </div>
+    <footer class="site-foot">
+      Processed in an FDA-registered tissue establishment. Individual results may vary.<br />
+      Local preview. Nothing on this page is sent or stored.
+    </footer>
+  </main>
+  <script>
+    const envelope = document.getElementById("envelope");
+    const body = document.body;
+    function play() {
+      envelope.classList.remove("open");
+      void envelope.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => envelope.classList.add("open"));
+      });
+    }
+    document.getElementById("replay").addEventListener("click", play);
+    setTimeout(play, 900);
+
+    function showParty() {
+      body.classList.remove("mode-card");
+      body.classList.add("mode-party");
+      window.scrollTo(0, 0);
+      requestAnimationFrame(sizePads);
+    }
+    function showCard() {
+      body.classList.remove("mode-party");
+      body.classList.add("mode-card");
+    }
+    document.getElementById("join").addEventListener("click", showParty);
+    document.getElementById("back").addEventListener("click", showCard);
+
+    const form = document.getElementById("entry");
+    const errors = document.getElementById("errors");
+    const status = document.getElementById("consent-status");
+    let consent = null;
+
+    document.querySelectorAll('input[name="consentMode"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        const link = input.value === "link" && input.checked;
+        document.getElementById("sign-here").hidden = link;
+        document.getElementById("sign-link").hidden = !link;
+        requestAnimationFrame(sizePads);
+      });
+    });
+
+    function makePad(canvas) {
+      const ctx = canvas.getContext("2d");
+      let ink = false;
+      let drawing = false;
+      function paint() {
+        const rect = canvas.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, rect.width) * ratio;
+        canvas.height = Math.max(1, rect.height) * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#233051";
+        ink = false;
+      }
+      function point(event) {
+        const rect = canvas.getBoundingClientRect();
+        return [event.clientX - rect.left, event.clientY - rect.top];
+      }
+      canvas.addEventListener("pointerdown", (event) => {
+        drawing = true;
+        ink = true;
+        try { canvas.setPointerCapture(event.pointerId); } catch (error) {}
+        const [x, y] = point(event);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (!drawing) return;
+        const [x, y] = point(event);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      });
+      canvas.addEventListener("pointerup", () => { drawing = false; });
+      canvas.addEventListener("pointercancel", () => { drawing = false; });
+      return {
+        resize: paint,
+        hasInk: () => ink,
+        clear() {
+          paint();
+        }
+      };
+    }
+    const pad = makePad(document.getElementById("pad"));
+    const padLink = makePad(document.getElementById("pad-link"));
+    function sizePads() {
+      pad.resize();
+      padLink.resize();
+    }
+    document.getElementById("clear-pad").addEventListener("click", () => pad.clear());
+    document.getElementById("clear-pad-link").addEventListener("click", () => padLink.clear());
+
+    function markConsent(name, how) {
+      consent = { name, how };
+      status.hidden = false;
+      status.textContent = "Consent signed by " + name + " (" + how + ") and attached to this entry.";
+    }
+    document.getElementById("sign-now").addEventListener("click", () => {
+      const name = form.patient.value.trim();
+      const problems = [];
+      if (!name) problems.push("Add the patient’s name.");
+      if (!pad.hasInk()) problems.push("Add a signature.");
+      if (!form.agree.checked) problems.push("The patient needs to agree to the marketing use.");
+      if (problems.length) {
+        errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
+        errors.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      errors.innerHTML = "";
+      markConsent(name, "signed in the office");
+    });
+    document.getElementById("send-link").addEventListener("click", () => {
+      const email = form.patientEmail.value.trim();
+      if (!email || !form.patientEmail.checkValidity()) {
+        errors.innerHTML = "<li>Add the patient’s email before sending the link.</li>";
+        return;
+      }
+      errors.innerHTML = "";
+      document.getElementById("patient-link").hidden = false;
+      requestAnimationFrame(() => padLink.resize());
+    });
+    document.getElementById("sign-link-now").addEventListener("click", () => {
+      const name = form.patientLinkName.value.trim();
+      const problems = [];
+      if (!name) problems.push("Add the patient’s name.");
+      if (!padLink.hasInk()) problems.push("Add a signature.");
+      if (!form.agreeLink.checked) problems.push("The patient needs to agree to the marketing use.");
+      if (problems.length) {
+        errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
+        return;
+      }
+      errors.innerHTML = "";
+      document.getElementById("patient-link").hidden = true;
+      markConsent(name, "signed from the e-consent link");
+    });
+
+    document.querySelectorAll(".photo input").forEach((input) => {
+      input.addEventListener("change", () => {
+        const box = input.closest(".photo");
+        const existing = box.querySelector("img");
+        if (existing) existing.remove();
+        const file = input.files && input.files[0];
+        if (!file) return;
+        const img = document.createElement("img");
+        img.alt = "";
+        img.src = URL.createObjectURL(file);
+        box.prepend(img);
+        box.querySelector("span").textContent = file.name;
+      });
+    });
+
+    function parseDate(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return new Date(year, month - 1, day);
+    }
+    function daysBetween(start, end) {
+      return (end - start) / 86400000;
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const problems = [];
+      if (!form.checkValidity()) problems.push("Fill in the practice, provider, email, city, area, product, and both dates.");
+      const beforePhoto = form.elements.before;
+      const afterPhoto = form.elements.after;
+      if (!beforePhoto.files.length || !afterPhoto.files.length) problems.push("Add a before photo and an after photo.");
+      if (form.beforeDate.value && form.afterDate.value) {
+        const span = daysBetween(parseDate(form.beforeDate.value), parseDate(form.afterDate.value));
+        if (span < 30) problems.push("The after photo needs to be at least 30 days after the before photo.");
+      }
+      if (!consent) problems.push("Attach the patient’s signed consent before submitting.");
+      if (problems.length) {
+        errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
+        errors.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      const data = new FormData(form);
+      const id = "AP-" + String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("confirm-copy").textContent =
+        data.get("provider") + ", entry " + id + " is logged. A confirmation email is below. Reps will send a reminder in mid-January, and a small panel picks winners after January 31.";
+      document.getElementById("mail-subject").textContent = "Your After Party entry " + id;
+      document.getElementById("mail-to").textContent = "To " + data.get("email");
+      document.getElementById("mail-body").innerHTML =
+        "<p>Thank you for entering The After Party.</p>" +
+        "<p>" + data.get("practice") + " · " + data.get("city") + "<br />" +
+        "Rejuvenated area: " + data.get("area") + "<br />" +
+        "Product: " + data.get("size") + ", amount used " + data.get("amount") + "<br />" +
+        "Photos: " + data.get("beforeDate") + " and " + data.get("afterDate") + "<br />" +
+        "Consent: " + consent.name + ", " + consent.how + ".</p>" +
+        "<p>We’ll be in touch if the panel features this entry. Every approved entry joins the before and after library.</p>";
+      form.hidden = true;
+      document.getElementById("confirm").hidden = false;
+      document.getElementById("confirm").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    body.classList.add("mode-card");
+  </script>
+</body>
+</html>
