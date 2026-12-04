@@ -818,6 +818,7 @@
   <script>
     const envelope = document.getElementById("envelope");
     const body = document.body;
+    body.classList.add("mode-card");
     function play() {
       envelope.classList.remove("open");
       void envelope.offsetWidth;
@@ -826,7 +827,64 @@
       });
     }
     document.getElementById("replay").addEventListener("click", play);
-    setTimeout(play, 900);
+    const params = new URLSearchParams(location.search);
+    const to = params.get("to");
+    if (to !== null) envelope.querySelector(".address strong").textContent = to;
+    const at = params.get("at");
+    if (at === null) {
+      setTimeout(play, 900);
+    } else {
+      document.getElementById("replay").style.display = "none";
+      const ms = Number(at);
+      if (ms > 0) envelope.classList.add("open");
+      const freeze = document.createElement("style");
+      freeze.textContent = ".envelope, .envelope * { transition: none !important; }";
+      document.head.appendChild(freeze);
+      const ease = bezier(0.25, 0.1, 0.25, 1);
+      const flapP = segment(ms, 0, 850, bezier(0.5, 0.05, 0.25, 1));
+      const cardP = segment(ms, 550, 950, bezier(0.22, 0.8, 0.28, 1));
+      const sealP = segment(ms, 0, 250, ease);
+      const addressP = segment(ms, 0, 300, ease);
+      const joinP = segment(ms, 1150, 400, ease);
+      const flap = envelope.querySelector(".flap");
+      const card = envelope.querySelector(".card");
+      const seal = envelope.querySelector(".seal");
+      flap.style.transform = "rotateX(" + (180 * flapP) + "deg)";
+      flap.style.zIndex = flapP > 0.5 ? "1" : "4";
+      const shift = (-card.offsetHeight + 8.8) * cardP;
+      card.style.transform = "translateY(" + shift + "px)";
+      seal.style.opacity = String(1 - sealP);
+      seal.style.transform = "scale(" + (1 - 0.3 * sealP) + ")";
+      envelope.querySelectorAll(".address, .stamp").forEach((part) => {
+        part.style.opacity = String(1 - addressP);
+      });
+      card.querySelector(".join").style.opacity = String(joinP);
+      card.querySelector(".join").style.transform = "none";
+    }
+
+    function bezier(x1, y1, x2, y2) {
+      return function (t) {
+        let x = t;
+        for (let i = 0; i < 6; i++) {
+          const cx = 3 * x1;
+          const bx = 3 * (x2 - x1) - cx;
+          const ax = 1 - cx - bx;
+          const guess = ((ax * x + bx) * x + cx) * x;
+          const slope = (3 * ax * x + 2 * bx) * x + cx;
+          if (Math.abs(guess - t) < 1e-4) break;
+          x -= (guess - t) / (slope || 1e-6);
+        }
+        const cy = 3 * y1;
+        const by = 3 * (y2 - y1) - cy;
+        const ay = 1 - cy - by;
+        return ((ay * x + by) * x + cy) * x;
+      };
+    }
+    function segment(ms, start, duration, easing) {
+      if (ms <= start) return 0;
+      if (ms >= start + duration) return 1;
+      return easing((ms - start) / duration);
+    }
 
     function showParty() {
       body.classList.remove("mode-card");
