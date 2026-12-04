@@ -39,6 +39,7 @@
   body.mode-party .stage,
   body.mode-party #replay { display: none; }
   body.mode-card .party { display: none; }
+  body.capture { background: #00ff00; }
   button.replay {
     position: fixed;
     top: 1.25rem;
@@ -831,6 +832,7 @@
     const to = params.get("to");
     if (to !== null) envelope.querySelector(".address strong").textContent = to;
     const at = params.get("at");
+    if (at !== null) body.classList.add("capture");
     if (at === null) {
       setTimeout(play, 900);
     } else {
