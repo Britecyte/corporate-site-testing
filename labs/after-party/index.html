@@ -91,9 +91,6 @@
       radial-gradient(circle at 88% 16%, rgba(92, 140, 200, 0.4), transparent 16%),
       radial-gradient(circle at 76% 78%, rgba(110, 156, 214, 0.32), transparent 24%),
       radial-gradient(circle at 8% 82%, rgba(140, 176, 220, 0.28), transparent 12%),
-      radial-gradient(circle at 6% 18%, rgba(243, 226, 168, 0.95) 0 1.2px, transparent 2px),
-      radial-gradient(circle at 94% 62%, rgba(243, 226, 168, 0.85) 0 1px, transparent 1.8px),
-      radial-gradient(circle at 18% 88%, rgba(255, 236, 180, 0.8) 0 1px, transparent 1.7px),
       var(--navy);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     transform: translateY(0);
@@ -109,35 +106,78 @@
     background: var(--paper);
   }
   .marks img { display: block; height: 18px; width: auto; }
+  .kicker {
+    margin: 0.75rem 1rem 0.1rem;
+    font-family: system-ui, sans-serif;
+    font-size: 0.58rem;
+    font-weight: 650;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
   .greeting {
-    margin: 0.85rem 1rem 0.4rem;
+    margin: 0.1rem 0.9rem 0;
     font-size: 1.2rem;
     font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
-  .greeting em {
+  .fortunate {
+    margin: 0.1rem 1rem 0.15rem;
+    font-size: 1.9rem;
     font-style: italic;
-    color: var(--gold-light);
+    font-weight: 500;
+    line-height: 1;
+    color: #f7f1e6;
+  }
+  .aside {
+    margin: 0 1.1rem 0.4rem;
+    font-size: 0.78rem;
+    font-style: italic;
+    line-height: 1.3;
   }
   .body {
-    margin: 0 1rem 0.85rem;
-    max-width: 28em;
+    margin: 0 1.15rem 0.35rem;
+    max-width: 26em;
     font-family: system-ui, sans-serif;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     line-height: 1.45;
     letter-spacing: 0;
     text-transform: none;
     opacity: 0.92;
   }
+  .signoff {
+    margin: 0.1rem 1rem 0.55rem;
+    font-size: 0.72rem;
+  }
+  .placeholder { color: var(--gold-light); }
+  .wordmark {
+    margin: 0.55rem 0 0;
+    font-family: system-ui, sans-serif;
+    font-size: 0.58rem;
+    font-weight: 650;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .wordmark small {
+    display: block;
+    margin-top: 0.12rem;
+    letter-spacing: 0.06em;
+    text-transform: none;
+    font-size: 0.68rem;
+    font-weight: 500;
+    opacity: 0.8;
+  }
   .ticket {
     position: relative;
+    overflow: hidden;
     width: calc(100% - 2rem);
     margin: 0.15rem 1rem 0;
-    padding: 0.6rem 0.85rem 0.65rem;
+    padding: 0.7rem 0.85rem 0.75rem;
     pointer-events: none;
     color: var(--navy);
-    background: linear-gradient(180deg, #f8edd0, var(--gold) 72%);
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(120, 84, 24, 0.2) 0deg 1.4deg, transparent 1.4deg 8deg),
+      linear-gradient(180deg, #f8edd0, #e0c06a 46%, #c4963e);
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
   }
   .ticket::before,
@@ -164,10 +204,13 @@
   }
   .ticket strong {
     display: block;
-    margin: 0.12rem 0;
+    margin: 0.1rem 0 0;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
     font-weight: 500;
-    font-size: 1.05rem;
-    letter-spacing: 0.01em;
+    font-size: 1.35rem;
+    letter-spacing: 0;
+    text-transform: none;
   }
   .join {
     margin-top: 0.7rem;
@@ -332,15 +375,12 @@
       radial-gradient(circle at 10% 42%, rgba(126, 164, 214, 0.5), transparent 20%),
       radial-gradient(circle at 92% 16%, rgba(92, 140, 200, 0.38), transparent 16%),
       radial-gradient(circle at 78% 86%, rgba(110, 156, 214, 0.32), transparent 22%),
-      radial-gradient(circle at 8% 12%, rgba(243, 226, 168, 0.9) 0 1.2px, transparent 2.2px),
-      radial-gradient(circle at 93% 34%, rgba(243, 226, 168, 0.75) 0 1px, transparent 1.8px),
-      radial-gradient(circle at 18% 88%, rgba(255, 236, 180, 0.7) 0 1px, transparent 1.6px),
       var(--navy);
   }
   .hero .marks {
     display: inline-flex;
     width: auto;
-    margin: 1.6rem auto 0.9rem;
+    margin: 1.15rem auto 0.85rem;
     padding: 0.4rem 0.7rem;
   }
   .hero .marks img { height: 22px; }
@@ -356,13 +396,6 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
-  }
-  .eyebrow {
-    margin: 0;
-    font: 650 0.68rem/1 system-ui, sans-serif;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold-light);
   }
   .hero h1 {
     margin: 0.45rem 0 0.6rem;
@@ -417,6 +450,59 @@
     font-weight: 500;
     font-size: 1.45rem;
   }
+  .panel h3 {
+    margin: 0.95rem 0 0;
+    font-family: system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .prize-line {
+    margin-top: 0.15rem;
+    font-family: "Iowan Old Style", Palatino, Georgia, serif;
+    font-style: italic;
+    font-size: 1.25rem;
+  }
+  .hero .note {
+    max-width: 34rem;
+    margin: 0.9rem auto 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    opacity: 0.78;
+  }
+  .deadline {
+    margin: 0 0 1rem;
+    font: 650 0.72rem/1 system-ui, sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+  textarea {
+    width: 100%;
+    min-height: 5.5rem;
+    border: 1px solid transparent;
+    background: #fff;
+    color: var(--navy);
+    font: 400 1rem/1.4 system-ui, sans-serif;
+    padding: 0.7rem 0.75rem;
+    resize: vertical;
+  }
+  textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .request {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+  }
+  .request button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  #request-note { margin-top: 0.45rem; }
   .panel p, .panel li { font-size: 0.92rem; line-height: 1.5; }
   .panel p { margin: 0.35rem 0 0; }
   .steps { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.65rem; }
@@ -508,47 +594,8 @@
   .photo input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .photo img { width: 100%; max-height: 180px; object-fit: cover; }
   .photo span { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 650; }
-  .modes { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.88rem; text-transform: none; letter-spacing: 0; font-weight: 500; }
-  .modes label { display: flex; gap: 0.4rem; align-items: center; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.9rem; }
-  .sign-box, .link-box, .patient-link {
-    display: grid;
-    gap: 0.65rem;
-    padding: 0.8rem;
-    background: #fff;
-    border: 1px solid rgba(35, 48, 81, 0.12);
-  }
-  .pad-wrap { position: relative; }
-  canvas.pad {
-    width: 100%;
-    height: 132px;
-    background:
-      linear-gradient(transparent 72%, rgba(35, 48, 81, 0.28) 72%, rgba(35, 48, 81, 0.28) 73%, transparent 73%),
-      #f7f1e8;
-    border: 0;
-    touch-action: none;
-    cursor: crosshair;
-  }
-  .clear-pad {
-    position: absolute;
-    top: 0.4rem;
-    right: 0.4rem;
-    border: 0;
-    background: transparent;
-    color: var(--navy);
-    font: 600 0.68rem/1 system-ui, sans-serif;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
   .check { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.88rem; text-transform: none; letter-spacing: 0; font-weight: 450; line-height: 1.4; }
   .check input { width: auto; margin-top: 0.2rem; }
-  .status {
-    margin: 0;
-    padding: 0.65rem 0.7rem;
-    background: #e7f0e4;
-    color: #1d3b28;
-    font-size: 0.88rem;
-  }
   .errors {
     margin: 0;
     padding: 0.7rem 0.8rem 0.7rem 1.4rem;
@@ -565,9 +612,9 @@
     background: #fff;
     box-shadow: 0 10px 24px rgba(26, 39, 66, 0.05);
   }
-  .mail header { border-top: 3px solid var(--gold); }
   .mail header {
     padding: 0.7rem 0.85rem;
+    border-top: 3px solid var(--gold);
     border-bottom: 1px solid rgba(35, 48, 81, 0.1);
     font-size: 0.82rem;
     line-height: 1.45;
@@ -589,17 +636,18 @@
     <div class="envelope" id="envelope">
       <div class="back"></div>
       <div class="card">
-        <div class="marks">
-          <img src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
-          <img src="../lipoderma-version/img/logos/britecyte-logo.png" alt="Britecyte" />
-        </div>
-        <p class="greeting">The F-word of the season? <em>Fortunate.</em></p>
-        <p class="body">This year, our providers rejuvenated patients with Lipoderma. Thank you for being part of it. Happy holidays from all of us at Britecyte.</p>
+        <p class="kicker">Happy holidays!</p>
+        <p class="greeting">The F-word<br>of the season?</p>
+        <p class="fortunate">Fortunate.</p>
+        <p class="aside">And for once, we’re not talking about fat.</p>
+        <p class="body">We’re incredibly grateful for our provider partners and the patients you’ve helped rejuvenate this year.</p>
+        <p class="body">In the spirit of sharing our good fortune, we’re making a donation to <span class="placeholder">[Charity Name]</span> on behalf of our provider partners.</p>
+        <p class="signoff">Happy holidays from all of us at Britecyte!</p>
         <div class="ticket">
           <span>You’re invited</span>
           <strong>The After Party</strong>
-          <small>Share your best before &amp; afters</small>
         </div>
+        <p class="wordmark">Lipoderma<small>by Britecyte</small></p>
         <button class="join" type="button" id="join">Join The After Party</button>
       </div>
       <div class="pocket">
@@ -626,66 +674,84 @@
         <img src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
         <img src="../lipoderma-version/img/logos/britecyte-logo.png" alt="Britecyte" />
       </div>
-      <p class="eyebrow">Contest closes January 31</p>
       <h1>The After Party</h1>
-      <p class="lede">A place for providers to share real Lipoderma before and afters. The holiday card opens the contest. The page stays open after the winners are chosen, and every approved entry joins the library.</p>
+      <p class="lede">Real Lipoderma results, shared by the providers who create them.</p>
+      <p class="deadline">Contest closes January 31.</p>
       <a class="gold" href="#entry">Submit an entry</a>
+      <p class="note">After the contest, this page stays open, and approved entries join our Lipoderma before and after library.</p>
     </header>
     <div class="wrap">
       <section class="panel">
         <h2>How to enter</h2>
-        <p>About five to ten minutes, starting from the card.</p>
+        <p>About 5 minutes.</p>
         <ol class="steps">
-          <li><b>1</b><span>Send the patient an e-consent link, or have them sign on this device in the office.</span></li>
-          <li><b>2</b><span>Add the practice, the rejuvenated area, the product size and amount, and both photos. The signed consent attaches to the entry.</span></li>
-          <li><b>3</b><span>Submit. A confirmation shows here and in an email. Britecyte logs the entry, and reps send a reminder in mid-January.</span></li>
+          <li><b>1</b><span>Confirm patient consent. Use your practice’s own photo consent, or request our Lipoderma patient consent form.</span></li>
+          <li><b>2</b><span>Add your details and photos: practice, rejuvenated area, product used, and before and after photos.</span></li>
+          <li><b>3</b><span>Submit. You’ll get a confirmation on screen and by email.</span></li>
         </ol>
       </section>
       <div class="duo">
       <section class="panel">
         <h2>The prize</h2>
+        <p class="prize-line">A little fat. A little feast.</p>
+        <h3>Grand prize</h3>
         <ul class="prizes">
-          <li>A provider spotlight on Lipoderma.com, the clinician locator, and social media.</li>
-          <li>Product credit: a 10 cc jar.</li>
-          <li>Honorable-mention spotlights for runners-up.</li>
+          <li>Two complimentary 10 cc jars of Lipoderma</li>
+          <li>A catered team lunch on us (up to $250)</li>
         </ul>
-        <p>A small panel picks the winners when the contest closes on January 31. Approved entries stay in the before and after library after that.</p>
+        <h3>Two runners-up</h3>
+        <ul class="prizes">
+          <li>Three complimentary 1.5 cc vials of Lipoderma each</li>
+        </ul>
+        <p>Winners will be selected by a Britecyte panel following the January 31 submission deadline.</p>
       </section>
       <section class="panel">
         <h2>Photo guidelines</h2>
         <ul class="prizes">
           <li>Take both photos in the office.</li>
           <li>Match the angle, the lighting, and the background.</li>
-          <li>Leave filters and retouching off.</li>
-          <li>The only product in that area between the two photos is Lipoderma.</li>
+          <li>No filters or retouching.</li>
+          <li>Only Lipoderma in the rejuvenated area between the photos.</li>
         </ul>
+        <p class="draft">The full photography guidelines are still being finished.</p>
       </section>
       </div>
       <section class="panel">
+        <h2>How entries are judged</h2>
+        <ul class="prizes">
+          <li>Photo quality: clear, high-resolution images that accurately capture the implanted areas.</li>
+          <li>Photo consistency: consistent lighting, positioning, angles, framing, and facial expressions, in accordance with Lipoderma’s photography guidelines.</li>
+          <li>Case documentation: completeness of case information, including implantation dates, anatomical areas, and volumes implanted.</li>
+          <li>Follow-up duration: a minimum of 30 days after implantation. Longer follow-up at 3, 6, and 12 months earns more.</li>
+        </ul>
+        <p>Every patient journey is different. Entries are judged on the quality and consistency of the documentation, rather than how much change shows in the photos.</p>
+      </section>
+      <section class="panel">
         <h2>Contest rules</h2>
         <ul class="prizes">
-          <li>At least 30 days between the before and after photos.</li>
-          <li>Patient consent on the Britecyte form, covering marketing use.</li>
-          <li>Photos taken in the office, with the same angle, lighting, and background in both, and no filters or retouching.</li>
-          <li>Lipoderma only in that area between the two photos, with the product size and amount noted.</li>
-          <li>Entering gives Britecyte permission to use the photos, with credit to the provider.</li>
+          <li>Patient consent confirmed by the provider before submitting.</li>
+          <li>Product size and amount noted.</li>
+          <li>Entering gives Britecyte permission to use the photos for marketing, with credit to the provider and practice.</li>
         </ul>
-        <p class="draft">Working draft for this preview. Rules and the consent form still need review before they go out.</p>
+        <p class="draft">Draft for review. The charity named on the card is still to confirm.</p>
       </section>
       <form class="panel" id="entry" novalidate>
         <h2>Your entry</h2>
         <ul class="errors" id="errors" role="alert"></ul>
         <div class="fields two">
-          <label class="field">Practice
+          <label class="field">Practice name
             <input name="practice" required autocomplete="organization" />
           </label>
-          <label class="field">Provider
+          <label class="field">Provider name
             <input name="provider" value="Dr. Ran Stark" required autocomplete="name" />
           </label>
-          <label class="field">Email for the confirmation
+          <label class="field">Email (for your confirmation)
             <input name="email" type="email" required autocomplete="email" />
           </label>
-          <label class="field">City
+          <label class="field">Phone
+            <input name="phone" type="tel" autocomplete="tel" />
+          </label>
+          <label class="field">City, State
             <input name="city" required autocomplete="address-level2" />
           </label>
           <label class="field">Rejuvenated area
@@ -695,16 +761,13 @@
               <option>Cheeks</option>
               <option>Under eyes</option>
               <option>Jawline</option>
-              <option>Neck</option>
+              <option>Temples</option>
               <option>Hands</option>
               <option>Other</option>
             </select>
           </label>
-          <label class="field">Product size
-            <input name="size" placeholder="10 cc" required />
-          </label>
-          <label class="field">Amount used in this area
-            <input name="amount" placeholder="cc" required />
+          <label class="field">Amount used (cc)
+            <input name="amount" inputmode="decimal" required />
           </label>
           <label class="field">Before photo date
             <input name="beforeDate" type="date" required />
@@ -723,54 +786,20 @@
             <span>After photo</span>
           </label>
         </div>
-
-        <h2>Patient consent</h2>
-        <p>The patient signs the Britecyte form. It covers marketing use of these photos, with credit to the provider.</p>
-        <div class="modes">
-          <label><input type="radio" name="consentMode" value="here" checked /> Patient signs on this device</label>
-          <label><input type="radio" name="consentMode" value="link" /> Send an e-consent link</label>
-        </div>
-        <div class="sign-box" id="sign-here">
-          <label class="field">Patient name
-            <input name="patient" autocomplete="off" />
-          </label>
-          <div class="pad-wrap">
-            <canvas class="pad" id="pad"></canvas>
-            <button class="clear-pad" type="button" id="clear-pad">Clear</button>
-          </div>
-          <label class="check">
-            <input type="checkbox" name="agree" />
-            <span>I agree that Britecyte may use these before and after photographs for marketing, including Lipoderma.com and social media, with credit to my provider.</span>
-          </label>
-          <button class="gold" type="button" id="sign-now">Attach this signature</button>
-        </div>
-        <div class="link-box" id="sign-link" hidden>
-          <label class="field">Patient email
-            <input name="patientEmail" type="email" autocomplete="off" />
-          </label>
-          <button class="gold" type="button" id="send-link">Send the e-consent link</button>
-          <div class="patient-link" id="patient-link" hidden>
-            <p>This stands in for the link the patient opens. Nothing is emailed from this preview.</p>
-            <label class="field">Patient name
-              <input name="patientLinkName" autocomplete="off" />
-            </label>
-            <div class="pad-wrap">
-              <canvas class="pad" id="pad-link"></canvas>
-              <button class="clear-pad" type="button" id="clear-pad-link">Clear</button>
-            </div>
-            <label class="check">
-              <input type="checkbox" name="agreeLink" />
-              <span>I agree that Britecyte may use these before and after photographs for marketing, including Lipoderma.com and social media, with credit to my provider.</span>
-            </label>
-            <button class="gold" type="button" id="sign-link-now">Sign and send it back</button>
-          </div>
-        </div>
-        <p class="status" id="consent-status" hidden></p>
-        <button class="gold" type="submit" id="submit">Submit</button>
+        <label class="field">Anything else we should know?
+          <textarea name="notes"></textarea>
+        </label>
+        <label class="check">
+          <input type="checkbox" name="agree" required />
+          <span>I confirm I have received consent from this patient for Britecyte to use these photos for marketing, including Lipoderma.com and social media, with credit to my practice.</span>
+        </label>
+        <p class="request"><button type="button" id="request-form">Need a consent form? Request the Lipoderma patient consent form.</button></p>
+        <p id="request-note" hidden>This lab doesn’t send that request. On the real page, this asks Britecyte for the Lipoderma patient consent form.</p>
+        <button class="gold" type="submit" id="submit">Submit my entry</button>
       </form>
 
       <section class="panel confirm" id="confirm" hidden>
-        <h2>You’re in.</h2>
+        <h2>You’re in!</h2>
         <p id="confirm-copy"></p>
         <div class="mail">
           <header>
@@ -782,7 +811,7 @@
       </section>
     </div>
     <footer class="site-foot">
-      Processed in an FDA-registered tissue establishment. Individual results may vary.<br />
+      Individual results may vary.<br />
       Local preview. Nothing on this page is sent or stored.
     </footer>
   </main>
@@ -803,7 +832,6 @@
       body.classList.remove("mode-card");
       body.classList.add("mode-party");
       window.scrollTo(0, 0);
-      requestAnimationFrame(sizePads);
     }
     function showCard() {
       body.classList.remove("mode-party");
@@ -814,113 +842,8 @@
 
     const form = document.getElementById("entry");
     const errors = document.getElementById("errors");
-    const status = document.getElementById("consent-status");
-    let consent = null;
-
-    document.querySelectorAll('input[name="consentMode"]').forEach((input) => {
-      input.addEventListener("change", () => {
-        const link = input.value === "link" && input.checked;
-        document.getElementById("sign-here").hidden = link;
-        document.getElementById("sign-link").hidden = !link;
-        requestAnimationFrame(sizePads);
-      });
-    });
-
-    function makePad(canvas) {
-      const ctx = canvas.getContext("2d");
-      let ink = false;
-      let drawing = false;
-      function paint() {
-        const rect = canvas.getBoundingClientRect();
-        const ratio = window.devicePixelRatio || 1;
-        canvas.width = Math.max(1, rect.width) * ratio;
-        canvas.height = Math.max(1, rect.height) * ratio;
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-        ctx.lineWidth = 1.7;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#233051";
-        ink = false;
-      }
-      function point(event) {
-        const rect = canvas.getBoundingClientRect();
-        return [event.clientX - rect.left, event.clientY - rect.top];
-      }
-      canvas.addEventListener("pointerdown", (event) => {
-        drawing = true;
-        ink = true;
-        try { canvas.setPointerCapture(event.pointerId); } catch (error) {}
-        const [x, y] = point(event);
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-      });
-      canvas.addEventListener("pointermove", (event) => {
-        if (!drawing) return;
-        const [x, y] = point(event);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-      });
-      canvas.addEventListener("pointerup", () => { drawing = false; });
-      canvas.addEventListener("pointercancel", () => { drawing = false; });
-      return {
-        resize: paint,
-        hasInk: () => ink,
-        clear() {
-          paint();
-        }
-      };
-    }
-    const pad = makePad(document.getElementById("pad"));
-    const padLink = makePad(document.getElementById("pad-link"));
-    function sizePads() {
-      pad.resize();
-      padLink.resize();
-    }
-    document.getElementById("clear-pad").addEventListener("click", () => pad.clear());
-    document.getElementById("clear-pad-link").addEventListener("click", () => padLink.clear());
-
-    function markConsent(name, how) {
-      consent = { name, how };
-      status.hidden = false;
-      status.textContent = "Consent signed by " + name + " (" + how + ") and attached to this entry.";
-    }
-    document.getElementById("sign-now").addEventListener("click", () => {
-      const name = form.patient.value.trim();
-      const problems = [];
-      if (!name) problems.push("Add the patient’s name.");
-      if (!pad.hasInk()) problems.push("Add a signature.");
-      if (!form.agree.checked) problems.push("The patient needs to agree to the marketing use.");
-      if (problems.length) {
-        errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
-        errors.scrollIntoView({ behavior: "smooth", block: "center" });
-        return;
-      }
-      errors.innerHTML = "";
-      markConsent(name, "signed in the office");
-    });
-    document.getElementById("send-link").addEventListener("click", () => {
-      const email = form.patientEmail.value.trim();
-      if (!email || !form.patientEmail.checkValidity()) {
-        errors.innerHTML = "<li>Add the patient’s email before sending the link.</li>";
-        return;
-      }
-      errors.innerHTML = "";
-      document.getElementById("patient-link").hidden = false;
-      requestAnimationFrame(() => padLink.resize());
-    });
-    document.getElementById("sign-link-now").addEventListener("click", () => {
-      const name = form.patientLinkName.value.trim();
-      const problems = [];
-      if (!name) problems.push("Add the patient’s name.");
-      if (!padLink.hasInk()) problems.push("Add a signature.");
-      if (!form.agreeLink.checked) problems.push("The patient needs to agree to the marketing use.");
-      if (problems.length) {
-        errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
-        return;
-      }
-      errors.innerHTML = "";
-      document.getElementById("patient-link").hidden = true;
-      markConsent(name, "signed from the e-consent link");
+    document.getElementById("request-form").addEventListener("click", () => {
+      document.getElementById("request-note").hidden = false;
     });
 
     document.querySelectorAll(".photo input").forEach((input) => {
@@ -948,7 +871,7 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const problems = [];
-      if (!form.checkValidity()) problems.push("Fill in the practice, provider, email, city, area, product, and both dates.");
+      if (!form.checkValidity()) problems.push("Fill in the practice, provider, email, city and state, area, amount, and both dates.");
       const beforePhoto = form.elements.before;
       const afterPhoto = form.elements.after;
       if (!beforePhoto.files.length || !afterPhoto.files.length) problems.push("Add a before photo and an after photo.");
@@ -956,7 +879,7 @@
         const span = daysBetween(parseDate(form.beforeDate.value), parseDate(form.afterDate.value));
         if (span < 30) problems.push("The after photo needs to be at least 30 days after the before photo.");
       }
-      if (!consent) problems.push("Attach the patient’s signed consent before submitting.");
+      if (!form.agree.checked) problems.push("Confirm you have the patient’s consent.");
       if (problems.length) {
         errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
         errors.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -965,17 +888,16 @@
       const data = new FormData(form);
       const id = "AP-" + String(Math.floor(1000 + Math.random() * 9000));
       document.getElementById("confirm-copy").textContent =
-        data.get("provider") + ", entry " + id + " is logged. A confirmation email is below. Reps will send a reminder in mid-January, and a small panel picks winners after January 31.";
+        "Thank you for joining The After Party. We’ll email a confirmation shortly and announce winners in early February.";
       document.getElementById("mail-subject").textContent = "Your After Party entry " + id;
       document.getElementById("mail-to").textContent = "To " + data.get("email");
       document.getElementById("mail-body").innerHTML =
-        "<p>Thank you for entering The After Party.</p>" +
+        "<p>You’re in. Thank you for joining The After Party.</p>" +
         "<p>" + data.get("practice") + " · " + data.get("city") + "<br />" +
         "Rejuvenated area: " + data.get("area") + "<br />" +
-        "Product: " + data.get("size") + ", amount used " + data.get("amount") + "<br />" +
-        "Photos: " + data.get("beforeDate") + " and " + data.get("afterDate") + "<br />" +
-        "Consent: " + consent.name + ", " + consent.how + ".</p>" +
-        "<p>We’ll be in touch if the panel features this entry. Every approved entry joins the before and after library.</p>";
+        "Amount used: " + data.get("amount") + " cc<br />" +
+        "Photos: " + data.get("beforeDate") + " and " + data.get("afterDate") + "</p>" +
+        "<p>Winners will be announced in early February.</p>";
       form.hidden = true;
       document.getElementById("confirm").hidden = false;
       document.getElementById("confirm").scrollIntoView({ behavior: "smooth", block: "start" });
