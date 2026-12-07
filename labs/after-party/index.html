@@ -137,20 +137,21 @@
   body.capture .bg-field,
   body.capture .email-sim,
   body.capture #gif-badge { display: none; }
-  body.mode-card:not(.capture):not(.render-full) .stage { display: none; }
+  body.mode-card:not(.capture):not(.render-full):not(.lab-css) .stage { display: none; }
   body.render-full .email-sim,
   body.render-full #gif-badge,
   body.render-full #replay,
   body.render-full .bg-field { display: none; }
+  html:has(body.render-full) { background: #000000; }
   body.mode-card.render-full {
     display: grid;
     align-items: end;
     justify-items: center;
     min-height: 100vh;
-    padding: 0 0 18px;
-    background: #00ff00;
+    padding: 0;
+    background: #000000;
   }
-  body.render-full .stage { width: 440px; }
+  body.render-full .stage { width: 480px; }
   body.render-full .back,
   body.render-full .card { box-shadow: none; }
   body.mode-card:not(.capture):not(.render-full) {
@@ -162,20 +163,152 @@
     top: 1.25rem;
     left: 1.25rem;
     z-index: 10;
-    padding: 0.45rem 0.75rem;
-    background: rgba(0, 20, 46, 0.62);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(246, 241, 234, 0.28);
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    background: rgba(0, 20, 46, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(246, 241, 234, 0.24);
     color: var(--ink);
-    font: 600 0.68rem/1 var(--font-sans);
-    letter-spacing: 0.14em;
+    font: 600 0.66rem/1.2 var(--font-sans);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
   .gif-badge strong {
     color: var(--peach);
     font-weight: 600;
   }
+  .gif-badge .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .gif-badge .note {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-weight: 400;
+    color: var(--cream-soft);
+  }
+  .lab-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .lab-tabs button {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(246, 241, 234, 0.78);
+    border: 1px solid rgba(246, 241, 234, 0.22);
+    padding: 0.32rem 0.52rem;
+    font: 600 0.6rem/1 var(--font-sans);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .lab-tabs button:hover {
+    border-color: rgba(246, 241, 234, 0.55);
+    color: var(--ink);
+  }
+  .lab-tabs button.is-active {
+    background: var(--peach);
+    border-color: var(--peach);
+    color: var(--navy);
+  }
+  .hybrid-sim {
+    width: min(92vw, 480px);
+    display: grid;
+    justify-items: center;
+  }
+  .hybrid-card {
+    width: 100%;
+    padding: 1.5rem 1.4rem 1.35rem;
+    text-align: center;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 14% 32%, rgba(126, 164, 214, 0.45), transparent 24%),
+      radial-gradient(circle at 88% 16%, rgba(92, 140, 200, 0.35), transparent 18%),
+      #233051;
+  }
+  .hybrid-card .ticket { width: 100%; margin: 0.65rem 0 0; }
+  .hybrid-card .join-hybrid {
+    margin-top: 0.9rem;
+    padding: 0.72rem 1.25rem;
+    background: var(--gold);
+    color: var(--navy);
+    border: 0;
+    font: 700 0.68rem/1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hybrid-sim img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  body.mode-card.lab-css .stage { display: block; }
+  body.mode-card.lab-css .email-sim,
+  body.mode-card.lab-css .hybrid-sim { display: none; }
+  body.mode-card.lab-css {
+    align-items: end;
+    padding: 0 0 7vh;
+  }
+  /* Variation: Card Image inside envelope */
+  body.lab-img .card {
+    padding: 0;
+    background: #081834;
+    overflow: hidden;
+  }
+  body.lab-img .card > :not(.card-art) { display: none; }
+  .card-art {
+    display: none;
+    width: 100%;
+    height: auto;
+  }
+  body.lab-img .card .card-art { display: block; }
+  /* Variation: Envelope fades out after opening */
+  body.lab-env-fade .open .back,
+  body.lab-env-fade .open .pocket,
+  body.lab-env-fade .open .flap {
+    opacity: 0;
+    transition: opacity 0.65s ease 1.15s, transform 0.85s cubic-bezier(.5, .05, .25, 1);
+  }
+  body.lab-env-fade .open .card {
+    transform: translateY(-48%);
+  }
+  /* Variation: Envelope slides down and disappears after opening */
+  body.lab-env-slide .open .back,
+  body.lab-env-slide .open .pocket,
+  body.lab-env-slide .open .flap {
+    opacity: 0;
+    transform: translateY(115%);
+    transition: transform 0.85s cubic-bezier(.4, 0, .2, 1) 1.05s, opacity 0.55s ease 1.25s;
+  }
+  body.lab-env-slide .open .card {
+    transform: translateY(-44%);
+  }
+  .stage-cta {
+    display: none;
+    margin-top: 1rem;
+    background: var(--peach);
+    color: var(--navy);
+    border: 0;
+    padding: 0.9rem 1.55rem;
+    font: 600 0.74rem/1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  body.mode-card.lab-img .stage-cta { display: inline-block; }
+  body.mode-card.lab-hybrid .email-sim,
+  body.mode-card.lab-hybrid .stage { display: none; }
+  body.mode-card.lab-hybrid .hybrid-sim { display: grid; }
+  body.mode-card:not(.lab-hybrid) .hybrid-sim { display: none; }
+  body.mode-party .hybrid-sim,
+  body.capture .hybrid-sim,
+  body.render-full .hybrid-sim { display: none; }
   .email-sim {
     width: min(92vw, 480px);
     display: grid;
@@ -882,16 +1015,44 @@
 </head>
 <body>
   <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="gif-badge" id="gif-badge">Email GIF · <strong id="gif-size">1.4 MB</strong></div>
+  <div class="gif-badge" id="gif-badge">
+    <div class="meta"><span id="gif-label">Retina GIF</span> · <strong id="gif-size">3.36 MB</strong></div>
+    <div class="note" id="gif-note">940×1248 · works in all email clients</div>
+    <div class="lab-tabs" id="lab-tabs">
+      <button type="button" data-mode="retina" class="is-active">Retina GIF</button>
+      <button type="button" data-mode="1x">1× GIF</button>
+      <button type="button" data-mode="img-fade">Card Img + Env Fade</button>
+      <button type="button" data-mode="img-slide">Card Img + Env Slide</button>
+      <button type="button" data-mode="html-fade">HTML + Env Fade</button>
+    </div>
+  </div>
   <button class="replay" type="button" id="replay">Replay</button>
   <div class="email-sim" id="email-sim">
     <img id="email-gif" src="./opening.gif" alt="The After Party holiday card opening from its envelope" />
     <button class="email-cta" type="button" id="join-email">Join The After Party</button>
   </div>
+  <div class="hybrid-sim" id="hybrid-sim">
+    <div class="hybrid-card">
+      <p class="kicker">Happy holidays!</p>
+      <p class="greeting">The F-word<br>of the season?</p>
+      <p class="fortunate">Fortunate.</p>
+      <p class="aside">And for once, we’re not talking about fat.</p>
+      <p class="body">We’re incredibly grateful for our provider partners and the patients you’ve helped rejuvenate this year.</p>
+      <p class="signoff">Happy holidays from all of us at Britecyte!</p>
+      <div class="ticket">
+        <span>You’re invited</span>
+        <strong>The After Party</strong>
+      </div>
+      <p class="wordmark">Lipoderma<small>by Britecyte</small></p>
+      <button class="join-hybrid" type="button" id="join-hybrid">Join The After Party</button>
+    </div>
+    <img id="hybrid-gif" src="./envelope.gif" alt="An envelope addressed to Dr. Avery Quinn opens." />
+  </div>
   <div class="stage">
     <div class="envelope" id="envelope">
       <div class="back"></div>
       <div class="card">
+        <img class="card-art" src="./holiday-card.jpg" alt="Happy Holidays — The F-word of the season? Fortunate. You're invited to The After Party." />
         <p class="kicker">Happy holidays!</p>
         <p class="greeting">The F-word<br>of the season?</p>
         <p class="fortunate">Fortunate.</p>
@@ -1072,22 +1233,76 @@
   <script>
     const envelope = document.getElementById("envelope");
     const emailGif = document.getElementById("email-gif");
+    const hybridGif = document.getElementById("hybrid-gif");
+    const gifLabelEl = document.getElementById("gif-label");
     const gifSizeEl = document.getElementById("gif-size");
+    const gifNoteEl = document.getElementById("gif-note");
+    const labTabs = document.getElementById("lab-tabs");
     const body = document.body;
     body.classList.add("mode-card");
 
-    fetch("./opening.gif", { method: "HEAD" }).then((res) => {
-      const bytes = Number(res.headers.get("content-length"));
-      if (!bytes) return;
-      gifSizeEl.textContent = bytes >= 1024 * 1024
+    const MODES = {
+      retina: { label: "Retina GIF", src: "./opening.gif", note: "940×1248 · 2× sharp · all email clients" },
+      "1x": { label: "1× GIF", src: "./opening-1x.gif", note: "470×624 · 1× width · all email clients" },
+      "img-fade": { label: "Card Img + Env Fade", src: "./holiday-card.jpg", note: "148 KB card image · envelope fades out after opening" },
+      "img-slide": { label: "Card Img + Env Slide", src: "./holiday-card.jpg", note: "148 KB card image · envelope slides away after opening" },
+      "html-fade": { label: "HTML + Env Fade", src: null, fixedSize: "~6 KB", note: "HTML paper · envelope fades out on top of paper" }
+    };
+    let currentMode = "retina";
+
+    function formatBytes(bytes) {
+      return bytes >= 1024 * 1024
         ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
         : `${Math.round(bytes / 1024)} KB`;
-    }).catch(() => {});
+    }
+
+    function updateBadge(modeKey) {
+      const cfg = MODES[modeKey];
+      gifLabelEl.textContent = cfg.label;
+      gifNoteEl.textContent = cfg.note;
+      if (!cfg.src) {
+        gifSizeEl.textContent = cfg.fixedSize;
+        return;
+      }
+      fetch(cfg.src, { method: "HEAD" }).then((res) => {
+        const bytes = Number(res.headers.get("content-length"));
+        if (bytes) gifSizeEl.textContent = formatBytes(bytes + (cfg.extraBytes || 0));
+      }).catch(() => {});
+    }
+
+    function setMode(modeKey) {
+      currentMode = modeKey;
+      body.classList.remove("lab-css", "lab-hybrid", "lab-img", "lab-env-fade", "lab-env-slide");
+      labTabs.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.mode === modeKey);
+      });
+      if (modeKey === "img-fade") {
+        body.classList.add("lab-css", "lab-img", "lab-env-fade");
+        play();
+      } else if (modeKey === "img-slide") {
+        body.classList.add("lab-css", "lab-img", "lab-env-slide");
+        play();
+      } else if (modeKey === "html-fade") {
+        body.classList.add("lab-css", "lab-env-fade");
+        play();
+      } else {
+        emailGif.src = `${MODES[modeKey].src}?r=${Date.now()}`;
+      }
+      updateBadge(modeKey);
+    }
+
+    labTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (btn) setMode(btn.dataset.mode);
+    });
+    updateBadge("retina");
 
     function play() {
-      if (!body.classList.contains("capture") && emailGif) {
-        emailGif.src = `./opening.gif?r=${Date.now()}`;
-        return;
+      if (!body.classList.contains("capture") && !body.classList.contains("render-full")) {
+        if (currentMode === "retina" || currentMode === "1x") {
+          emailGif.src = `${MODES[currentMode].src}?r=${Date.now()}`;
+          return;
+        }
       }
       envelope.classList.remove("open");
       void envelope.offsetWidth;
@@ -1096,11 +1311,13 @@
       });
     }
     document.getElementById("replay").addEventListener("click", play);
-    document.getElementById("join-email").addEventListener("click", () => {
+    function openParty() {
       body.classList.remove("mode-card");
       body.classList.add("mode-party");
       window.scrollTo(0, 0);
-    });
+    }
+    document.getElementById("join-email").addEventListener("click", openParty);
+    document.getElementById("join-hybrid").addEventListener("click", openParty);
     const params = new URLSearchParams(location.search);
     const to = params.get("to");
     if (to !== null) envelope.querySelector(".address strong").textContent = to;
