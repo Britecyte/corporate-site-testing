@@ -18,7 +18,7 @@
   .body-copy p {
     max-width: none;
   }
-  .btn, .p-btn, .filter-btn, .contact-portal, button.btn { font-size: 0.8125rem; min-height: 44px; }
+  .btn, .p-btn, .filter-btn, button.btn { font-size: 0.8125rem; min-height: 44px; }
   .compare-tag, .case-region, .rc-tag, .pt-count, figcaption, small { font-size: 0.75rem; }
   .site-footer h3, footer h3 { font-size: 0.75rem; }
   .brand { min-height: 44px; display: inline-flex; align-items: center; }

@@ -6,9 +6,9 @@
       "desc": "Full-face volume after time or weight change.",
       "examples": [
         {
-          "slug": "angie-full-face",
-          "before": "images/gallery/angie-full-face-before.jpg",
-          "after": "images/gallery/angie-full-face-after.jpg"
+          "slug": "angie-full-face", "courtesy": "Leonardo Ricardo, NP",
+          "before": "images/gallery/angie-full-face-results-before.jpg",
+          "after": "images/gallery/angie-full-face-results-after.jpg"
         },
         {
           "slug": "manu-jaw-row",
@@ -16,7 +16,7 @@
           "row": [
             { "src": "images/gallery/case-01-jawline-beccio-before.png", "label": "Before" },
             { "src": "images/gallery/manu-6mo.jpg", "label": "6 months" },
-            { "src": "images/gallery/case-01-jawline-beccio-after.png", "label": "6 months" }
+            { "src": "images/gallery/case-01-jawline-beccio-after.png", "label": "12 months" }
           ]
         }
       ]
@@ -41,7 +41,7 @@
           "story": "Under-eye hollowing eased for a balanced, rested look.",
           "before": "images/gallery/case-02-temples-woodby-before.png",
           "after": "images/gallery/case-02-temples-woodby-after.png",
-          "courtesy": "Carrie Woodby, NP"
+          "courtesy": "Patrick Davis, MD"
         }
       ]
     },
@@ -73,7 +73,7 @@
           "story": "Midface hollowing filled after weight reduction, contour left natural.",
           "before": "images/gallery/case-03-midface-fearmonti-before.png",
           "after": "images/gallery/case-03-midface-fearmonti-after.png",
-          "courtesy": "Dr. Regina Fearmonti"
+          "courtesy": "Regina Fearmonti, MD"
         },
         {
           "slug": "midface-front-beccio",
@@ -97,7 +97,7 @@
           "story": "Lower-face volume replaced with restraint.",
           "before": "images/gallery/case-05-jawline-fearmonti-male-before.png",
           "after": "images/gallery/case-05-jawline-fearmonti-male-after.png",
-          "courtesy": "Dr. Regina Fearmonti"
+          "courtesy": "Regina Fearmonti, MD"
         }
       ]
     },

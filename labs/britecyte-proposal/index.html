@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <script>
+    if (sessionStorage.getItem("bc-home")) {
+      sessionStorage.removeItem("bc-home");
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      scrollTo(0, 0);
+      addEventListener("pageshow", () => scrollTo(0, 0));
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Britecyte — Biorestoration Therapies</title>
+  <meta name="description" content="Britecyte develops innovative therapies designed to restore structure, function, and quality of life by working with the body's natural biology." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Britecyte" />
+  <meta property="og:title" content="Britecyte—Biorestoration Therapies" />
+  <meta property="og:description" content="Britecyte develops innovative therapies designed to restore structure, function, and quality of life by working with the body's natural biology." />
+  <meta property="og:url" content="https://britecyte.github.io/corporate-site-testing/" />
+  <meta property="og:image" content="https://britecyte.com/assets/products/og-withdrawal-syringe.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Blue-gloved hands withdrawing Lipoderma adipose allograft from a jar into a syringe" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Britecyte—Biorestoration Therapies" />
+  <meta name="twitter:description" content="Britecyte develops innovative therapies designed to restore structure, function, and quality of life by working with the body's natural biology." />
+  <meta name="twitter:image" content="https://britecyte.com/assets/products/og-withdrawal-syringe.jpg" />
+  <link rel="icon" href="assets/logos/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/logos/britecyte-logo.png" />
+  <link rel="stylesheet" href="css/styles.css?v=20261117u" />
+  <link rel="stylesheet" href="css/hybrid-home.css?v=20261117a" />
+  <link rel="stylesheet" href="css/glass.css?v=20261130h" />
+  <link rel="stylesheet" href="css/company.css?v=20261202e" />
+</head>
+<body>
+  <div class="site-surface">
+    <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
+    <header class="site-header" id="site-header">
+      <div class="site-header-inner">
+        <a href="./" class="site-logo" aria-label="Britecyte home">
+          <img src="assets/logos/britecyte-logo.png" alt="Britecyte" width="140" height="45" />
+        </a>
+        <nav class="site-nav microtype" aria-label="Primary">
+          <a href="#about">Who We Are</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#platform" hidden>Science</a>
+          <a href="#team">Team</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="site-header-actions">
+          <a href="#pipeline" class="btn btn-primary">Products</a>
+          <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+            <svg class="menu-toggle-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path class="menu-bars" d="M1 4.5h16M1 9h16M1 13.5h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              <path class="menu-x" d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="site-nav-mobile microtype" id="mobile-nav" data-mobile-nav aria-label="Mobile">
+      <a href="#about">Who We Are</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#platform" hidden>Science</a>
+      <a href="#team">Team</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main class="site-main">
+      <!-- Hero + Who We Are: Contrast Thesis -> Kinetic Ledger (sticky-scroll) -->
+      <section id="hero" class="section section-cream section-motif-host" data-section="hero" data-motif-key="about" data-about-track>
+        <div id="about" class="about-anchor" data-section="about" aria-hidden="true"></div>
+        <div class="about-sticky" data-about-stage data-beats="4">
+          <p class="about-marquee" aria-hidden="true">PROCHYMAL® · OSTEOCEL® · CARTIFORM® · GRAFIX® · STRAVIX®</p>
+
+          <!-- Act 1: B · Contrast Thesis (Hero + Who We Are opening meld, full-bleed hero image) -->
+          <div class="about-open">
+            <div class="hero-visual" aria-hidden="true">
+              <img src="assets/products/withdrawal-syringe.jpg?v=2" alt="" class="hero-photo" width="2400" height="2084" fetchpriority="high" />
+            </div>
+            <div class="container about-open-grid">
+              <div class="about-open-copy">
+                <h1 class="about-open-title font-display reveal">
+                  The future of medicine isn’t <span class="muted">replacing what’s missing.</span> <span class="hero-restore">It’s <span class="text-bronze-deep">restoring</span> <span class="text-bronze-deep">what’s yours.</span></span>
+                </h1>
+                <p class="about-open-sub reveal">At Britecyte, we move beyond symptom management — working with the body’s natural biology so patients recover function, restore health, and reclaim confidence.</p>
+                <div class="hero-cta-row reveal">
+                  <a href="#pipeline" class="btn btn-primary">Explore Products</a>
+                  <a href="#platform" class="btn btn-ghost" hidden>Our Science</a>
+                </div>
+                <ul class="hero-proof reveal" aria-label="Britecyte at a glance">
+                  <li><strong class="font-display">2</strong><span>Commercial products</span></li>
+                  <li><strong class="font-display">650<em>+</em></strong><span>Patients treated</span></li>
+                  <li><strong class="font-display">FDA</strong><span>IND cleared for BRC-OA</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Act 2: Kinetic Counter + Compact Full-Width Story Card -->
+          <div class="container about-body">
+            <div class="about-head">
+              <h2 class="section-title font-display">
+                Building the Future of <span class="text-bronze-deep">Biorestoration.</span>
+              </h2>
+            </div>
+            <div class="about-pillars">
+              <div><strong>Structure</strong>Preserving native adipose architecture instead of filling space.</div>
+              <div><strong>Function</strong>Moving beyond symptom management toward repair.</div>
+              <div><strong>Quality of life</strong>Helping patients regain what has been lost.</div>
+            </div>
+
+            <div class="about-ledger-split">
+              <div class="about-counter" aria-live="polite">
+                <div class="about-stat is-active" data-beat-item="0">
+                  <strong class="font-display">30<em>+</em></strong>
+                  <span>Years of shared regenerative lineage — Osteocel®, Cartiform®, Grafix®, Stravix®, and Prochymal®.</span>
+                </div>
+                <div class="about-stat" data-beat-item="1">
+                  <strong class="font-display">60<em>+</em></strong>
+                  <span>Combined years of experience in regenerative medicine, 215+ patents, and 80+ publications.</span>
+                </div>
+                <div class="about-stat" data-beat-item="2">
+                  <strong class="font-display">20<em>+</em></strong>
+                  <span>Therapies developed and launched, plus 55+ clinical trials conducted by our leadership.</span>
+                </div>
+                <div class="about-stat" data-beat-item="3">
+                  <strong class="font-display">650<em>+</em></strong>
+                  <span>Patients restored across Liposana® and Lipoderma®, with an IND-cleared knee OA trial underway.</span>
+                </div>
+              </div>
+
+              <div class="about-card surface">
+                <div class="about-beats">
+                  <article class="about-beat is-active" data-beat-item="0">
+                    <p class="record-tag">01 · The 30-year roots</p>
+                    <h3 class="font-display">Before the first Britecyte vial.</h3>
+                    <p>Founder Dr. Alla Danilkovitch, CEO Samson Tom, and early colleagues spent decades at Osiris Therapeutics helping launch first-in-class tissue therapies — including Prochymal® (later Ryoncil®), the world’s first approved stem cell therapy.</p>
+                  </article>
+                  <article class="about-beat" data-beat-item="1">
+                    <p class="record-tag">02 · The single bench (2020)</p>
+                    <h3 class="font-display">Born out of a quiet laboratory.</h3>
+                    <p>When COVID-19 forced the world to a standstill, Dr. Danilkovitch rented a single lab bench and channeled the silence into singular focus: biocompatible, allogeneic human tissue therapies.</p>
+                  </article>
+                  <article class="about-beat" data-beat-item="2">
+                    <p class="record-tag">03 · The breakthrough (2022)</p>
+                    <h3 class="font-display">Restore, rather than replace.</h3>
+                    <p>By 2022, that work yielded Britecyte’s proprietary allogeneic adipose platform and an MSCRF grant. We call the approach Biorestoration: therapies designed to repair, rebuild, and restore.</p>
+                  </article>
+                  <article class="about-beat" data-beat-item="3">
+                    <p class="record-tag">04 · Today</p>
+                    <h3 class="font-display">Restore What’s Yours™.</h3>
+                    <p>From Liposana® and Lipoderma® to foundational USPTO patents and an FDA IND-cleared knee osteoarthritis trial, Britecyte carries a three-decade legacy into unmet clinical needs.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <p class="about-foot">2020 founded · 2022 adipose platform &amp; MSCRF · 2023 Liposana® · 2024 Lipoderma® · 2025 OA IND · 2026 USPTO patents</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pipeline: interactive map -->
+      <section id="pipeline" class="section section-motif-host products-section section-with-photo" data-section="pipeline" data-motif-key="products">
+        <div class="products-bg" aria-hidden="true">
+          <div class="products-bg-frame">
+            <img src="assets/products/withdrawal-syringe.jpg?v=2" alt="" class="products-bg-photo" width="2400" height="2084" />
+          </div>
+        </div>
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title font-display">Our Pipeline</h2>
+            <p class="section-intro">Britecyte is advancing a pipeline of innovative therapies designed to restore structure and function across multiple clinical applications. Guided by decades of experience, our platform continues to expand into areas of significant unmet clinical need.</p>
+          </div>
+
+          <div class="pipe-matrix reveal reveal-delay-1" data-pipe-map>
+            <div class="pipe-rows">
+                <div class="pipe-head" aria-hidden="true">
+                  <span></span>
+                  <span class="pipe-head-track"><b>Lab</b><b>Trial</b><b>Market</b></span>
+                  <span></span>
+                </div>
+                <button type="button" class="pipe-row is-active" data-pipe-node="lipoderma" aria-pressed="true">
+                  <span class="pipe-row-name font-display">Lipoderma®</span>
+                  <span class="pipe-row-area">Cosmetic &amp; Reconstructive</span>
+                  <span class="pipe-row-track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                  <span class="pipe-row-stage pipe-row-stage--commercial">Commercial</span>
+                </button>
+                <button type="button" class="pipe-row" data-pipe-node="liposana" aria-pressed="false">
+                  <span class="pipe-row-name font-display">Liposana®</span>
+                  <span class="pipe-row-area">Foot &amp; Ankle</span>
+                  <span class="pipe-row-track" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+                  <span class="pipe-row-stage pipe-row-stage--commercial">Commercial</span>
+                </button>
+                <button type="button" class="pipe-row" data-pipe-node="brc-oa" aria-pressed="false">
+                  <span class="pipe-row-name font-display">BRC-OA</span>
+                  <span class="pipe-row-area">Orthopedics</span>
+                  <span class="pipe-row-track" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+                  <span class="pipe-row-stage pipe-row-stage--clinical">Clinical</span>
+                </button>
+                <button type="button" class="pipe-row" data-pipe-node="brc-liver" aria-pressed="false">
+                  <span class="pipe-row-name font-display">BRC-Liver</span>
+                  <span class="pipe-row-area">Liver Disease</span>
+                  <span class="pipe-row-track" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+                  <span class="pipe-row-stage pipe-row-stage--preclinical">Preclinical</span>
+                </button>
+                <button type="button" class="pipe-row" data-pipe-node="brc-wound" aria-pressed="false">
+                  <span class="pipe-row-name font-display">BRC-Wound</span>
+                  <span class="pipe-row-area">Chronic Wounds</span>
+                  <span class="pipe-row-track" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+                  <span class="pipe-row-stage pipe-row-stage--preclinical">Preclinical</span>
+                </button>
+            </div>
+            <div class="pipe-detail" data-pipe-detail aria-live="polite">
+              <!-- Filled by js/pipeline-map.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Science: adipose platform pathway. Parked — remove hidden here and on the Science / Our Science links to bring it back. -->
+      <section id="platform" class="section section-cream section-motif-host" data-section="platform" data-motif-key="platform" hidden>
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title font-display">A Breakthrough in <span class="text-bronze-deep">Adipose Science.</span></h2>
+            <p class="section-intro platform-intro">A new era of adipose restoration begins with technology that makes native adipose tissue available when and where it's needed.</p>
+          </div>
+
+          <ol class="pathway-grid reveal reveal-delay-1" aria-label="Britecyte technology pathway">
+            <li class="pathway-step pathway-step--1 surface surface-lg">
+              <span class="pathway-num font-display" aria-hidden="true">01</span>
+              <div>
+                <h3 class="pathway-title font-display">Native Structure &amp; Function Preserved</h3>
+                <p class="pathway-body">Britecyte's proprietary processing technology preserves the native architecture of adipose tissue, including intact adipocytes and extracellular matrix, maintaining the structural and functional characteristics that make adipose tissue unique.</p>
+              </div>
+            </li>
+            <li class="pathway-step pathway-step--2 surface surface-lg">
+              <span class="pathway-num font-display" aria-hidden="true">02</span>
+              <div>
+                <h3 class="pathway-title font-display">Immunogenic Components Removed</h3>
+                <p class="pathway-body">The technology selectively removes immunogenic components that have historically limited adipose tissue to autologous use, enabling allogeneic transplantation while preserving native tissue architecture.</p>
+              </div>
+            </li>
+            <li class="pathway-step pathway-step--3 surface surface-lg">
+              <span class="pathway-num font-display" aria-hidden="true">03</span>
+              <div>
+                <h3 class="pathway-title font-display">Ready When You Need It</h3>
+                <p class="pathway-body">Unlike fresh autologous fat, our technology allows for convenient storage and immediate clinical use. Stable refrigerated storage (0–10°C) simplifies logistics while providing an off-the-shelf solution when patients need treatment.</p>
+              </div>
+            </li>
+            <li class="pathway-step pathway-step--4 surface surface-lg">
+              <span class="pathway-num font-display" aria-hidden="true">04</span>
+              <div>
+                <h3 class="pathway-title font-display">Designed for Minimally Invasive Delivery</h3>
+                <p class="pathway-body">The preserved tissue is formulated for minimally invasive implantation using standard cannulas or needles, allowing physicians to restore lost structure through a familiar clinical workflow.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Team -->
+      <section id="team" class="section" data-section="team">
+        <div class="container">
+          <div class="team-data" data-team-data hidden>
+              <template data-leader="0" data-photo="assets/team/peter-friedli.jpg" data-alt="Portrait of Peter Friedli">
+                <span class="type-sr">Peter Friedli</span><span class="type-sr"> Chairman and Co-Founder</span>
+                <div class="team-data-bio"><p>Peter Friedli has led Swiss venture capital firm Friedli Corporate Finance AG since 1986, investing in more than 170 high-tech and biotechnology companies. He co-founded and chaired Osiris Therapeutics and was its major shareholder.</p></div>
+              </template>
+              <template data-leader="1" data-photo="assets/team/valerie-friedli.jpg" data-alt="Portrait of Valerie Friedli">
+                <span class="type-sr">Valerie Friedli</span><span class="type-sr"> Board Member and Investor</span>
+                <div class="team-data-bio"><p>Valerie Friedli joined the Britecyte Board of Directors in 2026. Valerie is a student at the Freies Gymnasium Zürich in Switzerland, with a focus on biology and chemistry. For her Matura thesis, she investigated how lifestyle factors such as nutrition, sleep, and physical activity affect blood glucose regulation, using continuous glucose monitoring. As a Lumiere Research Scholar, she conducted independent research on the effects of artificial intelligence on critical thinking, which has been accepted for publication in the Oxford Journal of Student Scholarship.</p></div>
+              </template>
+              <template data-leader="2" data-photo="assets/team/samson-tom.jpg" data-alt="Portrait of Samson Tom">
+                <span class="type-sr">Samson Tom, PhD, MBA</span><span class="type-sr"> President and CEO, Co-Founder</span>
+                <div class="team-data-bio"><p>Dr. Tom became President and CEO of Britecyte in June 2022. He brings more than 25 years of experience developing and commercializing advanced biologics, devices, and tissue-based products—including as President and CEO of Osiris Therapeutics through its acquisition by Smith+Nephew.</p></div>
+              </template>
+              <template data-leader="3" data-photo="assets/team/alla-danilkovitch.jpg" data-alt="Portrait of Alla Danilkovitch">
+                <span class="type-sr">Alla Danilkovitch, PhD</span><span class="type-sr"> Founder and Chief Scientific Officer</span>
+                <div class="team-data-bio"><p>Dr. Danilkovitch founded Britecyte in 2020 and leads its scientific vision in regenerative medicine. At Osiris Therapeutics she helped develop Prochymal®, BIO4™, Cartiform®, Grafix®, and Stravix™—with 30+ years of experience, 55 patents, and 60 publications across academia, government, and industry.</p></div>
+              </template>
+              <template data-leader="4" data-photo="assets/team/molly-saunders.jpg" data-alt="Portrait of Molly Saunders">
+                <span class="type-sr">Molly Saunders</span><span class="type-sr"> VP, Customer Engagement</span>
+                <div class="team-data-bio"><p>Molly Saunders joined Britecyte in January 2024. Previously Senior Manager of Clinical Operations at Osiris Therapeutics, she managed multi-center tissue-based studies and co-authored publications supporting market access and reimbursement before consulting in life sciences at Alvarez & Marsal.</p></div>
+              </template>
+              <template data-leader="5" data-photo="assets/team/lisa-rodemann.jpg" data-alt="Portrait of Lisa Rodemann">
+                <span class="type-sr">Lisa Rodemann</span><span class="type-sr"> Director, Customer Experience</span>
+                <div class="team-data-bio"><p>Lisa Rodemann joined Britecyte in January 2026. She spent 25 years at Osiris Therapeutics and Smith+Nephew across Human Resources, Clinical Programs, Marketing, and project management—including Advanced Wound Care and white-glove support for key accounts during the pandemic.</p></div>
+              </template>
+          </div>
+          <div class="team-stage reveal reveal-delay-1">
+            <div class="team-grid" data-team-grid>
+              <div class="team-card team-card--title">
+                <div class="team-card-inner">
+                  <h2 class="font-display">Meet<br>the<br><span>team.</span></h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section id="news" class="section section-cream section-motif-host" data-section="news" data-motif-key="news">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title font-display">In the News.</h2>
+          </div>
+          <div class="news-split reveal reveal-delay-1" data-news-split="news"></div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section id="publications" class="section section-motif-host" data-section="publications">
+        <div class="container">
+          <div class="section-header reveal">
+            <h2 class="section-title font-display">Publications.</h2>
+          </div>
+          <div class="news-split reveal reveal-delay-1" data-news-split="publication"></div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section section-motif-host" data-section="contact" data-motif-key="contact" aria-labelledby="contact-title">
+        <div class="contact-visual" aria-hidden="true">
+          <img src="assets/products/lipoderma-10cc-jar-company.jpg" alt="" class="contact-visual-photo" width="1024" height="682" />
+        </div>
+        <div class="container contact-layout">
+          <div class="contact-intro">
+            <h2 class="font-display reveal" id="contact-title">
+              Native adipose therapies<br>
+              <span class="text-bronze-deep">for restoration and repair.</span>
+            </h2>
+            <p class="reveal">Product, clinical, media, and partnership questions. This preview does not send or store the form.</p>
+            <div class="closing-actions reveal">
+              <a class="btn btn-primary" href="#pipeline">Explore Products</a>
+              <a class="btn btn-ghost" href="#platform" hidden>Our Science</a>
+            </div>
+            <address class="contact-address reveal">
+              <strong>Britecyte, Inc.</strong><br />
+              <span class="addr-place">Frederick, MD</span><br />
+              <a href="mailto:brighterlives@britecyte.com">brighterlives@britecyte.com</a>
+            </address>
+          </div>
+
+          <form class="contact-card reveal" data-contact-form novalidate>
+            <h3 class="font-display">Get in touch.</h3>
+            <div class="contact-form-trap" aria-hidden="true">
+              <label for="contact-company">Company</label>
+              <input type="text" id="contact-company" name="company" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="contact-form-split">
+              <div class="contact-form-row">
+                <label class="contact-form-label" for="contact-name">Name</label>
+                <input type="text" id="contact-name" name="name" required class="contact-form-input" autocomplete="name" />
+              </div>
+              <div class="contact-form-row">
+                <label class="contact-form-label" for="contact-email">Email</label>
+                <input type="email" id="contact-email" name="email" required class="contact-form-input" autocomplete="email" />
+              </div>
+            </div>
+            <div class="contact-form-row">
+              <label class="contact-form-label" for="contact-subject">Subject</label>
+              <select id="contact-subject" name="subject" class="contact-form-input">
+                <option value="product-lipoderma">Product Inquiry - Lipoderma</option>
+                <option value="product-liposana">Product Inquiry - Liposana</option>
+                <option value="clinical">Clinical / physician</option>
+                <option value="media">Media</option>
+                <option value="partnership">Partnership</option>
+              </select>
+            </div>
+            <div class="contact-form-row">
+              <label class="contact-form-label" for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="2" required class="contact-form-input contact-form-textarea"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p class="contact-form-success" data-form-success role="status" hidden>Thank you — we’ll be in touch shortly.</p>
+            <p class="contact-form-error" data-form-error role="alert" hidden>Please fill in your name, a valid email, and a message.</p>
+            <p class="contact-form-preview">Preview build: submissions are not sent anywhere.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-motif-host" data-motif-key="footer">
+      <div class="footer-gradient" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <div class="footer-lead">
+          <p class="font-display footer-headline">
+            Native adipose therapies for restoration and repair.
+            <span class="text-bronze-deep">Built on science. Proven in patients.</span>
+          </p>
+        </div>
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="assets/logos/britecyte-logo.png" alt="Britecyte" width="140" height="45" class="footer-logo" />
+            <div class="footer-audience">
+              <div class="footer-patients">
+                <span class="footer-patients-label microtype">For patients</span>
+                <a href="https://lipoderma.com" target="_blank" rel="noopener noreferrer">lipoderma.com</a>
+              </div>
+            </div>
+          </div>
+          <nav class="footer-nav microtype" aria-label="Footer">
+            <div class="footer-nav-col">
+              <a href="#about">Who We Are</a>
+              <a href="#pipeline">Pipeline</a>
+              <a href="#platform" hidden>Science</a>
+              <a href="#team">Team</a>
+              <a href="#news">News</a>
+              <a href="#publications">Publications</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+        </div>
+        <p class="footer-disclaimer microtype">
+          © <span data-year></span> Britecyte, Inc. All rights reserved. Lipoderma and Liposana are trademarks of Britecyte, Inc. This site is for informational purposes and is not medical advice.
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script type="module" src="js/main.js?v=20261117b"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
  * Gallery — filterable before/after case grid with a drag comparison and lightbox.
  */
 
-const DATA_URL = new URL('../data/gallery.json?v=20261202o', import.meta.url).href;
+const DATA_URL = new URL('../data/gallery.json?v=20261202a', import.meta.url).href;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -11,7 +11,7 @@ const fmt = (s) => s.replace(/[&<>"']/g, (c) => (
 function resolvePath(p) {
   if (!p) return '';
   if (/^(https?:|data:|\/|\.\.\/)/.test(p)) return p;
-  return `../${p.replace(/^\.\//, '')}?v=20261202p`;
+  return `../${p.replace(/^\.\//, '')}?v=20261203a`;
 }
 
 function framesFor(ex) {
@@ -41,7 +41,7 @@ function caseMedia(ex) {
 
   const before = frames[0];
   const after = frames[1];
-  const align = ex.slug === 'angie-full-face' ? ' align-angie' : '';
+  const align = ex.slug === 'angie-full-face' ? ' align-angie-results' : '';
   const portrait = ['under-eyes-ptak', 'midface-platform', 'midface-front-beccio'].includes(ex.slug) ? ' is-portrait' : '';
   return `<div class="compare${align}${portrait}" data-case-compare>
     <img class="compare-before" src="${fmt(before.src)}" alt="${fmt(before.label)}" loading="lazy" />
@@ -147,8 +147,8 @@ async function boot() {
   };
 
   const yearNames = {
-    'manu-jaw-row': 'Manu',
-    'hands-row': 'Hand patient',
+    'manu-jaw-row': 'Midface and jawline',
+    'hands-row': 'Hand',
   };
   const rowCards = [];
   const otherCards = [];
@@ -186,6 +186,8 @@ async function boot() {
       lbCompare.hidden = true;
       lbRow.hidden = false;
       lbRow.innerHTML = row.innerHTML;
+      lbRow.dataset.slug = card.dataset.slug || '';
+      lbRow.querySelectorAll('.is-zoomed').forEach((f) => f.classList.remove('is-zoomed'));
       lbTitle.textContent = card.dataset.title || '';
       const caption = card.querySelector('.case-body .case-credit');
       lbCredit.textContent = card.dataset.credit
@@ -201,7 +203,7 @@ async function boot() {
     lbRow.innerHTML = '';
     lbCompare.hidden = false;
     const isAngie = card.dataset.slug === 'angie-full-face';
-    lbCompare.classList.toggle('align-angie', isAngie);
+    lbCompare.classList.toggle('align-angie-results', isAngie);
     const frames = readFrames(compare);
     const framePhoto = lbCompare.querySelector('[data-lb-frame]');
     const ticks = lbCompare.querySelector('[data-lb-ticks]');
@@ -268,6 +270,27 @@ async function boot() {
   };
   grid.addEventListener('click', onCardClick);
   year?.addEventListener('click', onCardClick);
+
+  // Click-to-zoom on the 3-photo sets while the lightbox is open.
+  const lbRowEl = lb.querySelector('[data-lb-row]');
+  lbRowEl?.addEventListener('click', (e) => {
+    const fig = e.target.closest('figure');
+    const img = fig?.querySelector('img');
+    if (!fig || !img) return;
+    const on = !fig.classList.contains('is-zoomed');
+    lbRowEl.querySelectorAll('figure.is-zoomed').forEach((f) => { f.classList.remove('is-zoomed'); f.querySelector('img').style.transformOrigin = ''; });
+    if (on) {
+      fig.classList.add('is-zoomed');
+      const r = fig.getBoundingClientRect();
+      img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    }
+  });
+  lbRowEl?.addEventListener('mousemove', (e) => {
+    const fig = e.target.closest('figure.is-zoomed');
+    if (!fig) return;
+    const r = fig.getBoundingClientRect();
+    fig.querySelector('img').style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  });
 
   // Capture phase so the close control wins even if the photo layer sits on top.
   document.addEventListener('pointerdown', (e) => {

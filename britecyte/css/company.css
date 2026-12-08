@@ -383,7 +383,7 @@ main.site-main > section#pipeline {
   padding-block: clamp(2.5rem, 7svh, 4.5rem);
   background-image:
     linear-gradient(rgba(255, 247, 239, 0.5), rgba(255, 247, 239, 0.5)),
-    url("../assets/products/withdrawal-syringe.jpg");
+    url("../assets/products/withdrawal-syringe.jpg?v=2");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;

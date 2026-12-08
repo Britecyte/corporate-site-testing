@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Launchpad skin · local preview</title>
+<meta name="robots" content="noindex, nofollow" />
+<style>
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../lipoderma-version/fonts/OpenSauceSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../lipoderma-version/fonts/OpenSauceSans-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Open Sauce Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../lipoderma-version/fonts/OpenSauceSans-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Bodoni FLF";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../lipoderma-version/fonts/BodoniFLF-Roman.woff") format("woff");
+}
+@font-face {
+  font-family: "Bodoni FLF";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../lipoderma-version/fonts/BodoniFLF-Italic.woff") format("woff");
+}
+
+:root {
+  --blue: #002b63;
+  --peach: #fd893c;
+  --peach-soft: #ff9e5e;
+  --cream: #f6f1ea;
+  --cream-soft: rgba(246, 241, 234, 0.72);
+  --cream-faint: rgba(246, 241, 234, 0.48);
+  --navy: #002b63;
+  --glass: linear-gradient(150deg, rgba(255, 255, 255, 0.78), rgba(246, 241, 234, 0.58));
+  --serif: "Bodoni FLF", Georgia, serif;
+  --sans: "Open Sauce Sans", system-ui, sans-serif;
+  --header-h: 4.5rem;
+  --ui: 0.92rem;
+  --meta: 0.68rem;
+  --track: 0.16em;
+}
+
+* { box-sizing: border-box; }
+html { background: #002b63; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: var(--ui);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, strong, b { font: inherit; font-weight: 400; }
+button { color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, p { margin: 0; }
+
+.bg-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(140% 70% at 50% -10%, rgba(155, 195, 240, 0.24) 0%, rgba(120, 168, 230, 0.1) 45%, transparent 80%),
+    linear-gradient(175deg, #0d4482 0%, #002b63 48%, #001428 100%);
+}
+.bg-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='3 0 0 0 -1  0 3 0 0 -1  0 0 3 0 -1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+}
+.bg-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, transparent 70%, rgba(0, 8, 24, 0.28));
+}
+.bg-field i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.bg-field i:nth-child(1) {
+  width: 130vmax; height: 90vmax;
+  left: -35vmax; top: -30vh;
+  background: radial-gradient(ellipse at center, rgba(253, 137, 60, 0.3) 0%, rgba(253, 137, 60, 0.12) 45%, transparent 75%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.bg-field i:nth-child(2) {
+  width: 130vmax; height: 95vmax;
+  right: -40vmax; top: -10vh;
+  background: radial-gradient(ellipse at center, rgba(150, 196, 255, 0.22) 0%, rgba(70, 130, 210, 0.08) 48%, transparent 76%);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+.bg-field i:nth-child(3) {
+  width: 90vmax; height: 60vmax;
+  left: 10vmax; bottom: -28vmax;
+  background: radial-gradient(ellipse at center, rgba(255, 214, 180, 0.22) 0%, rgba(253, 137, 60, 0.08) 40%, transparent 68%);
+  animation: drift-c 38s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate3d(12vw, 10vh, 0) scale(1.08); } }
+@keyframes drift-b { to { transform: translate3d(-10vw, 12vh, 0) scale(1.06); } }
+@keyframes drift-c { to { transform: translate3d(8vw, -10vh, 0) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .bg-field i { animation: none; } }
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--header-h);
+  padding: 0.85rem clamp(1.25rem, 4vw, 2.5rem);
+  color: var(--cream);
+  background: linear-gradient(180deg, rgba(0, 20, 48, 0.55), rgba(0, 20, 48, 0));
+}
+.brand { display: flex; align-items: center; gap: 0.85rem; flex: none; }
+.brand-logo {
+  width: 128px;
+  height: 31px;
+  background: currentColor;
+  -webkit-mask: url("../lipoderma-version/img/logos/lipoderma-logo.svg") no-repeat left center / contain;
+  mask: url("../lipoderma-version/img/logos/lipoderma-logo.svg") no-repeat left center / contain;
+}
+.word {
+  font-size: var(--meta);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.nav { display: flex; gap: 1.05rem; margin-left: 0.25rem; }
+.nav a, .shell-switch button, .link, .ghost, .cta, .tiny {
+  font-size: var(--ui);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--cream-soft);
+}
+.nav a.is-on, .shell-switch button.is-on { color: var(--cream); }
+.header-end { margin-left: auto; display: flex; align-items: center; gap: 0.65rem; flex: none; }
+.shell-switch {
+  display: flex;
+  padding: 0.2rem;
+  background: rgba(255, 255, 255, 0.14);
+}
+.shell-switch button { padding: 0.35rem 0.7rem; }
+.shell-switch button.is-on { background: var(--peach); color: var(--blue); }
+.account { color: var(--cream-soft); }
+.ghost {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--cream);
+}
+
+.page {
+  width: min(72rem, calc(100% - 2.5rem));
+  margin: 0.5rem auto 3rem;
+}
+.kicker {
+  font-size: var(--meta);
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+h1 {
+  margin-top: 0.25rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+.note {
+  margin: 0.85rem 0 1.4rem;
+  max-width: 42rem;
+  color: var(--cream-soft);
+}
+
+.glass {
+  color: var(--navy);
+  background: var(--glass);
+}
+.command {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1.15fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+.order-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 16rem;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  color: var(--navy);
+  background:
+    linear-gradient(100deg, rgba(246, 241, 234, 0.96) 0%, rgba(246, 241, 234, 0.88) 34%, rgba(246, 241, 234, 0.28) 68%, rgba(246, 241, 234, 0.08) 100%),
+    url("../lipoderma-version/img/product/jar-plate%20copy%202.jpg") 78% center / cover no-repeat;
+}
+.order-card strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  max-width: 11rem;
+}
+.order-card span:not(.cta) { max-width: 28ch; }
+.cta {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--peach);
+  color: var(--blue);
+}
+.cta:hover { background: var(--peach-soft); }
+
+.prep { display: grid; align-content: start; gap: 0.55rem; }
+.prep .kicker { color: var(--cream-soft); }
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+}
+.mark {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--cream);
+  font-size: var(--meta);
+}
+.row.is-open .mark { background: var(--peach); color: var(--blue); }
+.row strong { display: block; }
+.row small { color: rgba(0, 43, 99, 0.62); font-size: var(--meta); letter-spacing: 0.04em; }
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 1.35rem 0 0.7rem;
+  color: var(--cream);
+}
+.band-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+.band-head + .panel { margin-top: 0; }
+.panel { margin-top: 1.15rem; padding: 1.15rem 1.2rem 0.4rem; }
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+.panel h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+}
+.link { color: var(--cream); }
+.link:hover { color: #fff; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  text-align: left;
+  font-size: var(--meta);
+  font-weight: 400;
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+  color: rgba(0, 43, 99, 0.55);
+  padding: 0.55rem 0.4rem;
+  border-bottom: 1px solid rgba(0, 43, 99, 0.12);
+}
+td {
+  padding: 0.85rem 0.4rem;
+  border-bottom: 1px solid rgba(0, 43, 99, 0.08);
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: 0; }
+.pill {
+  display: inline-block;
+  padding: 0.18rem 0.5rem;
+  font-size: var(--meta);
+  letter-spacing: 0.04em;
+  background: rgba(0, 43, 99, 0.08);
+}
+.pill--route { background: rgba(10, 61, 120, 0.14); }
+.pill--sent { background: rgba(253, 137, 60, 0.28); }
+.pill--wait { background: rgba(0, 43, 99, 0.16); }
+.tiny {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(0, 43, 99, 0.2);
+  background: rgba(255, 255, 255, 0.35);
+  color: var(--navy);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.metric { padding: 1.05rem 1.1rem; display: grid; gap: 0.25rem; }
+.metric .kicker { color: rgba(0, 43, 99, 0.55); }
+.metric b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 2.1rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.metric span { font-size: var(--meta); letter-spacing: 0.02em; color: rgba(0, 43, 99, 0.68); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.key {
+  font-size: var(--meta);
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.45rem;
+}
+.key--wait { background: rgba(0, 43, 99, 0.1); }
+.key--hold { background: rgba(10, 61, 120, 0.16); }
+.key--sent { background: rgba(253, 137, 60, 0.35); }
+.key--hot { background: var(--peach); color: var(--blue); }
+
+.view { display: none; }
+.view.is-on { display: block; }
+
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .command, .metrics { grid-template-columns: 1fr; }
+  .page { width: min(72rem, calc(100% - 1.5rem)); }
+  .header { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="header">
+  <a class="brand" href="#clinic">
+    <span class="brand-logo" role="img" aria-label="Lipoderma"></span>
+    <span class="word">Launchpad</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Launchpad">
+    <a href="#clinic" class="is-on" data-nav="clinic">Home</a>
+    <a href="#clinic">Profile</a>
+    <a href="#clinic">Training</a>
+    <a href="#clinic">Ordering</a>
+  </nav>
+  <div class="header-end">
+    <div class="shell-switch" role="tablist" aria-label="Which Launchpad">
+      <button type="button" class="is-on" data-shell="clinic" role="tab" aria-selected="true">Clinic</button>
+      <button type="button" data-shell="staff" role="tab" aria-selected="false">Staff</button>
+    </div>
+    <span class="account">A. Chen</span>
+    <button type="button" class="ghost">Sign out</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="view is-on" id="clinic" data-view="clinic">
+    <p class="kicker">Harbor Aesthetics</p>
+    <h1>Home</h1>
+    <p class="note">Local skin only. Same Launchpad screens, drawn on the Lipoderma lab field. Nothing here is wired to the app.</p>
+    <div class="command">
+      <a class="order-card" href="#clinic">
+        <strong>Place a new Lipoderma order</strong>
+        <span>First-order offer applies automatically at checkout.</span>
+        <span class="cta">Start order</span>
+      </a>
+      <div class="prep" aria-label="Ordering preparedness">
+        <p class="kicker">Ordering preparedness</p>
+        <a class="row glass" href="#clinic">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span><strong>Practice profile</strong><small>Ready</small></span>
+        </a>
+        <a class="row glass" href="#clinic">
+          <span class="mark" aria-hidden="true">✓</span>
+          <span><strong>Payment method</strong><small>Ready</small></span>
+        </a>
+        <a class="row glass is-open" href="#clinic">
+          <span class="mark" aria-hidden="true">!</span>
+          <span><strong>Training certificate</strong><small>Needed</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="band-head">
+      <h2>Recent orders</h2>
+      <a class="link" href="#clinic">View all</a>
+    </div>
+    <section class="panel glass" aria-label="Recent orders">
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Products</th><th>Status</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">LP-1842</td>
+            <td>10 cc × 2</td>
+            <td><span class="pill pill--route">On route</span></td>
+            <td>$2,400</td>
+            <td><button type="button" class="tiny">Reorder</button></td>
+          </tr>
+          <tr>
+            <td class="num">LP-1790</td>
+            <td>10 cc × 1</td>
+            <td><span class="pill">Delivered</span></td>
+            <td>$1,200</td>
+            <td><button type="button" class="tiny">Reorder</button></td>
+          </tr>
+          <tr>
+            <td class="num">LP-1711</td>
+            <td>1.5 cc × 4</td>
+            <td><span class="pill">Delivered</span></td>
+            <td>$1,600</td>
+            <td><button type="button" class="tiny">Reorder</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <section class="view" id="staff" data-view="staff" hidden>
+    <p class="kicker">Staff</p>
+    <h1>Home</h1>
+    <p class="note">Same queue, same numbers, sitting on the lab glass. Sample figures, not live data.</p>
+    <div class="metrics">
+      <a class="metric glass" href="#staff"><span class="kicker">Directory today</span><b>128</b><span>Lipoderma.com provider directory clicks</span></a>
+      <a class="metric glass" href="#staff"><span class="kicker">Paid volume</span><b>$86,400</b><span>from 41 orders</span></a>
+      <a class="metric glass" href="#staff"><span class="kicker">Pending orders</span><b>7</b><span>not paid or approved yet</span></a>
+      <a class="metric glass" href="#staff"><span class="kicker">New providers</span><b>3</b><span>waiting for approval</span></a>
+    </div>
+    <section class="panel glass" aria-label="Fulfillment queue">
+      <div class="panel-head">
+        <h2>Fulfillment queue</h2>
+        <div class="legend">
+          <span class="key key--wait">Pending</span>
+          <span class="key key--hold">Not sent</span>
+          <span class="key key--sent">Sent</span>
+          <span class="key key--hot">Priority</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Order</th><th>Practice</th><th>Needed by</th><th>Priority</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">LP-1904</td>
+            <td>Northline Plastic Surgery</td>
+            <td>Dec 1</td>
+            <td><span class="pill pill--sent">Priority</span></td>
+            <td><span class="pill pill--wait">Not sent</span></td>
+          </tr>
+          <tr>
+            <td class="num">LP-1898</td>
+            <td>Cedar &amp; Co. Aesthetics</td>
+            <td>Dec 3</td>
+            <td><span class="pill">Standard</span></td>
+            <td><span class="pill pill--sent">Sent</span></td>
+          </tr>
+          <tr>
+            <td class="num">LP-1891</td>
+            <td>Harbor Aesthetics</td>
+            <td>Dec 4</td>
+            <td><span class="pill">Standard</span></td>
+            <td><span class="pill pill--wait">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+</main>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll("[data-shell]");
+  var views = document.querySelectorAll("[data-view]");
+  var navLinks = document.querySelectorAll("[data-nav]");
+  function show(name) {
+    views.forEach(function (view) {
+      var on = view.getAttribute("data-view") === name;
+      view.classList.toggle("is-on", on);
+      view.hidden = !on;
+    });
+    buttons.forEach(function (button) {
+      var on = button.getAttribute("data-shell") === name;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    navLinks.forEach(function (link) {
+      var items = name === "staff"
+        ? ["Home", "Ordering", "Providers", "Consultants", "Tools"]
+        : ["Home", "Profile", "Training", "Ordering"];
+      link.hidden = true;
+    });
+    var nav = document.getElementById("nav");
+    nav.innerHTML = (name === "staff"
+      ? ["Home", "Ordering", "Providers", "Consultants", "Tools"]
+      : ["Home", "Profile", "Training", "Ordering"]
+    ).map(function (label, i) {
+      return '<a href="#' + name + '"' + (i === 0 ? ' class="is-on"' : "") + ">" + label + "</a>";
+    }).join("");
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { show(button.getAttribute("data-shell")); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -25,6 +25,7 @@
     { label: 'Real results', to: 'gallery' },
     { label: 'Fat facts', to: 'faq' },
     { label: 'Get in touch', to: 'home', hash: 'contact' },
+    { label: 'Become a provider', href: 'https://launchpad.lipoderma.com', nav: false },
   ];
   const SOCIAL = [
     ['Britecyte', 'https://britecyte.com'],
@@ -40,10 +41,12 @@
     return hash ? `${file}#${hash}` : file;
   };
   const current = (item) => (!item.hash && item.to === page ? ' aria-current="page" class="is-current"' : '');
-  const linkList = (items) => items.map((item) => `<a href="${href(item.to, item.hash)}"${current(item)}>${item.label}</a>`).join('\n');
+  const linkList = (items) => items.map((item) => {
+    if (item.href) return `<a href="${item.href}" target="_blank" rel="noopener">${item.label}</a>`;
+    return `<a href="${href(item.to, item.hash)}"${current(item)}>${item.label}</a>`;
+  }).join('\n');
   const links = linkList(NAV.filter((item) => item.nav !== false));
   const footerLinks = linkList(NAV);
-  const findProvider = href('home', 'providers');
 
   const HEADER = `
 <header class="site-header" id="site-header">
@@ -55,7 +58,7 @@
 ${links}
     </nav>
     <div class="header-actions">
-      <a class="btn" href="${findProvider}">Find a provider</a>
+      <a class="btn" href="https://launchpad.lipoderma.com" target="_blank" rel="noopener">Become a provider</a>
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           <path d="M1 4h16M1 9h16M1 14h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -68,7 +71,7 @@ ${links}
   <div class="mobile-nav-links">
 ${links}
   </div>
-  <a class="btn mobile-nav-cta" href="${findProvider}">Find a provider</a>
+  <a class="btn mobile-nav-cta" href="https://launchpad.lipoderma.com" target="_blank" rel="noopener">Become a provider</a>
 </nav>`;
 
   const FOOTER = `

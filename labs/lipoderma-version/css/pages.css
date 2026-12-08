@@ -189,7 +189,11 @@ body[data-page="gallery"] .gallery-chapter__lede {
 
 .case-media .compare { aspect-ratio: auto; height: 100%; border-radius: 0; background: #263252; }
 .case-media .compare.is-portrait img { object-fit: contain; object-position: center; }
-.case:has(.case-row) { grid-column: 1 / -1; }
+.case:has(.case-row) {
+  grid-column: 1 / -1;
+  width: 75%;
+  justify-self: center;
+}
 .case-media:has(.case-row) { aspect-ratio: 3 / 1; background: #263252; }
 .case-row {
   display: grid;
@@ -215,11 +219,21 @@ body[data-page="gallery"] .gallery-chapter__lede {
   align-content: end;
 }
 .case[data-slug="manu-jaw-row"] .case-row img {
+  width: 100%;
+  height: 88%;
   object-fit: contain;
-  object-position: center bottom;
-  align-self: end;
+  object-position: center center;
+  align-self: center;
+  justify-self: center;
 }
+.case[data-slug="manu-jaw-row"] .case-media:has(.case-row) { overflow: hidden; }
+.case[data-slug="manu-jaw-row"] .case-row img { transform-origin: 50% 40%; height: 86%; align-self: start; margin-top: 1%; }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(2) img { transform: scale(1.19) translate(2%, 1%); }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(3) img { transform: scale(1.08) translate(-1%, 0); }
 .case-row figcaption {
+  position: relative;
+  z-index: 2;
+  background: #263252;
   margin: 0;
   padding: 0.35rem 0.5rem 0.5rem;
   text-align: center;
@@ -377,4 +391,71 @@ body[data-page="gallery"] .gallery-chapter__lede {
   line-height: var(--lead-body);
   color: var(--on-light-soft);
   max-width: 68ch;
+}
+
+/* Shared crop window for the three face photos (top / bottom edges line up) */
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(1) img { clip-path: inset(2% 0 0 0); }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(2) img { clip-path: inset(4% 0 9.5% 0); }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(3) img { clip-path: inset(2% 0 4.5% 0); }
+
+/* Click-to-zoom affordance on the 3-photo comparisons */
+.case:has(.case-row) { cursor: zoom-in; }
+
+/* Same face alignment inside the zoomed view */
+.lightbox-row[data-slug="manu-jaw-row"] { align-items: start; }
+.lightbox-row[data-slug="manu-jaw-row"] figure { justify-content: flex-start; overflow: hidden; }
+.lightbox-row[data-slug="manu-jaw-row"] img { aspect-ratio: 633 / 748; object-fit: cover; object-position: center top; transform-origin: 50% 40%; }
+.lightbox-row[data-slug="manu-jaw-row"] figure:nth-child(1) img { clip-path: inset(2% 0 0 0); }
+.lightbox-row[data-slug="manu-jaw-row"] figure:nth-child(2) img { transform: scale(1.1) translate(5%, 1%); clip-path: inset(4% 0 6.2% 0); }
+.lightbox-row[data-slug="manu-jaw-row"] figure:nth-child(3) img { transform: scale(1.03) translate(4%, 0); clip-path: inset(2% 0 1.3% 0); }
+
+/* Hands: all three share one frame (same aspect, top-anchored) so scale and position match */
+.case[data-slug="hands-row"] .case-row figure { align-content: start; }
+.case[data-slug="hands-row"] .case-row img { width: 100%; height: auto; aspect-ratio: 1922 / 1295; align-self: start; object-fit: cover; object-position: center top; }
+.lightbox-row[data-slug="hands-row"] { align-items: start; }
+.lightbox-row[data-slug="hands-row"] figure { justify-content: flex-start; }
+.lightbox-row[data-slug="hands-row"] img { aspect-ratio: 1922 / 1295; height: auto; object-fit: cover; object-position: center top; }
+.case[data-slug="hands-row"] .case-media:has(.case-row) { overflow: hidden; }
+.case[data-slug="hands-row"] .case-row figure { overflow: hidden; }
+.case[data-slug="hands-row"] .case-row img { transform-origin: 50% 0; }
+.case[data-slug="hands-row"] .case-row figure:nth-child(1) img { transform: scale(1.22); }
+.case[data-slug="hands-row"] .case-row figure:nth-child(2) img { transform: scale(1.3); }
+.case[data-slug="hands-row"] .case-row figure:nth-child(3) img { transform: scale(1.14); }
+.lightbox-row[data-slug="hands-row"] figure { overflow: hidden; }
+.lightbox-row[data-slug="hands-row"] img { transform-origin: 50% 0; }
+.lightbox-row[data-slug="hands-row"] figure:nth-child(2) img { transform: scale(1.06); }
+.lightbox-row[data-slug="hands-row"] figure:nth-child(3) img { transform: scale(0.93); }
+
+/* ── Closed 3-photo cards: mirror the zoomed view's layout, just scaled ── */
+.case-media:has(.case-row) { aspect-ratio: auto; overflow: hidden; }
+.case .case-row { height: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; align-items: start; background: #263252; }
+.case .case-row figure { display: flex; flex-direction: column; justify-content: flex-start; align-content: normal; overflow: hidden; min-height: 0; }
+.case .case-row img { width: 100%; height: auto; margin-top: 0; align-self: auto; justify-self: auto; object-fit: cover; object-position: center top; transform: none; clip-path: none; }
+.case[data-slug="manu-jaw-row"] .case-row img { aspect-ratio: 633 / 748; transform-origin: 50% 40%; }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(1) img { clip-path: inset(2% 0 0 0); }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(2) img { transform: scale(1.1) translate(5%, 1%); clip-path: inset(4% 0 6.2% 0); }
+.case[data-slug="manu-jaw-row"] .case-row figure:nth-child(3) img { transform: scale(1.03) translate(4%, 0); clip-path: inset(2% 0 1.3% 0); }
+.case[data-slug="hands-row"] .case-row img { aspect-ratio: 1922 / 1295; transform-origin: 50% 0; }
+.case[data-slug="hands-row"] .case-row figure:nth-child(2) img { transform: scale(1.06); }
+.case[data-slug="hands-row"] .case-row figure:nth-child(3) img { transform: scale(0.93); }
+
+/* ── Click-to-zoom inside the open lightbox (3-photo sets only) ── */
+.lightbox-row img { cursor: zoom-in; transition: transform 0.25s ease; }
+.lightbox-row figure.is-zoomed { overflow: hidden; }
+.lightbox-row figure.is-zoomed img { cursor: zoom-out; transform: scale(2.4) !important; clip-path: none !important; transition: transform 0.12s ease-out; }
+.case[data-slug="hands-row"] .case-row figure:nth-child(1) img { transform: none; }
+.lightbox-row figcaption { position: relative; z-index: 2; background: #263252; }
+
+/* Results-page Angie pair (portrait photos in a 4:3 frame): eyes on one line, mouths matched. */
+.align-angie-results .compare-before {
+  object-fit: cover;
+  object-position: center 67.6%;
+}
+.align-angie-results .compare-after {
+  object-fit: cover;
+  object-position: center 51.3%;
+  transform: scale(1.094);
+  transform-origin: 44% 37.3%;
+  /* Clip is in pre-transform space; keep the wipe edge on --pos after the scale. */
+  clip-path: inset(0 0 0 calc(44% + (var(--pos) - 44%) / 1.094));
 }

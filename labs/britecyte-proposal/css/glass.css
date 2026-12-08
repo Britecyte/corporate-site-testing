@@ -1,0 +1,203 @@
+/* Same glass treatment as Lipoderma, in Britecyte's own colors:
+   navy ink, orange accent, a warm ivory field. Layout stays in hybrid-home.css. */
+
+@font-face {
+  font-family: "Bodoni FLF";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/BodoniFLF-Roman.woff) format("woff");
+}
+@font-face {
+  font-family: "Bodoni FLF";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/BodoniFLF-Italic.woff) format("woff");
+}
+
+:root {
+  --font-display: "Bodoni FLF", Georgia, serif;
+  --color-ink: #233051;
+  --color-ink-soft: #4a5470;
+  --color-flame: #1e448c;
+  --color-bronze: #c0782e;
+  --color-bronze-deep: #fd893c;
+  --color-orange-bright: #fd893c;
+  --color-hairline: rgba(35, 48, 81, 0.16);
+  --surface-fill: linear-gradient(150deg, rgba(255, 251, 247, 0.78), rgba(255, 255, 255, 0.42));
+  --glass-border: 1px solid rgba(236, 217, 200, 0.9);
+  --shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 28px 60px -30px rgba(35, 48, 81, 0.35);
+}
+
+html {
+  background: #f3e6d6;
+  overflow-x: clip;
+}
+
+body { background: transparent; color: var(--color-ink); }
+
+.font-display { font-weight: 400; letter-spacing: -0.025em; }
+
+.bg-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  transform: translateZ(0);
+  background:
+    radial-gradient(120% 70% at 50% 12%, #fffbf7 0%, rgba(255, 251, 247, 0) 58%),
+    linear-gradient(180deg, #fff7ef 0%, #f6e7d6 52%, #ecd3b8 100%);
+}
+
+.bg-field i {
+  position: absolute;
+  border-radius: 50%;
+  /* No filter: the radial gradients below already fade to transparent. A
+     blur(48px) on three viewport-sized layers is pure GPU cost on scroll. */
+}
+
+.bg-field i:nth-child(1) {
+  width: 90vmax; height: 34vmax;
+  left: -20vmax; top: 18vh;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  opacity: 0.8;
+}
+.bg-field i:nth-child(2) {
+  width: 70vmax; height: 46vmax;
+  right: -24vmax; top: 38vh;
+  background: radial-gradient(closest-side, #fd893c, rgba(253, 137, 60, 0));
+  opacity: 0.28;
+}
+.bg-field i:nth-child(3) {
+  width: 80vmax; height: 40vmax;
+  left: -10vmax; bottom: -22vmax;
+  background: radial-gradient(closest-side, #1e448c, rgba(30, 68, 140, 0));
+  opacity: 0.22;
+}
+
+.site-surface { background: transparent; }
+
+.site-header {
+  background: rgba(255, 252, 248, 0.96);
+  border-bottom-color: rgba(236, 217, 200, 0.9);
+}
+
+.surface,
+.pathway-step,
+.contact-form {
+  background: var(--surface-fill);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-primary { background: var(--color-orange-bright); color: #fffbf7; }
+.btn-primary:hover { background: var(--color-bronze); color: #fffbf7; }
+.btn-ghost {
+  background: #fffbf7;
+  border-color: var(--color-orange-bright);
+  color: #c05612;
+}
+.btn-ghost:hover {
+  background: var(--color-orange-bright);
+  border-color: var(--color-orange-bright);
+  color: #fffbf7;
+}
+
+.site-footer {
+  background: transparent;
+  border-top: 1px solid rgba(35, 48, 81, 0.12);
+  padding-block: 1.25rem 0.9rem;
+}
+.footer-gradient { display: none; }
+.footer-inner { padding-block: 0; }
+.footer-lead { margin-bottom: 0.85rem; }
+.footer-headline { font-size: clamp(1.15rem, 2.2vw, 1.45rem); }
+.footer-brand { margin-bottom: 0; }
+.footer-grid { margin-top: 0.85rem; gap: 1rem 1.5rem; align-items: start; }
+
+/* Wide enough to show the bar: a window at least as wide as it is tall. */
+@media (min-aspect-ratio: 1/1) {
+  .site-nav { display: flex; }
+  .menu-toggle,
+  .site-nav-mobile { display: none !important; }
+  .site-header-actions .btn-primary { display: inline-flex; }
+}
+
+::selection { background: #fd893c; color: #233051; }
+
+/* ── Texture: paper grain, soft light sweep, frosted surfaces ─────────── */
+/* Grain is part of the background layer, so it stays behind text and buttons. */
+.bg-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  2.2 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+.bg-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, 0.38) 47%, transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 30%);
+}
+
+.site-header {
+  background: rgba(255, 252, 248, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+
+.surface,
+.pathway-step,
+.contact-form {
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  background:
+    linear-gradient(150deg, rgba(255, 251, 247, 0.72), rgba(255, 255, 255, 0.34)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0.8 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .surface, .pathway-step, .contact-form { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Let the page background (and its grain) show through the hero placeholder. */
+.hero-visual .ph { background: transparent; }
+
+/* Contact: the jar fills the section at full strength under a navy tint, shifted left
+   so the label sits behind the headline and the form floats over the blurred right side. */
+#contact .contact-visual-photo {
+  position: absolute;
+  top: 0;
+  left: -88vw;
+  width: 230vw;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 47%;
+  opacity: 1;
+}
+#contact .contact-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(0, 26, 66, 0.66) 0%, rgba(0, 26, 66, 0.26) 55%, rgba(0, 26, 66, 0.45) 100%);
+}
+section#contact .contact-intro h2 { color: #f6f1ea; }
+section#contact .contact-intro p,
+section#contact .contact-address { color: rgba(246, 241, 234, 0.88); }
+section#contact .contact-address strong { color: #f6f1ea; }
+section#contact .btn-ghost { background: transparent; border-color: rgba(246, 241, 234, 0.75); color: #f6f1ea; }
+#contact .btn-ghost:hover { background: var(--color-orange-bright); border-color: var(--color-orange-bright); color: #233051; }

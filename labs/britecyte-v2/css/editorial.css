@@ -1,0 +1,108 @@
+/* Local lab pass: live Britecyte structure, calmer art direction. */
+
+.site-main [data-section="hero"] {
+  background: linear-gradient(165deg, #fffbf7 0%, #f4ebe2 48%, #fffbf7 100%);
+}
+
+.hero-grid--editorial {
+  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.72fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-copy {
+  text-align: left;
+}
+
+.hero-headline {
+  font-size: clamp(2.35rem, 5.4vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.hero-kicker {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--color-ink-soft);
+}
+
+.hero-lede {
+  margin-top: 1.35rem;
+  max-width: 38rem;
+}
+
+.hero-cta-row {
+  margin-top: 1.65rem;
+}
+
+.hero-byline {
+  margin-top: 1.75rem;
+  margin-inline: 0;
+  text-align: left;
+}
+
+.hero-media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ebe3d9;
+  box-shadow:
+    0 1px 0 rgba(28, 38, 66, 0.06),
+    0 28px 60px -32px rgba(28, 38, 66, 0.45);
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+#pipeline.pipeline--calm {
+  background-color: #fffbf7;
+}
+
+#pipeline.pipeline--calm .products-bg {
+  display: none;
+}
+
+#pipeline.pipeline--calm .pipe-map {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border-warm);
+  background: rgba(255, 251, 247, 0.92);
+  box-shadow: var(--shadow-lift);
+}
+
+#contact.contact--calm .products-bg-photo {
+  opacity: 0.22;
+}
+
+.form-preview-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 899px) {
+  .hero-grid--editorial {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-media {
+    order: -1;
+    max-width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .hero-media img {
+    aspect-ratio: 16 / 11;
+    max-height: 42vh;
+  }
+}

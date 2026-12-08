@@ -775,7 +775,9 @@ function initSiteAnalytics() {
   });
 }
 
-/* ── contact form (preview: validates, never posts) ─────── */
+/* ── contact form ───────────────────────────────────────── */
+const LAUNCHPAD_CONTACT = 'https://www.launchpad.lipoderma.com/website-contact';
+
 function initContactForm() {
   const form = document.querySelector('[data-contact-form]');
   if (!form) return;
@@ -788,18 +790,40 @@ function initContactForm() {
       if (form.elements.subject) form.elements.subject.value = link.dataset.subject;
     });
   });
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     ok.hidden = bad.hidden = true;
-    if (form.elements.company && form.elements.company.value) return;   // honeypot
+    if (form.elements.company && form.elements.company.value) return;
     const valid = form.elements.name.value.trim() &&
       /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.elements.email.value.trim()) &&
       form.elements.message.value.trim() &&
       form.querySelector('input[name="role"]:checked');
     if (!valid) { bad.hidden = false; return; }
-    ok.hidden = false;
-    form.reset();
-    syncUtmFields(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const response = await fetch(LAUNCHPAD_CONTACT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: form.elements.name.value.trim(),
+          email: form.elements.email.value.trim(),
+          subject: form.elements.subject ? form.elements.subject.value : '',
+          message: form.elements.message.value.trim(),
+          role: (form.querySelector('input[name="role"]:checked') || {}).value || '',
+          location: form.elements.location ? form.elements.location.value.trim() : '',
+          company: '',
+        }),
+      });
+      if (!response.ok) throw new Error('contact failed');
+      ok.hidden = false;
+      form.reset();
+      syncUtmFields(form);
+    } catch (err) {
+      bad.hidden = false;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 }
 
@@ -988,7 +1012,6 @@ function boot() {
   loopUntil(document.querySelector('.reframe-unbox'), 46, 9.8);
   const chernoff = document.querySelector('.pt-chernoff');
   if (chernoff instanceof HTMLVideoElement) chernoff.muted = true;
-  loopUntil(chernoff, 42, 24);
   initReveal();
   document.querySelectorAll('[data-cross-section]').forEach((s) => initCrossSection(s, s.hasAttribute('data-detail')));
   initDoors();
@@ -1000,7 +1023,7 @@ function boot() {
   initContactForm();
   initClubForm();
 
-  import('./providers.js?v=20261202c')
+  import('./providers.js?v=20261201a')
     .then(m => m.initProviders())
     .catch(() => {});
 }

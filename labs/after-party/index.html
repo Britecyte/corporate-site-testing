@@ -70,9 +70,8 @@
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(90% 55% at 78% 8%, rgba(255, 255, 255, 0.16), transparent 62%),
-      radial-gradient(120% 80% at 18% 0%, rgba(120, 168, 230, 0.28), transparent 58%),
-      linear-gradient(165deg, #0a3d78 0%, #002b63 46%, #001428 100%);
+      radial-gradient(140% 70% at 50% -10%, rgba(155, 195, 240, 0.24) 0%, rgba(120, 168, 230, 0.1) 45%, transparent 80%),
+      linear-gradient(175deg, #0d4482 0%, #002b63 48%, #001428 100%);
   }
   .bg-field::before {
     content: "";
@@ -87,27 +86,26 @@
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      linear-gradient(118deg, transparent 30%, rgba(255, 255, 255, 0.2) 46%, transparent 62%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, transparent 70%, rgba(0, 8, 24, 0.28));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, transparent 70%, rgba(0, 8, 24, 0.28));
   }
   .bg-field i {
     position: absolute;
     border-radius: 50%;
+    filter: blur(60px);
   }
   .bg-field i:nth-child(1) {
-    width: 110vmax;
-    height: 70vmax;
-    left: -30vmax;
-    top: -20vh;
-    background: radial-gradient(ellipse at center, rgba(253, 137, 60, 0.34) 0%, rgba(253, 137, 60, 0.12) 38%, transparent 68%);
+    width: 130vmax;
+    height: 90vmax;
+    left: -35vmax;
+    top: -30vh;
+    background: radial-gradient(ellipse at center, rgba(253, 137, 60, 0.3) 0%, rgba(253, 137, 60, 0.12) 45%, transparent 75%);
   }
   .bg-field i:nth-child(2) {
-    width: 100vmax;
-    height: 80vmax;
-    right: -36vmax;
-    top: 10vh;
-    background: radial-gradient(ellipse at center, rgba(150, 196, 255, 0.32) 0%, rgba(70, 130, 210, 0.1) 42%, transparent 70%);
+    width: 130vmax;
+    height: 95vmax;
+    right: -40vmax;
+    top: -10vh;
+    background: radial-gradient(ellipse at center, rgba(150, 196, 255, 0.22) 0%, rgba(70, 130, 210, 0.08) 48%, transparent 76%);
   }
   .bg-field i:nth-child(3) {
     width: 90vmax;
@@ -132,6 +130,7 @@
   }
   body.mode-party .stage,
   body.mode-party .email-sim,
+  body.mode-party .email-still,
   body.mode-party #replay,
   body.mode-party #gif-badge,
   body.capture .bg-field,
@@ -152,6 +151,7 @@
     background: #000000;
   }
   body.render-full .stage { width: 480px; }
+  body.render-full.lab-wide .stage { width: 720px; }
   body.render-full .back,
   body.render-full .card { box-shadow: none; }
   body.mode-card:not(.capture):not(.render-full) {
@@ -309,6 +309,120 @@
   body.mode-party .hybrid-sim,
   body.capture .hybrid-sim,
   body.render-full .hybrid-sim { display: none; }
+  .email-still {
+    width: min(92vw, 480px);
+  }
+  .email-still button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .email-still img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wide-card {
+    display: none;
+    width: min(920px, 94vw);
+  }
+  .wide-card img { display: block; width: 100%; height: auto; }
+  body.mode-card.lab-wide .wide-card { display: block; }
+  body.mode-card.lab-wide .email-sim,
+  body.mode-card.lab-wide .email-still,
+  body.mode-card.lab-type .email-sim,
+  body.mode-card.lab-type .email-still,
+  body.mode-card.lab-type .wide-card { display: none; }
+  .type-stage {
+    display: none;
+    position: relative;
+    width: min(720px, 94vw);
+  }
+  body.mode-card.lab-type {
+    align-items: start;
+    padding: 12.5rem 1rem 3rem;
+  }
+  body.mode-card.lab-type .type-stage { display: block; }
+  body.mode-party .type-stage,
+  body.capture .type-stage,
+  body.render-full .type-stage { display: none; }
+  .type-stage img { display: block; width: 100%; height: auto; }
+  .type-copy {
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    top: 8%;
+    text-align: center;
+    color: #f6f1ea;
+    font-family: var(--font-display);
+    animation: type-in 0.45s ease 1.35s both;
+  }
+  .ticket-words {
+    position: absolute;
+    left: 26%;
+    right: 26%;
+    top: 35.2%;
+    text-align: center;
+    color: #1a2744;
+    font-family: var(--font-display);
+    animation: type-in 0.45s ease 1.45s both;
+  }
+  .ticket-words p {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .ticket-words strong {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 500;
+  }
+  .type-copy p { margin: 0.16rem 0 0; font-size: 0.68rem; line-height: 1.3; }
+  .type-copy .holidays { margin: 0; font-size: 1.7rem; font-style: italic; line-height: 1; }
+  .type-copy .fword { margin-top: 0.2rem; font-size: 0.85rem; }
+  .type-copy .fortunate { font-size: 1.55rem; font-style: italic; line-height: 1; }
+  .type-copy .aside { font-style: italic; }
+  .type-copy .signoff { font-style: italic; }
+  @keyframes type-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  body.mode-card.lab-wide .email-sim,
+  body.mode-card.lab-wide .email-still { display: none; }
+  body.mode-party .wide-card,
+  body.capture .wide-card,
+  body.render-full.lab-wide .wide-card { display: none; }
+  .wide-card .piece {
+    position: absolute;
+    pointer-events: none;
+    height: auto;
+  }
+  .wide-card .tr { top: 0; right: 0; width: 230px; }
+  .wide-card .bl { bottom: 0; left: 0; width: 210px; }
+  .wide-card .br { right: 0; bottom: 0; width: 240px; }
+  .wide-card .tl { top: 0; left: 0; width: 150px; }
+  .wide-copy { position: relative; z-index: 1; padding: 1rem 0.4rem 1rem 1.2rem; }
+  .wide-copy .kicker { margin: 0; }
+  .wide-copy .greeting { margin: 0.2rem 0 0; font-size: 1.7rem; text-align: left; }
+  .wide-copy .fortunate { margin: 0.15rem 0 0.3rem; font-size: 3.1rem; text-align: left; }
+  .wide-copy .aside,
+  .wide-copy .body,
+  .wide-copy .signoff { margin: 0.35rem 0 0; max-width: 28em; text-align: left; }
+  .wide-ticket { position: relative; z-index: 1; }
+  .wide-ticket img { display: block; width: 100%; height: auto; }
+  body.mode-card.lab-email:not(.lab-opened) .email-sim { display: none; }
+  body.mode-card:not(.lab-email) .email-still,
+  body.mode-card.lab-opened .email-still,
+  body.capture .email-still,
+  body.render-full .email-still { display: none; }
   .email-sim {
     width: min(92vw, 480px);
     display: grid;
@@ -676,6 +790,12 @@
     color: var(--ink);
     background: transparent;
   }
+  .canva-card {
+    display: block;
+    width: min(440px, 88vw);
+    height: auto;
+    margin: 2.6rem auto 1.4rem;
+  }
   .hero .marks {
     display: inline-flex;
     width: auto;
@@ -1019,7 +1139,11 @@
     <div class="meta"><span id="gif-label">Retina GIF</span> · <strong id="gif-size">3.36 MB</strong></div>
     <div class="note" id="gif-note">940×1248 · works in all email clients</div>
     <div class="lab-tabs" id="lab-tabs">
-      <button type="button" data-mode="retina" class="is-active">Retina GIF</button>
+      <button type="button" data-mode="email" class="is-active">Email still</button>
+      <button type="button" data-mode="wide">Horizontal</button>
+      <button type="button" data-mode="type">HTML + GIF</button>
+      <button type="button" data-mode="retina">Retina GIF</button>
+      <button type="button" data-mode="cardimg">Card Img · Retina</button>
       <button type="button" data-mode="1x">1× GIF</button>
       <button type="button" data-mode="img-fade">Card Img + Env Fade</button>
       <button type="button" data-mode="img-slide">Card Img + Env Slide</button>
@@ -1027,6 +1151,29 @@
     </div>
   </div>
   <button class="replay" type="button" id="replay">Replay</button>
+  <div class="email-still" id="email-still">
+    <button type="button" id="open-email" aria-label="Open the card">
+      <img src="./invite.jpg" alt="Happy holidays. You’re invited to The After Party." />
+    </button>
+  </div>
+  <section class="wide-card" id="wide-card">
+    <img src="./holiday-card-wide.jpg" alt="Happy Holidays. The F-word of the season? Fortunate. You’re invited to The After Party." />
+  </section>
+  <div class="type-stage" id="type-stage">
+    <img id="type-gif" src="./opening-type.gif" alt="" />
+    <div class="type-copy">
+      <p class="holidays">Happy Holidays</p>
+      <p class="fword">The F-word of the season?</p>
+      <p class="fortunate">Fortunate.</p>
+      <p class="aside">And for once, we’re not talking about fat.</p>
+      <p>We’re incredibly grateful for our provider partners and the patients you’ve helped rejuvenate this year.</p>
+      <p class="signoff">Happy holidays from all of us at Britecyte!</p>
+    </div>
+    <div class="ticket-words">
+      <p>You’re invited to</p>
+      <strong>The After Party</strong>
+    </div>
+  </div>
   <div class="email-sim" id="email-sim">
     <img id="email-gif" src="./opening.gif" alt="The After Party holiday card opening from its envelope" />
     <button class="email-cta" type="button" id="join-email">Join The After Party</button>
@@ -1086,6 +1233,7 @@
   <main class="party" id="party">
     <header class="hero">
       <button class="back-card" type="button" id="back">Back to the card</button>
+      <img class="canva-card" src="./holiday-card.jpg" alt="The After Party holiday card" />
       <div class="marks">
         <img src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
         <img src="../lipoderma-version/img/logos/britecyte-logo.png" alt="Britecyte" />
@@ -1242,13 +1390,18 @@
     body.classList.add("mode-card");
 
     const MODES = {
+      email: { label: "Email invite", src: "./invite.jpg", note: "98 KB retina still in the email. Open the link for the Canva card." },
+      wide: { label: "Horizontal", src: "./opening-wide.gif", note: "Same envelope open, horizontal Canva card." },
+      type: { label: "HTML + GIF", src: "./opening-type.gif", note: "Words are HTML. The GIF is only the envelope, bubbles, and ticket." },
       retina: { label: "Retina GIF", src: "./opening.gif", note: "940×1248 · 2× sharp · all email clients" },
+      cardimg: { label: "Card Img · Retina", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
       "1x": { label: "1× GIF", src: "./opening-1x.gif", note: "470×624 · 1× width · all email clients" },
-      "img-fade": { label: "Card Img + Env Fade", src: "./holiday-card.jpg", note: "148 KB card image · envelope fades out after opening" },
-      "img-slide": { label: "Card Img + Env Slide", src: "./holiday-card.jpg", note: "148 KB card image · envelope slides away after opening" },
-      "html-fade": { label: "HTML + Env Fade", src: null, fixedSize: "~6 KB", note: "HTML paper · envelope fades out on top of paper" }
+      "img-fade": { label: "Card Img + Env Fade", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
+      "img-slide": { label: "Card Img + Env Slide", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
+      "html-fade": { label: "HTML + Env Fade", src: "./opening.gif", note: "Same retina open · HTML paper" }
     };
-    let currentMode = "retina";
+    let currentMode = "email";
+    let openTimer = 0;
 
     function formatBytes(bytes) {
       return bytes >= 1024 * 1024
@@ -1272,22 +1425,17 @@
 
     function setMode(modeKey) {
       currentMode = modeKey;
-      body.classList.remove("lab-css", "lab-hybrid", "lab-img", "lab-env-fade", "lab-env-slide");
+      clearTimeout(openTimer);
+      body.classList.remove("lab-css", "lab-hybrid", "lab-img", "lab-env-fade", "lab-env-slide", "lab-email", "lab-opened", "lab-wide");
+      if (modeKey === "email") body.classList.add("lab-email");
+      if (modeKey === "type") {
+        body.classList.add("lab-type");
+        document.getElementById("type-gif").src = `./opening-type.gif?r=${Date.now()}`;
+      }
       labTabs.querySelectorAll("button").forEach((btn) => {
         btn.classList.toggle("is-active", btn.dataset.mode === modeKey);
       });
-      if (modeKey === "img-fade") {
-        body.classList.add("lab-css", "lab-img", "lab-env-fade");
-        play();
-      } else if (modeKey === "img-slide") {
-        body.classList.add("lab-css", "lab-img", "lab-env-slide");
-        play();
-      } else if (modeKey === "html-fade") {
-        body.classList.add("lab-css", "lab-env-fade");
-        play();
-      } else {
-        emailGif.src = `${MODES[modeKey].src}?r=${Date.now()}`;
-      }
+      if (modeKey !== "email" && modeKey !== "type") emailGif.src = `${MODES[modeKey].src}?r=${Date.now()}`;
       updateBadge(modeKey);
     }
 
@@ -1295,11 +1443,20 @@
       const btn = e.target.closest("button[data-mode]");
       if (btn) setMode(btn.dataset.mode);
     });
-    updateBadge("retina");
+    updateBadge("email");
+    body.classList.add("lab-email");
+
+    document.getElementById("open-email").addEventListener("click", openParty);
 
     function play() {
       if (!body.classList.contains("capture") && !body.classList.contains("render-full")) {
-        if (currentMode === "retina" || currentMode === "1x") {
+        if (currentMode === "email" || currentMode === "type") {
+          if (currentMode === "type") document.getElementById("type-gif").src = `./opening-type.gif?r=${Date.now()}`;
+          body.classList.remove("lab-opened");
+          clearTimeout(openTimer);
+          return;
+        }
+        if (MODES[currentMode] && MODES[currentMode].src) {
           emailGif.src = `${MODES[currentMode].src}?r=${Date.now()}`;
           return;
         }
@@ -1324,9 +1481,17 @@
     const at = params.get("at");
     const full = params.get("full") === "1";
     if (at !== null) body.classList.add(full ? "render-full" : "capture");
-    if (at === null) {
-      if (body.classList.contains("capture")) setTimeout(play, 900);
-    } else {
+    if (params.get("art") === "1" || params.get("art") === "wide" || params.get("art") === "type") body.classList.add("lab-img");
+    if (params.get("art") === "wide" || params.get("art") === "type") {
+      body.classList.add("lab-wide");
+      const art = document.querySelector(".card-art");
+      if (art) art.src = params.get("art") === "type" ? "./holiday-card-parts.jpg" : "./holiday-card-wide.jpg";
+    }
+    function applyCaptureFrame() {
+      if (at === null) {
+        if (body.classList.contains("capture")) setTimeout(play, 900);
+        return;
+      }
       document.getElementById("replay").style.display = "none";
       const ms = Number(at);
       if (ms > 0) envelope.classList.add("open");
@@ -1344,16 +1509,36 @@
       const seal = envelope.querySelector(".seal");
       flap.style.transform = "rotateX(" + (180 * flapP) + "deg)";
       flap.style.zIndex = flapP > 0.5 ? "1" : "4";
-      const shift = (-card.offsetHeight + 8.8) * cardP;
+      const ratio = artImg && artImg.naturalWidth ? artImg.naturalHeight / artImg.naturalWidth : 0;
+      const cardW = card.offsetWidth || envelope.offsetWidth || 720;
+      const cardH = ratio ? cardW * ratio : card.offsetHeight;
+      const cardTop = envelope.offsetHeight * 0.05;
+      const shift = (-(cardTop + cardH) + 10) * cardP;
       card.style.transform = "translateY(" + shift + "px)";
       seal.style.opacity = String(1 - sealP);
       seal.style.transform = "scale(" + (1 - 0.3 * sealP) + ")";
       envelope.querySelectorAll(".address, .stamp").forEach((part) => {
         part.style.opacity = String(1 - addressP);
       });
-      card.querySelector(".join").style.opacity = String(joinP);
-      card.querySelector(".join").style.transform = "none";
+      const join = card.querySelector(".join");
+      if (join) {
+        join.style.opacity = String(joinP);
+        join.style.transform = "none";
+      }
     }
+    const artImg = document.querySelector(".card-art");
+    function whenArtReady(run) {
+      const go = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const card = envelope.querySelector(".card");
+        if (card && card.offsetWidth === 0) requestAnimationFrame(go);
+        else run();
+      }));
+      if (!artImg) { go(); return; }
+      if (artImg.complete && artImg.naturalWidth) go();
+      else artImg.addEventListener("load", go, { once: true });
+    }
+    if (document.readyState === "complete") whenArtReady(applyCaptureFrame);
+    else window.addEventListener("load", () => whenArtReady(applyCaptureFrame));
 
     function bezier(x1, y1, x2, y2) {
       return function (t) {
@@ -1385,7 +1570,8 @@
       window.scrollTo(0, 0);
     }
     function showCard() {
-      body.classList.remove("mode-party");
+      clearTimeout(openTimer);
+      body.classList.remove("mode-party", "lab-opened");
       body.classList.add("mode-card");
     }
     document.getElementById("join").addEventListener("click", showParty);

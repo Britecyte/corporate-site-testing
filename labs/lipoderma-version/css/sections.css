@@ -47,7 +47,7 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
   max-width: none;
   object-fit: cover;
   object-position: 58% 40%;
-  transform: scale(1.2);
+  transform: scale(1.26);
   transform-origin: 18% 42%;
 }
 .pt-film::after {
@@ -101,21 +101,28 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
 }
 .pt-open-lead {
   margin: 0;
-  max-width: 34rem;
+  max-width: 38rem;
   font-size: var(--type-body);
-  line-height: var(--lead-body);
+  line-height: 1.55;
   color: var(--sx-text);
-  gap: 1.25rem 2rem;
+}
+.patients .pt-open-copy {
+  display: grid;
+  gap: clamp(1.75rem, 3.5svh, 2.5rem);
+}
+.patients .pt-open-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
-  margin-top: 1.25rem;
 }
 .pt-open-body { display: grid; gap: 0.9rem; margin-top: 0; max-width: none; }
-.pt-open-body p { color: var(--sx-text); }
+.pt-open-body p { margin: 0; color: var(--sx-text); }
 .patients .pt-concerns {
   display: grid;
-  gap: 0.85rem;
+  gap: 1.05rem;
   margin: 0;
-  padding: 0.35rem 0 0.35rem 1.15rem;
+  padding: 0.15rem 0 0.15rem 1.25rem;
   list-style: none;
   position: relative;
 }
@@ -307,8 +314,12 @@ main.subpage > section.patients:has(> .pt-stage:only-child) { padding-bottom: 0;
     background: rgba(0, 18, 48, 0.5);
   }
 }
+@media (max-aspect-ratio: 1/1) {
+  .patients .pt-open-split { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+}
 @media (min-width: 60rem) {
   .pt-open { max-width: 44rem; }
+  .patients .pt-open { max-width: 52rem; }
   .pt-fat { grid-template-columns: 1fr; }
   .pt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pt-ask .pt-cols { grid-template-columns: 1fr; }
