@@ -3,7 +3,8 @@
  * Self-contained, zero external dependencies, zero tracking.
  */
 
-const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const REDUCED = motionPreference.matches;
 
 /* ── Header + Scroll-Spy ─────────────────────────────────── */
 function initHeader() {
@@ -15,6 +16,10 @@ function initHeader() {
     .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
     .filter((item) => item.el);
   const sciencePlatform = REDUCED ? null : document.querySelector("[data-scroll-progress]");
+  const heritage = document.querySelector("[data-heritage]");
+  const heritageStage = heritage?.querySelector("[data-heritage-stage]");
+  const heroTicker = document.querySelector("[data-hero-ticker]");
+  if (heritageStage) heritage.classList.add("is-scroll-linked");
 
   let ticking = false;
   const update = () => {
@@ -31,12 +36,24 @@ function initHeader() {
     }
     navLinks.forEach((a) => a.classList.toggle("is-current", a === current));
 
+    if (heroTicker) {
+      const shift = Math.max(0, Math.min(1, window.scrollY / Math.max(1, window.innerHeight)));
+      heroTicker.style.setProperty("--hero-shift", shift.toFixed(3));
+    }
+
     if (sciencePlatform) {
       const { top, height } = sciencePlatform.getBoundingClientRect();
       const start = window.innerHeight * 0.88;
       const travel = Math.min(height, window.innerHeight * 0.6);
       const progress = Math.max(0, Math.min(1, (start - top) / travel));
       sciencePlatform.style.setProperty("--science-progress", progress.toFixed(3));
+    }
+
+    if (heritageStage && !motionPreference.matches) {
+      const { top, height } = heritage.getBoundingClientRect();
+      const travel = Math.max(1, height - heritageStage.offsetHeight);
+      const progress = Math.max(0, Math.min(1, (header.offsetHeight - top) / travel));
+      heritage.style.setProperty("--heritage-progress", progress.toFixed(3));
     }
   };
 
@@ -58,15 +75,34 @@ function initScrollReveals() {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add("has-entered");
+      entry.target.querySelectorAll("[data-count-up]").forEach((counter) => {
+        if (!motionPreference.matches) countUp(counter);
+      });
       observer.unobserve(entry.target);
     }
   }, { rootMargin: "0px 0px -6% 0px" });
 
   document.querySelectorAll(
-    ".section-head > *, .proof-cell, .journey-controls, .journey-rail, " +
-    ".team-layout, .pipeline-controls, .pipeline-shell, .science-principles > li, " +
+    ".section-head > *, .approach-head, .approach-body, .approach-principles li, " +
+    ".purpose-card, .stat-strip, .practice-tile, .journey-controls, .journey-rail, " +
+    ".team-card, .pipeline-controls, .pipeline-shell, .science-figure, .science-detail, " +
     ".journal-shell, .contact-intro, .contact-card"
   ).forEach((element) => observer.observe(element));
+}
+
+function countUp(counter) {
+  const total = Number(counter.textContent);
+  const start = performance.now();
+  counter.textContent = "0";
+
+  const frame = (now) => {
+    const progress = motionPreference.matches ? 1 : Math.min(1, (now - start) / 850);
+    const eased = 1 - (1 - progress) ** 3;
+    counter.textContent = String(Math.floor(total * eased));
+    if (progress < 1) requestAnimationFrame(frame);
+  };
+
+  requestAnimationFrame(frame);
 }
 
 /* ── Mobile Navigation Drawer ────────────────────────────── */
@@ -93,6 +129,82 @@ function initMobileNav() {
   window.matchMedia("(min-width: 66rem)").addEventListener("change", (e) => {
     if (e.matches) setOpen(false);
   });
+}
+
+/* ── Leadership bios (hover, tap, keyboard) ──────────────── */
+function initTeam() {
+  const cards = Array.from(document.querySelectorAll("[data-team-card]"));
+  if (!cards.length) return;
+
+  const close = (card) => {
+    card.classList.remove("is-open");
+    card.querySelector(".team-trigger")?.setAttribute("aria-expanded", "false");
+  };
+
+  cards.forEach((card) => {
+    const trigger = card.querySelector(".team-trigger");
+    if (!trigger) return;
+
+    const bio = card.querySelector(".team-bio");
+    const name = card.querySelector(".team-name")?.textContent?.trim();
+    const monogram = card.querySelector(".team-monogram")?.textContent?.trim();
+    if (bio && name) {
+      const heading = document.createElement("span");
+      heading.className = "team-bio-name";
+      heading.textContent = name;
+      bio.prepend(heading);
+    }
+    if (bio && monogram) bio.dataset.monogram = monogram;
+
+    trigger.addEventListener("click", () => {
+      const willOpen = !card.classList.contains("is-open");
+      cards.forEach((other) => {
+        if (other !== card) close(other);
+      });
+      card.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-team-card]")) return;
+    cards.forEach(close);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const openCard = cards.find((card) => card.classList.contains("is-open"));
+    if (!openCard) return;
+    close(openCard);
+    openCard.querySelector(".team-trigger")?.focus();
+  });
+}
+
+/* ── Science step markers ────────────────────────────────── */
+function initScience() {
+  const platform = document.querySelector("[data-science-platform]");
+  if (!platform) return;
+
+  const steps = Array.from(platform.querySelectorAll("details[data-step]"));
+  const markers = Array.from(platform.querySelectorAll("[data-marker]"));
+
+  steps.forEach((details) => {
+    details.addEventListener("toggle", () => {
+      if (details.open) platform.dataset.step = details.dataset.step;
+    });
+  });
+
+  markers.forEach((marker) => {
+    marker.addEventListener("click", () => {
+      const target = steps.find((details) => details.dataset.step === marker.dataset.marker);
+      if (!target) return;
+      target.open = true;
+      target.querySelector("summary")?.focus({ preventScroll: true });
+    });
+  });
+
+  const open = steps.find((details) => details.open);
+  if (open) platform.dataset.step = open.dataset.step;
 }
 
 /* ── Interactive Pipeline Matrix + Stage Filter ──────────── */
@@ -213,38 +325,6 @@ function initJourney() {
     { passive: true }
   );
   setActive(0);
-}
-
-/* ── Leadership Team Spotlight ───────────────────────────── */
-function initTeam() {
-  const root = document.querySelector("[data-team]");
-  if (!root) return;
-
-  const tabs = Array.from(root.querySelectorAll("[data-team-tab]"));
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-
-  const select = (idx, focus = false) => {
-    tabs.forEach((tab, i) => {
-      const on = i === idx;
-      tab.setAttribute("aria-selected", String(on));
-      tab.tabIndex = on ? 0 : -1;
-      panels[i]?.classList.toggle("is-active", on);
-      if (on && focus) tab.focus();
-    });
-  };
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(i));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-        e.preventDefault();
-        select((i + 1) % tabs.length, true);
-      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-        e.preventDefault();
-        select((i - 1 + tabs.length) % tabs.length, true);
-      }
-    });
-  });
 }
 
 /* ── News & Peer-Reviewed Publications Journal ───────────── */
@@ -507,9 +587,10 @@ function boot() {
   initHeader();
   initScrollReveals();
   initMobileNav();
+  initTeam();
+  initScience();
   initPipeline();
   initJourney();
-  initTeam();
   initJournal();
   initContactForm();
 }
