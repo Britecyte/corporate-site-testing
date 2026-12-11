@@ -155,66 +155,112 @@
   body.render-full .back,
   body.render-full .card { box-shadow: none; }
   body.mode-card:not(.capture):not(.render-full) {
-    align-items: center;
-    padding: 4.5rem 1rem 3rem;
+    display: block;
+    padding: 1.25rem;
   }
   .gif-badge {
-    position: fixed;
-    top: 1.25rem;
-    left: 1.25rem;
-    z-index: 10;
     display: grid;
-    gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
-    background: rgba(0, 20, 46, 0.72);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(246, 241, 234, 0.24);
-    color: var(--ink);
-    font: 600 0.66rem/1.2 var(--font-sans);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    grid-template-columns: 300px minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    height: calc(100vh - 2.5rem);
+    background: #f7f4ee;
+    color: #1c2430;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 8, 24, 0.35);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
   }
-  .gif-badge strong {
-    color: var(--peach);
-    font-weight: 600;
+  .inbox {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #eef1f6;
+    border-right: 1px solid #d5dbe3;
   }
-  .gif-badge .meta {
+  .inbox-bar, .reading-bar {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+    height: 52px;
+    padding: 0 1rem;
+    background: #fbfcfe;
+    border-bottom: 1px solid #d5dbe3;
+    font-size: 0.82rem;
+    font-weight: 650;
   }
-  .gif-badge .note {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    text-transform: none;
-    font-weight: 400;
-    color: var(--cream-soft);
-  }
+  .inbox-bar span, .reading-bar span { color: #6b7585; font-weight: 500; }
   .lab-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
+    flex-direction: column;
+    overflow: auto;
+    min-height: 0;
   }
   .lab-tabs button {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(246, 241, 234, 0.78);
-    border: 1px solid rgba(246, 241, 234, 0.22);
-    padding: 0.32rem 0.52rem;
-    font: 600 0.6rem/1 var(--font-sans);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "from time" "subj subj" "snip snip";
+    gap: 0.15rem 0.6rem;
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    background: transparent;
+    color: #1c2430;
+    border: 0;
+    border-bottom: 1px solid #e1e6ee;
+    font: 500 0.78rem/1.3 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
-  .lab-tabs button:hover {
-    border-color: rgba(246, 241, 234, 0.55);
-    color: var(--ink);
+  .lab-tabs button:hover { background: #e7edf5; }
+  .lab-tabs button.is-active { background: #fff; box-shadow: inset 3px 0 0 #1a73e8; }
+  .lab-tabs .from { grid-area: from; font-weight: 700; }
+  .lab-tabs .time { grid-area: time; color: #6b7585; font-size: 0.7rem; }
+  .lab-tabs .subj { grid-area: subj; font-weight: 650; }
+  .lab-tabs .snip { grid-area: snip; color: #5c6778; font-weight: 450; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reading { display: flex; flex-direction: column; min-width: 0; max-width: 100%; min-height: 0; background: #f7f4ee; overflow: hidden; }
+  .reading-bar { justify-content: space-between; }
+  .reading-bar strong { color: #c45c12; font-weight: 700; }
+  .msg-head { padding: 1rem 1.4rem 0.8rem; }
+  .msg-head h1 { margin: 0; font: 650 1.25rem/1.25 var(--font-sans); letter-spacing: 0; text-transform: none; }
+  .msg-head p { margin: 0.35rem 0 0; color: #5c6778; font-size: 0.82rem; }
+  .msg-head .note { margin-top: 0.2rem; }
+  .letter-body {
+    overflow: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.4rem 1.4rem 2rem;
   }
-  .lab-tabs button.is-active {
-    background: var(--peach);
-    border-color: var(--peach);
-    color: var(--navy);
+  .letter-sheet {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: #fff;
+    border: 1px solid #e4e0d8;
+    box-shadow: 0 1px 2px rgba(28, 36, 48, 0.04);
+  }
+  .letter-sheet p.lead {
+    margin: 0 0 0.8rem;
+    color: #1c2430;
+    font: 400 0.95rem/1.5 var(--font-sans);
+  }
+  .letter-sheet .replay { margin: 0 0 0.85rem; }
+  .email-still, .email-still button, .email-still img,
+  .email-sim, .email-sim img, .type-stage, .type-stage img {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .letter-sheet .email-sim img,
+  .letter-sheet .email-still img {
+    width: auto;
+    max-width: min(100%, 600px);
+    margin: 0 auto;
   }
   .hybrid-sim {
     width: min(92vw, 480px);
@@ -302,6 +348,279 @@
     cursor: pointer;
   }
   body.mode-card.lab-img .stage-cta { display: inline-block; }
+  /* Browser page: the email's still envelope links here */
+  .open-cta { display: none; }
+  body.mode-card.browser-open:not(.capture):not(.render-full) {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1.6rem;
+    min-height: 100vh;
+    padding: 4vh 1rem;
+    overflow: hidden;
+  }
+  html:has(body.mode-card.browser-open) { overflow: hidden; }
+  body.mode-card.browser-open #gif-badge { display: none; }
+  body.mode-card.browser-open:not(.capture):not(.render-full):not(.lab-css) .stage {
+    display: block;
+    --w: min(92vw, 420px, 44vh);
+    width: var(--w);
+    height: calc(var(--w) * 1.7275);
+  }
+  body.mode-card.browser-open.rise:not(.capture):not(.render-full):not(.lab-css) .stage {
+    --w: min(92vw, 420px, 38vh);
+    height: auto;
+    margin-top: calc(var(--w) * 1.66);
+  }
+  body.browser-open.rise .envelope .card { clip-path: none; transition: transform 1.1s cubic-bezier(.22, .8, .28, 1) 0.45s; }
+  body.browser-open.rise .envelope.open .card { transform: translateY(calc(-100% + 0.55rem)); }
+  body.mode-card.browser-open.gv:not(.capture):not(.render-full):not(.lab-css) .stage {
+    --w: min(92vw, 420px, 38vh);
+    height: auto;
+    margin: 0;
+  }
+  body.browser-open.gv .stage:has(.settled) { clip-path: none; overflow: visible; }
+  body.browser-open.gv .envelope .card {
+    clip-path: none;
+    transform: none;
+    transition: transform 1s cubic-bezier(.22, .8, .28, 1) 0.5s, box-shadow 1s ease;
+  }
+  body.browser-open.gv .envelope.open .card { transform: translateY(-66%); }
+  body.browser-open.gv .envelope .card,
+  body.browser-open.gv .envelope .back,
+  body.browser-open.gv .envelope .pocket,
+  body.browser-open.gv .envelope .flap {
+    will-change: transform, opacity;
+  }
+  body.browser-open.gv .envelope.open:not(.settled) .address { opacity: 1; }
+  body.browser-open .seal {
+    top: 52%;
+    width: calc(var(--w) * 0.15);
+    height: calc(var(--w) * 0.15);
+    margin: calc(var(--w) * -0.075) 0 0 calc(var(--w) * -0.075);
+    font-size: calc(var(--w) * 0.05);
+  }  body.browser-open.gv .envelope.done .card,
+  body.browser-open.gv .envelope.done .back,
+  body.browser-open.gv .envelope.done .pocket,
+  body.browser-open.gv .envelope.done .flap { will-change: auto; }
+  body.lab-still #replay,
+  body.lab-still #join-email,
+  body.lab-still .letter-sheet .lead { display: none !important; }
+  body.lab-still .letter-sheet {
+    padding: 1rem 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .still-mail { display: none; }
+  body.lab-still .email-sim { display: none !important; }
+  body.lab-still .letter-sheet { padding: 0; }
+  body.lab-still .still-mail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100vh;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  body.mode-party .still-mail { display: none; }
+  body.mode-card.lab-still:not(.capture):not(.render-full) { padding: 0; min-height: 100vh; }
+  .still-logo { width: 150px; height: auto; filter: brightness(0) invert(1); opacity: 0.95; }
+  .still-to {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    color: #f4ead2;
+  }
+  .still-to span {
+    margin-right: 0.4em;
+    font-family: system-ui, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #e0c06a;
+  }
+  .still-wrap {
+    position: relative;
+    display: block;
+    width: 600px;
+    max-width: 100%;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  }
+  .still-wrap img { display: block; width: 100%; height: auto; }
+  .still-text {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    max-width: 92%;
+    margin: 0;
+    white-space: nowrap;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    line-height: 1.2;
+    color: #f4ead2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+  .still-text em { font-size: 1.3em; }
+  .still-prize {
+    margin: 6px 0 -4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    color: #f4ead2;
+  }
+  .still-prize span {
+    margin-right: 0.5em;
+    font-family: system-ui, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e0c06a;
+  }
+  .still-meta {
+    margin: -6px 0 0;
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    color: rgba(244, 234, 210, 0.75);
+  }
+  .still-meta strong { color: #fd893c; font-weight: 700; }
+  .still-btn {
+    display: inline-block;
+    padding: 14px 26px;
+    background: #fd893c;
+    color: #002b63;
+    font-family: system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  html:has(body.gif-shot), body.browser-open.gif-shot { background: #fff !important; }
+  body.gif-shot::before, body.gif-shot::after { display: none !important; }
+  body.gif-shot.bare .stamp,
+  body.gif-shot.bare .seal,
+  body.gif-shot.bare .address { display: none !important; }
+  body.gif-shot.nostamp .stamp,
+  body.gif-shot.noaddr .address { display: none !important; }
+  body.browser-open.gif-shot .ab-switch,
+  body.browser-open.gif-shot .open-cta { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    body.browser-open .envelope *,
+    body.browser-open .open-cta { transition: none !important; }
+  }
+  body.browser-open.gv .envelope.settled .card {
+    z-index: 6;
+    transform: translateY(var(--center, 0px)) scale(var(--gv-scale, 1.1));
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+    transition: transform 1.1s cubic-bezier(.45, 0, .2, 1), box-shadow 1.1s ease;
+  }
+  body.browser-open.gv .settled .back,
+  body.browser-open.gv .settled .pocket,
+  body.browser-open.gv .settled .seal {
+    transform: translateY(70%);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(.45, 0, .2, 1), opacity 0.6s ease 0.25s;
+  }
+  body.browser-open.gv .settled .flap {
+    transform: translateY(70%) rotateX(180deg);
+    opacity: 0;
+    transition: transform 0.9s cubic-bezier(.45, 0, .2, 1), opacity 0.6s ease 0.25s;
+  }
+  body.mode-card.browser-open.gv .open-cta {
+    position: absolute;
+    left: 50%;
+    top: var(--cta-top, auto);
+    bottom: auto;
+    translate: -50% 0;
+    z-index: 8;
+    white-space: nowrap;
+  }
+  html:has(body.mode-card.browser-open.gv) { overflow: auto; scroll-behavior: smooth; }
+  body.mode-card.browser-open.gv:not(.capture):not(.render-full) {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+  body.browser-open.gv .open-cta { display: none !important; }
+  .gv-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  body.mode-card.browser-open.gv .party { display: block; }
+  body.browser-open.gv .party .hero { display: none; }
+  body.browser-open.gv .party .canva-card,
+  body.browser-open.gv .party .back-card { display: none; }
+  .ab-switch { display: none; }
+  body.mode-card.browser-open.ab .ab-switch {
+    display: flex;
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    z-index: 20;
+    font: 600 0.72rem/1 var(--font-sans);
+  }
+  .ab-switch a {
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .ab-switch a.is-on { background: #fff; color: var(--navy); }
+  body.browser-open:not(.rise):not(.gv) .envelope .card,
+  body.browser-open:not(.rise):not(.gv) .envelope.open .card {
+    transform: none;
+    clip-path: inset(0 0 var(--hide, calc(100% - min(92vw, 420px, 44vh) * 0.586)) 0);
+    transition: clip-path 1.1s cubic-bezier(.45, 0, .2, 1);
+  }
+  body.browser-open .envelope.settled .card { clip-path: inset(0 0 0 0); }
+  body.browser-open .settled .back,
+  body.browser-open .settled .pocket,
+  body.browser-open .settled .flap,
+  body.browser-open .settled .seal {
+    transform: translateY(var(--drop, 100%));
+    opacity: 0;
+    transition: transform 1.1s cubic-bezier(.45, 0, .2, 1), opacity 0.35s ease 0.75s;
+  }
+  body.browser-open .settled .flap {
+    transform: translateY(var(--drop, 100%)) rotateX(180deg);
+  }
+  body.mode-card.browser-open .open-cta {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    background: var(--peach);
+    color: var(--navy);
+    border: 0;
+    padding: 0.95rem 1.7rem;
+    font: 600 0.76rem/1 var(--font-sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  body.browser-open.cta-in .open-cta {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  body.mode-party .open-cta { display: none; }
   body.mode-card.lab-hybrid .email-sim,
   body.mode-card.lab-hybrid .stage { display: none; }
   body.mode-card.lab-hybrid .hybrid-sim { display: grid; }
@@ -310,7 +629,8 @@
   body.capture .hybrid-sim,
   body.render-full .hybrid-sim { display: none; }
   .email-still {
-    width: min(92vw, 480px);
+    width: 100%;
+    max-width: 100%;
   }
   .email-still button {
     display: block;
@@ -339,11 +659,7 @@
   .type-stage {
     display: none;
     position: relative;
-    width: min(720px, 94vw);
-  }
-  body.mode-card.lab-type {
-    align-items: start;
-    padding: 12.5rem 1rem 3rem;
+    width: 100%;
   }
   body.mode-card.lab-type .type-stage { display: block; }
   body.mode-party .type-stage,
@@ -424,7 +740,7 @@
   body.capture .email-still,
   body.render-full .email-still { display: none; }
   .email-sim {
-    width: min(92vw, 480px);
+    width: 100%;
     display: grid;
     justify-items: center;
     gap: 1.15rem;
@@ -454,16 +770,14 @@
   body.capture .stage { width: min(94vw, 640px); }
   body.capture .card { visibility: hidden; }
   button.replay {
-    position: fixed;
-    top: 1.25rem;
-    right: 1.25rem;
-    background: transparent;
-    color: var(--paper);
-    border: 1px solid rgba(244, 239, 230, 0.4);
-    padding: 0.45rem 0.8rem;
-    letter-spacing: 0.14em;
+    background: #fff;
+    color: #1c2430;
+    border: 1px solid #d5dbe3;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    font: 600 0.68rem/1 system-ui, sans-serif;
+    font: 650 0.68rem/1 var(--font-sans);
     cursor: pointer;
   }
   .stage {
@@ -1135,49 +1449,20 @@
 </head>
 <body>
   <div class="bg-field" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="gif-badge" id="gif-badge">
-    <div class="meta"><span id="gif-label">Retina GIF</span> · <strong id="gif-size">3.36 MB</strong></div>
-    <div class="note" id="gif-note">940×1248 · works in all email clients</div>
-    <div class="lab-tabs" id="lab-tabs">
-      <button type="button" data-mode="email" class="is-active">Email still</button>
-      <button type="button" data-mode="wide">Horizontal</button>
-      <button type="button" data-mode="type">HTML + GIF</button>
-      <button type="button" data-mode="retina">Retina GIF</button>
-      <button type="button" data-mode="cardimg">Card Img · Retina</button>
-      <button type="button" data-mode="1x">1× GIF</button>
-      <button type="button" data-mode="img-fade">Card Img + Env Fade</button>
-      <button type="button" data-mode="img-slide">Card Img + Env Slide</button>
-      <button type="button" data-mode="html-fade">HTML + Env Fade</button>
-    </div>
-  </div>
-  <button class="replay" type="button" id="replay">Replay</button>
-  <div class="email-still" id="email-still">
-    <button type="button" id="open-email" aria-label="Open the card">
-      <img src="./invite.jpg" alt="Happy holidays. You’re invited to The After Party." />
-    </button>
-  </div>
+  <main class="still-mail">
+    <img class="still-logo" src="../lipoderma-version/img/logos/lipoderma-logo.svg" alt="Lipoderma" />
+    <p class="still-to"><span>To</span> Dr. Avery Quinn</p>
+    <a class="still-wrap" href="?open=1" target="_blank" rel="noopener">
+      <img src="./envelope-still.jpg?v=6" alt="Happy holidays. You’re invited to The After Party." />
+      <p class="still-text">Happy holidays. You’re invited to<br /><em>The After Party.</em></p>
+    </a>
+    <p class="still-prize"><span>Grand prize</span> Two 10 cc jars of Lipoderma + a catered team lunch</p>
+    <a class="still-btn" href="?open=1" target="_blank" rel="noopener">Submit your before &amp; after photos</a>
+    <p class="still-meta"><strong>Entries close January 31</strong> · 12 entries so far</p>
+  </main>
   <section class="wide-card" id="wide-card">
     <img src="./holiday-card-wide.jpg" alt="Happy Holidays. The F-word of the season? Fortunate. You’re invited to The After Party." />
   </section>
-  <div class="type-stage" id="type-stage">
-    <img id="type-gif" src="./opening-type.gif" alt="" />
-    <div class="type-copy">
-      <p class="holidays">Happy Holidays</p>
-      <p class="fword">The F-word of the season?</p>
-      <p class="fortunate">Fortunate.</p>
-      <p class="aside">And for once, we’re not talking about fat.</p>
-      <p>We’re incredibly grateful for our provider partners and the patients you’ve helped rejuvenate this year.</p>
-      <p class="signoff">Happy holidays from all of us at Britecyte!</p>
-    </div>
-    <div class="ticket-words">
-      <p>You’re invited to</p>
-      <strong>The After Party</strong>
-    </div>
-  </div>
-  <div class="email-sim" id="email-sim">
-    <img id="email-gif" src="./opening.gif" alt="The After Party holiday card opening from its envelope" />
-    <button class="email-cta" type="button" id="join-email">Join The After Party</button>
-  </div>
   <div class="hybrid-sim" id="hybrid-sim">
     <div class="hybrid-card">
       <p class="kicker">Happy holidays!</p>
@@ -1230,6 +1515,11 @@
       <div class="seal">B</div>
     </div>
   </div>
+  <button class="open-cta" type="button" id="open-cta">Join The After Party</button>  <nav class="ab-switch" aria-label="Opening version">
+    <a href="?open=1&amp;style=a&amp;ab=1" id="ab-a">A · Envelope slides off</a>
+    <a href="?open=1&amp;style=rise&amp;ab=1" id="ab-b">B · Card rises out</a>
+    <a href="?open=1&amp;style=gv&amp;ab=1" id="ab-c">C · Greenvelope style</a>
+  </nav>
   <main class="party" id="party">
     <header class="hero">
       <button class="back-card" type="button" id="back">Back to the card</button>
@@ -1353,6 +1643,10 @@
           <textarea name="notes"></textarea>
         </label>
         <label class="check">
+          <input type="checkbox" name="rules" required />
+          <span>I’ve read the contest rules and photo guidelines above, and my photos follow them.</span>
+        </label>
+        <label class="check">
           <input type="checkbox" name="agree" required />
           <span>I confirm I have received consent from this patient for Britecyte to use these photos for marketing, including Lipoderma.com and social media, with credit to my practice.</span>
         </label>
@@ -1380,102 +1674,44 @@
   </main>
   <script>
     const envelope = document.getElementById("envelope");
-    const emailGif = document.getElementById("email-gif");
     const hybridGif = document.getElementById("hybrid-gif");
-    const gifLabelEl = document.getElementById("gif-label");
-    const gifSizeEl = document.getElementById("gif-size");
-    const gifNoteEl = document.getElementById("gif-note");
-    const labTabs = document.getElementById("lab-tabs");
     const body = document.body;
     body.classList.add("mode-card");
 
-    const MODES = {
-      email: { label: "Email invite", src: "./invite.jpg", note: "98 KB retina still in the email. Open the link for the Canva card." },
-      wide: { label: "Horizontal", src: "./opening-wide.gif", note: "Same envelope open, horizontal Canva card." },
-      type: { label: "HTML + GIF", src: "./opening-type.gif", note: "Words are HTML. The GIF is only the envelope, bubbles, and ticket." },
-      retina: { label: "Retina GIF", src: "./opening.gif", note: "940×1248 · 2× sharp · all email clients" },
-      cardimg: { label: "Card Img · Retina", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
-      "1x": { label: "1× GIF", src: "./opening-1x.gif", note: "470×624 · 1× width · all email clients" },
-      "img-fade": { label: "Card Img + Env Fade", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
-      "img-slide": { label: "Card Img + Env Slide", src: "./opening-card.gif", note: "Same retina open · holiday card as the paper" },
-      "html-fade": { label: "HTML + Env Fade", src: "./opening.gif", note: "Same retina open · HTML paper" }
-    };
-    let currentMode = "email";
-    let openTimer = 0;
-
-    function formatBytes(bytes) {
-      return bytes >= 1024 * 1024
-        ? `${(bytes / (1024 * 1024)).toFixed(2)} MB`
-        : `${Math.round(bytes / 1024)} KB`;
-    }
-
-    function updateBadge(modeKey) {
-      const cfg = MODES[modeKey];
-      gifLabelEl.textContent = cfg.label;
-      gifNoteEl.textContent = cfg.note;
-      if (!cfg.src) {
-        gifSizeEl.textContent = cfg.fixedSize;
-        return;
-      }
-      fetch(cfg.src, { method: "HEAD" }).then((res) => {
-        const bytes = Number(res.headers.get("content-length"));
-        if (bytes) gifSizeEl.textContent = formatBytes(bytes + (cfg.extraBytes || 0));
-      }).catch(() => {});
-    }
-
-    function setMode(modeKey) {
-      currentMode = modeKey;
-      clearTimeout(openTimer);
-      body.classList.remove("lab-css", "lab-hybrid", "lab-img", "lab-env-fade", "lab-env-slide", "lab-email", "lab-opened", "lab-wide");
-      if (modeKey === "email") body.classList.add("lab-email");
-      if (modeKey === "type") {
-        body.classList.add("lab-type");
-        document.getElementById("type-gif").src = `./opening-type.gif?r=${Date.now()}`;
-      }
-      labTabs.querySelectorAll("button").forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.mode === modeKey);
-      });
-      if (modeKey !== "email" && modeKey !== "type") emailGif.src = `${MODES[modeKey].src}?r=${Date.now()}`;
-      updateBadge(modeKey);
-    }
-
-    labTabs.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-mode]");
-      if (btn) setMode(btn.dataset.mode);
-    });
-    updateBadge("email");
-    body.classList.add("lab-email");
-
-    document.getElementById("open-email").addEventListener("click", openParty);
+    if (new URLSearchParams(location.search).get("open") !== "1") body.classList.add("lab-still");
 
     function play() {
-      if (!body.classList.contains("capture") && !body.classList.contains("render-full")) {
-        if (currentMode === "email" || currentMode === "type") {
-          if (currentMode === "type") document.getElementById("type-gif").src = `./opening-type.gif?r=${Date.now()}`;
-          body.classList.remove("lab-opened");
-          clearTimeout(openTimer);
-          return;
-        }
-        if (MODES[currentMode] && MODES[currentMode].src) {
-          emailGif.src = `${MODES[currentMode].src}?r=${Date.now()}`;
-          return;
-        }
-      }
       envelope.classList.remove("open");
       void envelope.offsetWidth;
       requestAnimationFrame(() => {
         requestAnimationFrame(() => envelope.classList.add("open"));
       });
     }
-    document.getElementById("replay").addEventListener("click", play);
     function openParty() {
       body.classList.remove("mode-card");
       body.classList.add("mode-party");
       window.scrollTo(0, 0);
     }
-    document.getElementById("join-email").addEventListener("click", openParty);
     document.getElementById("join-hybrid").addEventListener("click", openParty);
-    const params = new URLSearchParams(location.search);
+      const params = new URLSearchParams(location.search);
+    if (params.get("open") === "1") body.classList.add("browser-open", "lab-img");
+    const riseStyle = params.get("style") === "rise";
+    const gvStyle = params.get("style") === "gv" || (params.get("open") === "1" && !params.get("style"));
+    if (params.get("ab") !== null) body.classList.add("ab");
+    if (gvStyle && params.get("open") === "1") {
+      const hero = document.createElement("section");
+      hero.className = "gv-hero";
+      const stageEl = document.querySelector(".stage");
+      stageEl.before(hero);
+      hero.append(stageEl, document.getElementById("open-cta"));
+    }
+    if (riseStyle) body.classList.add("rise");
+    if (gvStyle) body.classList.add("gv");
+    if (params.get("shot") !== null) body.classList.add("gif-shot");
+    if (params.get("bare") !== null) body.classList.add("bare");
+    if (params.get("nostamp") !== null) body.classList.add("nostamp");
+    if (params.get("noaddr") !== null) body.classList.add("noaddr");
+    document.getElementById(gvStyle ? "ab-c" : riseStyle ? "ab-b" : "ab-a").classList.add("is-on");
     const to = params.get("to");
     if (to !== null) envelope.querySelector(".address strong").textContent = to;
     const at = params.get("at");
@@ -1492,7 +1728,6 @@
         if (body.classList.contains("capture")) setTimeout(play, 900);
         return;
       }
-      document.getElementById("replay").style.display = "none";
       const ms = Number(at);
       if (ms > 0) envelope.classList.add("open");
       const freeze = document.createElement("style");
@@ -1536,6 +1771,95 @@
       if (!artImg) { go(); return; }
       if (artImg.complete && artImg.naturalWidth) go();
       else artImg.addEventListener("load", go, { once: true });
+    }
+    const browserOpen = params.get("open") === "1";
+    function runBrowserOpen() {
+      const stage = document.querySelector(".stage");
+      if (gvStyle) {
+        const gvCard = envelope.querySelector(".card");
+        const e = envelope.offsetHeight;
+        const ch = gvCard.offsetHeight;
+        const cw = gvCard.offsetWidth;
+        const vh = innerHeight;
+        const scale = Math.min((0.78 * vh) / ch, (0.88 * innerWidth) / cw);
+        const finalH = ch * scale;
+        const groupTop = Math.max(0.02 * vh, 0.8 * vh - finalH);
+        const heroEl = document.querySelector(".gv-hero");
+        if (heroEl) heroEl.style.minHeight = `${Math.round(groupTop + finalH + 0.02 * vh)}px`;
+        const naturalTop = gvCard.getBoundingClientRect().top + scrollY;
+        const shift = groupTop + finalH / 2 - (naturalTop + ch / 2);
+        envelope.style.setProperty("--center", `${shift}px`);
+        envelope.style.setProperty("--gv-scale", scale.toFixed(3));
+        body.style.setProperty("--cta-top", `${Math.round(groupTop + finalH + 18)}px`);
+        const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const steps = reduced
+          ? [[0, () => envelope.classList.add("open", "settled")], [0, () => body.classList.add("cta-in")]]
+          : [
+              [600, () => envelope.classList.add("open")],
+              [2100, () => envelope.classList.add("settled")],
+              [2900, () => body.classList.add("cta-in")],
+              [3400, () => envelope.classList.add("done")]
+            ];
+        if (params.get("seek") !== null) {
+          window.__gvSeek = (T) => {
+            for (const [s, run] of steps) {
+              if (s > T) break;
+              document.getAnimations().forEach((a) => { a.currentTime = Math.max(0, s - a.__s); });
+              run();
+              document.getAnimations().forEach((a) => {
+                if (a.__s === undefined) { a.__s = s; a.pause(); }
+              });
+            }
+            document.getAnimations().forEach((a) => { a.currentTime = Math.max(0, T - a.__s); });
+          };
+          window.__gvSeek(Number(params.get("seek")));
+          return;
+        }
+        const ready = artImg && artImg.decode ? artImg.decode().catch(() => {}) : Promise.resolve();
+        ready.then(() => {
+          const start = performance.now();
+          if (params.get("trace") !== null) {
+            window.__samples = [];
+            const rec = (now) => {
+              const r = gvCard.getBoundingClientRect();
+              window.__samples.push([Math.round(now - start), Math.round(r.top), Math.round(r.bottom)]);
+              if (now - start < 4200) requestAnimationFrame(rec);
+            };
+            requestAnimationFrame(rec);
+          }
+          let i = 0;
+          const tick = (now) => {
+            while (i < steps.length && now - start >= steps[i][0]) steps[i++][1]();
+            if (i < steps.length) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+        return;
+      }
+      if (riseStyle) {
+        setTimeout(() => envelope.classList.add("open"), 900);
+        setTimeout(() => body.classList.add("cta-in"), 2700);
+        return;
+      }
+      const card = envelope.querySelector(".card");
+      const envH = envelope.offsetHeight;
+      const cardTop = envH * 0.05;
+      const cardH = card.offsetHeight;
+      stage.style.height = `${cardTop + cardH}px`;
+      envelope.style.setProperty("--hide", `${Math.max(0, cardH - (envH - cardTop))}px`);
+      envelope.style.setProperty("--drop", `${cardTop + cardH + 20}px`);
+      setTimeout(() => envelope.classList.add("open"), 900);
+      setTimeout(() => envelope.classList.add("settled"), 2000);
+      setTimeout(() => body.classList.add("cta-in"), 3100);
+    }
+    if (browserOpen) {
+      body.classList.add("browser-open", "lab-img");
+      document.getElementById("open-cta").addEventListener("click", () => {
+        if (gvStyle) document.getElementById("party").scrollIntoView({ behavior: "smooth" });
+        else showParty();
+      });
+      if (document.readyState === "complete") whenArtReady(runBrowserOpen);
+      else window.addEventListener("load", () => whenArtReady(runBrowserOpen));
     }
     if (document.readyState === "complete") whenArtReady(applyCaptureFrame);
     else window.addEventListener("load", () => whenArtReady(applyCaptureFrame));
@@ -1616,6 +1940,7 @@
         const span = daysBetween(parseDate(form.beforeDate.value), parseDate(form.afterDate.value));
         if (span < 30) problems.push("The after photo needs to be at least 30 days after the before photo.");
       }
+      if (!form.rules.checked) problems.push("Confirm you’ve read the contest rules.");
       if (!form.agree.checked) problems.push("Confirm you have the patient’s consent.");
       if (problems.length) {
         errors.innerHTML = problems.map((item) => "<li>" + item + "</li>").join("");
