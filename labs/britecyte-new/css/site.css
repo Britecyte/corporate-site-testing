@@ -551,13 +551,24 @@ svg {
   left: 26%;
   z-index: 0;
   margin: 0;
+  overflow: hidden;
+  display: flex;
   white-space: nowrap;
   font: 700 clamp(3rem, 7.2vw, 7.2rem) / 1 var(--font-sans);
   letter-spacing: -0.045em;
   text-transform: uppercase;
   color: rgba(35, 48, 81, 0.07);
   pointer-events: none;
-  transform: translateX(calc(var(--hero-shift, 0) * -7vw));
+  animation: hero-ticker 45s linear infinite;
+}
+
+.hero-ghost .ticker-set {
+  white-space: nowrap;
+}
+
+@keyframes hero-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .hero-copy {
@@ -886,14 +897,20 @@ svg {
 
 .heritage-track {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.16em 0.58em;
-  width: fit-content;
+  width: max-content;
   margin-top: 0.25em;
   color: #566280;
   font: 700 clamp(1.15rem, 5vw, 4.1rem) / 1.18 var(--font-sans);
   letter-spacing: -0.035em;
   text-transform: uppercase;
+  animation: heritage-ticker 40s linear infinite;
+}
+
+@keyframes heritage-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .heritage-track li {
@@ -907,25 +924,6 @@ svg {
   width: 0.12em;
   aspect-ratio: 1;
   background: var(--rust);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .heritage.is-scroll-linked::after {
-    content: "";
-    display: block;
-    height: clamp(9rem, 32svh, 18rem);
-  }
-  .heritage.is-scroll-linked .heritage-stage {
-    position: sticky;
-    top: var(--header-h);
-  }
-  .heritage.is-scroll-linked .heritage-track {
-    width: max-content;
-    flex-wrap: nowrap;
-    font-size: clamp(2.1rem, 4.9vw, 4.1rem);
-    --ticker-travel: clamp(0, (var(--heritage-progress, 0) - 0.14) / 0.72, 1);
-    transform: translateX(calc(min(0px, 100cqw - 100%) * var(--ticker-travel)));
-  }
 }
 
 /* ---------- Practice ---------- */
@@ -2385,6 +2383,11 @@ svg {
     transition-duration: 0.001ms !important;
   }
   .hero-ghost { transform: none; }
+  .hero-ghost,
+  .heritage-track {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* ---------- Responsive tuning ---------- */

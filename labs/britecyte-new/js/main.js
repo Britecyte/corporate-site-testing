@@ -16,10 +16,6 @@ function initHeader() {
     .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
     .filter((item) => item.el);
   const sciencePlatform = REDUCED ? null : document.querySelector("[data-scroll-progress]");
-  const heritage = document.querySelector("[data-heritage]");
-  const heritageStage = heritage?.querySelector("[data-heritage-stage]");
-  const heroTicker = document.querySelector("[data-hero-ticker]");
-  if (heritageStage) heritage.classList.add("is-scroll-linked");
 
   let ticking = false;
   const update = () => {
@@ -36,11 +32,6 @@ function initHeader() {
     }
     navLinks.forEach((a) => a.classList.toggle("is-current", a === current));
 
-    if (heroTicker) {
-      const shift = Math.max(0, Math.min(1, window.scrollY / Math.max(1, window.innerHeight)));
-      heroTicker.style.setProperty("--hero-shift", shift.toFixed(3));
-    }
-
     if (sciencePlatform) {
       const { top, height } = sciencePlatform.getBoundingClientRect();
       const start = window.innerHeight * 0.88;
@@ -49,12 +40,6 @@ function initHeader() {
       sciencePlatform.style.setProperty("--science-progress", progress.toFixed(3));
     }
 
-    if (heritageStage && !motionPreference.matches) {
-      const { top, height } = heritage.getBoundingClientRect();
-      const travel = Math.max(1, height - heritageStage.offsetHeight);
-      const progress = Math.max(0, Math.min(1, (header.offsetHeight - top) / travel));
-      heritage.style.setProperty("--heritage-progress", progress.toFixed(3));
-    }
   };
 
   const onScroll = () => {
