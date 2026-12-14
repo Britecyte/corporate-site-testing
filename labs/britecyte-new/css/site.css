@@ -995,14 +995,19 @@ svg {
 }
 
 /* ---------- Journey ---------- */
-.section--journey .h2 {
-  max-width: 18ch;
+.section-head--journey {
+  gap: 1.15rem;
+  margin-bottom: clamp(1.75rem, 4svh, 2.5rem);
 }
 
-@media (min-width: 58rem) {
-  .section--journey .section-head--split {
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  }
+.section--journey .h2 {
+  max-width: 24ch;
+}
+
+.section-head--journey .section-head-copy {
+  max-width: 62ch;
+}
+  max-width: 62ch;
 }
 
 .journey-controls {
