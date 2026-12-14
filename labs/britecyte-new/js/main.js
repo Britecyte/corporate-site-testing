@@ -15,7 +15,6 @@ function initHeader() {
   const sections = navLinks
     .map((a) => ({ link: a, el: document.querySelector(a.getAttribute("href")) }))
     .filter((item) => item.el);
-  const sciencePlatform = REDUCED ? null : document.querySelector("[data-scroll-progress]");
 
   let ticking = false;
   const update = () => {
@@ -31,15 +30,6 @@ function initHeader() {
       }
     }
     navLinks.forEach((a) => a.classList.toggle("is-current", a === current));
-
-    if (sciencePlatform) {
-      const { top, height } = sciencePlatform.getBoundingClientRect();
-      const start = window.innerHeight * 0.88;
-      const travel = Math.min(height, window.innerHeight * 0.6);
-      const progress = Math.max(0, Math.min(1, (start - top) / travel));
-      sciencePlatform.style.setProperty("--science-progress", progress.toFixed(3));
-    }
-
   };
 
   const onScroll = () => {
@@ -56,6 +46,18 @@ function initHeader() {
 function initScrollReveals() {
   if (REDUCED || !("IntersectionObserver" in window)) return;
 
+  const targets = Array.from(
+    document.querySelectorAll(
+      ".section-head > *, .approach-head, .approach-body, .approach-principles li, " +
+      ".purpose-card, .stat-strip, .practice-tile, .journey-controls, .journey-rail, " +
+      ".team-card, .pipeline-shell, .science-detail, " +
+      ".journal-shell, .contact-intro, .contact-card"
+    )
+  );
+
+  targets.forEach((el) => el.setAttribute("data-reveal", ""));
+  document.documentElement.classList.add("js-reveal");
+
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -65,14 +67,9 @@ function initScrollReveals() {
       });
       observer.unobserve(entry.target);
     }
-  }, { rootMargin: "0px 0px -6% 0px" });
+  }, { rootMargin: "0px 0px -4% 0px", threshold: 0.05 });
 
-  document.querySelectorAll(
-    ".section-head > *, .approach-head, .approach-body, .approach-principles li, " +
-    ".purpose-card, .stat-strip, .practice-tile, .journey-controls, .journey-rail, " +
-    ".team-card, .pipeline-controls, .pipeline-shell, .science-figure, .science-detail, " +
-    ".journal-shell, .contact-intro, .contact-card"
-  ).forEach((element) => observer.observe(element));
+  targets.forEach((element) => observer.observe(element));
 }
 
 function countUp(counter) {
@@ -132,7 +129,7 @@ function initTeam() {
 
     const bio = card.querySelector(".team-bio");
     const name = card.querySelector(".team-name")?.textContent?.trim();
-    const monogram = card.querySelector(".team-monogram")?.textContent?.trim();
+    const monogram = card.querySelector(".team-monogram")?.textContent?.trim() || bio?.dataset.monogram;
     if (bio && name) {
       const heading = document.createElement("span");
       heading.className = "team-bio-name";
@@ -192,14 +189,31 @@ function initScience() {
   if (open) platform.dataset.step = open.dataset.step;
 }
 
-/* ── Interactive Pipeline Matrix + Stage Filter ──────────── */
+/* ── Interactive Pipeline Matrix + Mobile Carousel ───────── */
 function initPipeline() {
   const root = document.querySelector("[data-pipeline]");
   if (!root) return;
 
   const tabs = Array.from(root.querySelectorAll("[data-pipe-tab]"));
   const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-  const filters = Array.from(document.querySelectorAll("[data-pipe-filter]"));
+  const rail = root.querySelector(".pipe-dossier");
+  const prevBtn = document.querySelector("[data-pipe-prev]");
+  const nextBtn = document.querySelector("[data-pipe-next]");
+  const countEl = document.querySelector("[data-pipe-count]");
+
+  let activeIdx = 0;
+
+  const updateCount = (idx) => {
+    activeIdx = Math.max(0, Math.min(panels.length - 1, idx));
+    if (countEl) countEl.textContent = `${activeIdx + 1} / ${panels.length}`;
+  };
+
+  const scrollRailTo = (idx) => {
+    updateCount(idx);
+    if (!rail || !panels[activeIdx]) return;
+    const left = panels[activeIdx].getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+    rail.scrollTo({ left, behavior: REDUCED ? "auto" : "smooth" });
+  };
 
   const selectByKey = (key, focus = false) => {
     tabs.forEach((tab, i) => {
@@ -207,53 +221,67 @@ function initPipeline() {
       tab.setAttribute("aria-selected", String(on));
       tab.tabIndex = on ? 0 : -1;
       panels[i]?.classList.toggle("is-active", on);
-      if (on && focus) tab.focus();
+      if (on) {
+        updateCount(i);
+        if (focus) tab.focus();
+      }
     });
   };
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => selectByKey(tab.dataset.pipeTab));
     tab.addEventListener("keydown", (e) => {
-      const visible = tabs.filter((t) => !t.hidden);
-      const pos = visible.indexOf(tab);
+      const pos = tabs.indexOf(tab);
       if (pos === -1) return;
       if (e.key === "ArrowDown" || e.key === "ArrowRight") {
         e.preventDefault();
-        selectByKey(visible[(pos + 1) % visible.length].dataset.pipeTab, true);
+        selectByKey(tabs[(pos + 1) % tabs.length].dataset.pipeTab, true);
       } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
         e.preventDefault();
-        selectByKey(visible[(pos - 1 + visible.length) % visible.length].dataset.pipeTab, true);
+        selectByKey(tabs[(pos - 1 + tabs.length) % tabs.length].dataset.pipeTab, true);
       }
     });
   });
 
-  filters.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const stage = btn.dataset.pipeFilter;
-      filters.forEach((b) => b.classList.toggle("is-active", b === btn));
-      let firstVisible = null;
-      let activeStillVisible = false;
-      tabs.forEach((tab) => {
-        const show = stage === "all" || tab.dataset.stage === stage;
-        tab.hidden = !show;
-        if (show && !firstVisible) firstVisible = tab;
-        if (show && tab.getAttribute("aria-selected") === "true") activeStillVisible = true;
-      });
-      if (!activeStillVisible && firstVisible) {
-        selectByKey(firstVisible.dataset.pipeTab);
-      }
-    });
-  });
+  prevBtn?.addEventListener("click", () => scrollRailTo(activeIdx - 1));
+  nextBtn?.addEventListener("click", () => scrollRailTo(activeIdx + 1));
+
+  if (rail) {
+    let scrollTimer = 0;
+    rail.addEventListener(
+      "scroll",
+      () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          let closest = 0;
+          let minD = Infinity;
+          panels.forEach((panel, i) => {
+            if (!panel) return;
+            const left = panel.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+            const d = Math.abs(left - rail.scrollLeft);
+            if (d < minD) {
+              minD = d;
+              closest = i;
+            }
+          });
+          updateCount(closest);
+        }, 90);
+      },
+      { passive: true }
+    );
+  }
 
   // External footer/link shortcut to jump to a specific pipeline product
   document.querySelectorAll("[data-jump-pipe]").forEach((link) => {
     link.addEventListener("click", () => {
       const key = link.dataset.jumpPipe;
-      const allBtn = document.querySelector('[data-pipe-filter="all"]');
-      allBtn?.click();
       selectByKey(key);
+      const idx = tabs.findIndex((t) => t.dataset.pipeTab === key);
+      if (idx >= 0) scrollRailTo(idx);
     });
   });
+
+  updateCount(0);
 }
 
 /* ── Interactive Journey Timeline Rail ───────────────────── */
@@ -457,16 +485,21 @@ function esc(str) {
 function initJournal() {
   const reader = document.querySelector("[data-journal-reader]");
   const list = document.querySelector("[data-journal-list]");
+  const rail = document.querySelector("[data-journal-rail]");
+  const prevBtn = document.querySelector("[data-journal-prev]");
+  const nextBtn = document.querySelector("[data-journal-next]");
+  const countEl = document.querySelector("[data-journal-count]");
   const filterBtns = Array.from(document.querySelectorAll("[data-journal-filter]"));
   if (!reader || !list) return;
 
   let filter = "all";
   let selectedId = JOURNAL_ITEMS[0].id;
+  let railIdx = 0;
 
-  const renderReader = (item) => {
+  const cardMarkup = (item) => {
     const isPub = item.kind === "publication";
     const paras = item.body.map((p) => `<p>${esc(p)}</p>`).join("");
-    reader.innerHTML = `
+    return `
       <div class="journal-reader-meta">
         <span class="journal-tag ${isPub ? "journal-tag--pub" : ""}">${esc(item.tag)}</span>
         <span class="journal-date">${esc(item.dateLabel)}</span>
@@ -479,6 +512,26 @@ function initJournal() {
         </a>
       </div>
     `;
+  };
+
+  const renderReader = (item) => {
+    reader.innerHTML = cardMarkup(item);
+  };
+
+  const updateRailCount = (idx) => {
+    const cards = rail ? Array.from(rail.querySelectorAll(".journal-card")) : [];
+    railIdx = Math.max(0, Math.min(cards.length - 1, idx));
+    if (countEl) countEl.textContent = cards.length ? `${railIdx + 1} / ${cards.length}` : "0 / 0";
+  };
+
+  const scrollRailTo = (idx) => {
+    if (!rail) return;
+    const cards = Array.from(rail.querySelectorAll(".journal-card"));
+    updateRailCount(idx);
+    const target = cards[railIdx];
+    if (!target) return;
+    const left = target.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+    rail.scrollTo({ left, behavior: REDUCED ? "auto" : "smooth" });
   };
 
   const renderList = () => {
@@ -501,6 +554,14 @@ function initJournal() {
       )
       .join("");
 
+    if (rail) {
+      rail.innerHTML = visible
+        .map((item) => `<article class="journal-card">${cardMarkup(item)}</article>`)
+        .join("");
+      rail.scrollTo({ left: 0, behavior: "auto" });
+      updateRailCount(0);
+    }
+
     list.querySelectorAll("[data-journal-id]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedId = btn.dataset.journalId;
@@ -515,6 +576,34 @@ function initJournal() {
     const activeItem = visible.find((i) => i.id === selectedId) || visible[0];
     if (activeItem) renderReader(activeItem);
   };
+
+  prevBtn?.addEventListener("click", () => scrollRailTo(railIdx - 1));
+  nextBtn?.addEventListener("click", () => scrollRailTo(railIdx + 1));
+
+  if (rail) {
+    let scrollTimer = 0;
+    rail.addEventListener(
+      "scroll",
+      () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(() => {
+          const cards = Array.from(rail.querySelectorAll(".journal-card"));
+          let closest = 0;
+          let minD = Infinity;
+          cards.forEach((card, i) => {
+            const left = card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+            const d = Math.abs(left - rail.scrollLeft);
+            if (d < minD) {
+              minD = d;
+              closest = i;
+            }
+          });
+          updateRailCount(closest);
+        }, 90);
+      },
+      { passive: true }
+    );
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
