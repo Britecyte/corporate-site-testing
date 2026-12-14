@@ -563,7 +563,7 @@ svg {
 }
 
 .hero-ghost .ticker-set {
-  white-space: nowrap;
+  white-space: pre-line;
 }
 
 @keyframes hero-ticker {
@@ -914,9 +914,8 @@ svg {
 }
 
 .heritage-track li {
-  display: flex;
-  align-items: center;
-  gap: 0.58em;
+  display: block;
+  white-space: pre-line;
 }
 
 .heritage-track li + li::before {
