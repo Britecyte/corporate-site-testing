@@ -518,8 +518,8 @@ svg {
   padding-bottom: clamp(2.5rem, 6svh, 4.5rem);
   background:
     var(--paper-grain),
-    linear-gradient(118deg, transparent 30%, rgba(255, 255, 255, 0.42) 46%, transparent 64%),
-    radial-gradient(ellipse at 82% 4%, #fffbf7, transparent 58%),
+    linear-gradient(104deg, rgba(255, 251, 247, 0.92) 0%, rgba(248, 234, 217, 0.78) 44%, rgba(238, 212, 184, 0.24) 76%, rgba(238, 212, 184, 0.14) 100%),
+    url("../assets/hero-jar.jpg") 78% center / cover no-repeat,
     linear-gradient(126deg, #fffbf7 0%, #f8ead9 62%, #eed4b8 100%);
 }
 
@@ -692,7 +692,7 @@ svg {
 }
 
 .approach-head h2 {
-  max-width: 12ch;
+  max-width: 14ch;
 }
 
 .approach-pull {
@@ -764,13 +764,18 @@ svg {
 }
 
 .purpose-head {
-  max-width: 50rem;
+  max-width: none;
+}
+
+.purpose-head .h2 {
+  text-wrap: initial;
 }
 
 .purpose-grid {
   display: grid;
   gap: clamp(0.85rem, 1.6vw, 1.25rem);
-  margin-top: clamp(2.5rem, 6svh, 4.25rem);
+  margin-top: clamp(1.75rem, 3.5svh, 2.5rem);
+  align-items: stretch;
 }
 
 @media (min-width: 48rem) {
@@ -821,7 +826,7 @@ svg {
 
 /* ---------- Who we are ---------- */
 .section--about .h2 {
-  max-width: 15ch;
+  max-width: none;
 }
 
 .stat-strip {
@@ -892,9 +897,9 @@ svg {
   gap: clamp(0.85rem, 1.5vw, 1.25rem);
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 46rem) {
   .practice-grid {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -996,24 +1001,32 @@ svg {
 
 /* ---------- Journey ---------- */
 .section--journey .h2 {
-  max-width: 18ch;
+  font-size: clamp(2.15rem, 1.35rem + 2.4vw, 3.6rem);
+  max-width: none;
 }
 
-@media (min-width: 58rem) {
+@media (min-width: 62rem) {
   .section--journey .section-head--split {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     align-items: end;
   }
-}
-  max-width: 62ch;
 }
 
 .journey-controls {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.5rem;
+}
+
+.journey-scroll-hint {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
 }
 
 .journey-years {
@@ -1134,9 +1147,28 @@ svg {
 }
 
 /* ---------- Team ---------- */
+.section-head--team {
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
 .section--team .h2 {
-  max-width: 21ch;
-  font-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.75rem);
+  max-width: none;
+  font-size: clamp(1.9rem, 1.2rem + 2vw, 3.15rem);
+  line-height: 1.08;
+  text-wrap: initial;
+}
+
+@media (min-width: 54rem) {
+  .section-head--team .section-head-copy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2.75rem;
+  }
+}
+
+@media (min-width: 58rem) and (max-width: 61.99rem) {
+  .section--journey .section-head--split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .team-grid {
@@ -1778,7 +1810,8 @@ svg {
 }
 
 .pipeline-head h2 {
-  max-width: 12ch;
+  font-size: clamp(2.15rem, 1.35rem + 2.4vw, 3.65rem);
+  text-wrap: initial;
 }
 
 .pipeline-head .section-head-copy {
@@ -1792,13 +1825,24 @@ svg {
 
 @media (min-width: 58rem) {
   .pipeline-head {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   }
 }
 
 .section--news .h2 {
   max-width: none;
   padding-inline-end: 0.1em;
+}
+
+@media (min-width: 48rem) {
+  .section--news .section-head--split {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .section--news .filter-pills--journal {
+    justify-self: end;
+    align-self: end;
+  }
 }
 
 .journal-shell {
