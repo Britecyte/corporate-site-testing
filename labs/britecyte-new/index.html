@@ -11,7 +11,9 @@
   <link rel="preload" as="image" href="../../britecyte/assets/logos/britecyte-logo.png" />
   <link rel="preload" as="font" type="font/woff" href="../../britecyte/assets/fonts/BodoniFLF-Bold.woff" crossorigin />
   <link rel="preload" as="font" type="font/ttf" href="../../britecyte/assets/fonts/OpenSauceSans-Regular.ttf" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=40" />
+  <link rel="stylesheet" href="css/site.css?v=80" />
+  <link rel="stylesheet" href="css/art-lab.css?v=30" />
+  <script type="module" src="js/art-lab.js?v=26"></script>
 </head>
 <body>
 
@@ -26,7 +28,7 @@
       <a href="#about">Who We Are</a>
       <a href="#journey">Journey</a>
       <a href="#team">Team</a>
-      <a href="#science">Science</a>
+      <a href="science.html">Science</a>
       <a href="#pipeline">Pipeline</a>
       <a href="#news">News</a>
       <a href="#contact">Contact</a>
@@ -46,7 +48,7 @@
   <a href="#about">Who We Are</a>
   <a href="#journey">Journey</a>
   <a href="#team">Team</a>
-  <a href="#science">Science</a>
+  <a href="science.html">Science</a>
   <a href="#pipeline">Pipeline</a>
   <a href="#news">News &amp; Publications</a>
   <a href="#contact">Contact</a>
@@ -56,24 +58,6 @@
 
   <!-- ── Hero ─────────────────────────────────────────────── -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <div class="hero-ghost" aria-hidden="true">
-      <span class="ticker-set">
-        <span class="ticker-item">Repair</span>
-        <span class="ticker-item">Rebuild</span>
-        <span class="ticker-item">Restore <em>What’s Yours<sup>™</sup></em></span>
-        <span class="ticker-item">Repair</span>
-        <span class="ticker-item">Rebuild</span>
-        <span class="ticker-item">Restore <em>What’s Yours<sup>™</sup></em></span>
-      </span>
-      <span class="ticker-set" aria-hidden="true">
-        <span class="ticker-item">Repair</span>
-        <span class="ticker-item">Rebuild</span>
-        <span class="ticker-item">Restore <em>What’s Yours<sup>™</sup></em></span>
-        <span class="ticker-item">Repair</span>
-        <span class="ticker-item">Rebuild</span>
-        <span class="ticker-item">Restore <em>What’s Yours<sup>™</sup></em></span>
-      </span>
-    </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 class="display h1 hero-title" id="hero-title">Restore <em>What’s Yours<sup>™</sup></em></h1>
@@ -84,15 +68,14 @@
         </p>
         <div class="hero-actions">
           <a class="btn" href="#pipeline">Explore Our Products <span aria-hidden="true">↗</span></a>
-          <a class="btn btn--ghost" href="#science">Our Science</a>
+          <a class="btn btn--ghost" href="science.html">Our Science</a>
         </div>
       </div>
       <p class="hero-byline">
-        <span>650+ patients restored</span>
-        <span>Two commercial products</span>
-        <span>FDA IND-cleared knee OA program</span>
+        <span>1000+ patients restored</span>
       </p>
     </div>
+    <p class="hero-art-note">Placeholder for a microscope photo</p>
   </section>
 
   <!-- ── A Different Approach ─────────────────────────────── -->
@@ -113,7 +96,7 @@
             develop therapies that aim to move beyond symptom management toward solutions designed
             to repair, rebuild, and restore.
           </p>
-          <a class="arrow-link" href="#science">Discover our approach <span aria-hidden="true">→</span></a>
+          <a class="arrow-link" href="science.html">Discover our approach <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
@@ -215,7 +198,7 @@
       </div>
 
       <div class="practice-grid">
-        <a class="practice-tile practice-tile--tech" href="#science">
+        <a class="practice-tile practice-tile--tech" href="science.html">
           <span class="practice-content">
             <span class="practice-kicker">Our technology</span>
             <span class="practice-title display">Nature is a pretty good <em>R&amp;D partner.</em></span>
@@ -374,7 +357,8 @@
         </div>
       </div>
 
-      <ul class="team-grid" aria-label="Britecyte leadership">
+      <h3 class="team-group-title">Board of Directors</h3>
+      <ul class="team-grid" aria-label="Board of Directors">
         <li>
           <article class="team-card" data-team-card>
             <button type="button" class="team-trigger" aria-expanded="false" aria-controls="bio-peter">
@@ -383,6 +367,7 @@
               </span>
               <span class="team-caption">
                 <span class="team-name">Peter Friedli</span>
+                <span class="team-credentials"></span>
                 <span class="team-role">Chairman &amp; Co-Founder</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
                 <span class="visually-hidden">Read biography</span>
@@ -407,6 +392,7 @@
               </span>
               <span class="team-caption">
                 <span class="team-name">Valerie Friedli</span>
+                <span class="team-credentials"></span>
                 <span class="team-role">Board Member &amp; Investor</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
                 <span class="visually-hidden">Read biography</span>
@@ -433,7 +419,7 @@
               <span class="team-caption">
                 <span class="team-name">Samson Tom</span>
                 <span class="team-credentials">PhD, MBA</span>
-                <span class="team-role">President &amp; CEO, Co-Founder</span>
+                <span class="team-role">Co-Founder, President &amp; CEO</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
                 <span class="visually-hidden">Read biography</span>
               </span>
@@ -445,7 +431,7 @@
                 tissue-based products — including serving as President and CEO of Osiris
                 Therapeutics through its acquisition by Smith+Nephew.
               </p>
-              <span class="team-bio-mark">President &amp; CEO, Co-Founder</span>
+              <span class="team-bio-mark">Co-Founder, President &amp; CEO</span>
             </div>
           </article>
         </li>
@@ -475,7 +461,10 @@
             </div>
           </article>
         </li>
+      </ul>
 
+      <h3 class="team-group-title">The people making it happen.</h3>
+      <ul class="team-grid" aria-label="The team">
         <li>
           <article class="team-card" data-team-card>
             <button type="button" class="team-trigger" aria-expanded="false" aria-controls="bio-molly">
@@ -484,6 +473,7 @@
               </span>
               <span class="team-caption">
                 <span class="team-name">Molly Saunders</span>
+                <span class="team-credentials"></span>
                 <span class="team-role">VP, Customer Engagement</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
                 <span class="visually-hidden">Read biography</span>
@@ -509,6 +499,7 @@
               </span>
               <span class="team-caption">
                 <span class="team-name">Lisa Rodemann</span>
+                <span class="team-credentials"></span>
                 <span class="team-role">Director, Customer Experience</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
                 <span class="visually-hidden">Read biography</span>
@@ -525,62 +516,77 @@
             </div>
           </article>
         </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">M</span></span>
+              <span class="team-caption">
+                <span class="team-name">Monica</span>
+                <span class="team-credentials"></span>
+                <span class="team-role">Sales Leader</span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">A</span></span>
+              <span class="team-caption">
+                <span class="team-name">Alexander</span>
+                <span class="team-credentials"></span>
+                <span class="team-role">Lead Software Engineer and Growth Strategist</span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">K</span></span>
+              <span class="team-caption">
+                <span class="team-name">Kait</span>
+                <span class="team-credentials"></span>
+                <span class="team-role">Client Relations Specialist</span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">P</span></span>
+              <span class="team-caption">
+                <span class="team-name">Paula</span>
+                <span class="team-credentials"></span>
+                <span class="team-role">Clinical Training Specialist</span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">SL</span></span>
+              <span class="team-caption">
+                <span class="team-name">Stuart Lindquist</span>
+                <span class="team-credentials">MSBME, PMP</span>
+                <span class="team-role">Systems Architecture</span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
       </ul>
-    </div>
-  </section>
-
-  <!-- ── Science / Technology ─────────────────────────────── -->
-  <section class="section section--science" id="science" aria-labelledby="science-title">
-    <div class="wrap">
-      <div class="section-head section-head--split">
-        <div>
-          <h2 class="display h2" id="science-title">A breakthrough in <em>adipose science.</em></h2>
-        </div>
-        <div class="section-head-copy">
-          <p class="lede">
-            Adipose tissue is more than a source of volume. It provides structural support,
-            cushioning, protection, and plays an important role in the body’s biological processes.
-          </p>
-          <p>
-            Its potential in regenerative medicine has historically been limited by the challenges
-            associated with harvesting, processing, and transplanting native adipose tissue.
-            Britecyte’s proprietary technology is designed to overcome these limitations.
-          </p>
-        </div>
-      </div>
-
-      <div class="science-platform" data-scroll-progress data-science-platform data-step="1">
-        <div class="science-detail">
-          <ol class="science-principles">
-            <li>
-              <details name="science-principles" data-step="1" open>
-                <summary><span class="mono" aria-hidden="true">01</span><span>Preserving What Nature Built</span></summary>
-                <p>Britecyte’s proprietary processing technology preserves native adipose tissue architecture, including intact adipocytes and extracellular matrix, maintaining its structural and functional characteristics.</p>
-              </details>
-            </li>
-            <li>
-              <details name="science-principles" data-step="2">
-                <summary><span class="mono" aria-hidden="true">02</span><span>Removing Barriers to Transplantation</span></summary>
-                <p>Our technology selectively removes immunogenic components while preserving native tissue architecture, enabling donor-derived adipose tissue transplantation without autologous fat harvesting.</p>
-              </details>
-            </li>
-            <li>
-              <details name="science-principles" data-step="3">
-                <summary><span class="mono" aria-hidden="true">03</span><span>Ready When It’s Needed</span></summary>
-                <p>Our technology enables ready-to-use adipose tissue allografts with stable refrigerated storage at 0–10°C, simplifying clinical preparation and eliminating the need for on-site harvesting and processing.</p>
-              </details>
-            </li>
-            <li>
-              <details name="science-principles" data-step="4">
-                <summary><span class="mono" aria-hidden="true">04</span><span>Designed for Clinical Practice</span></summary>
-                <p>Our adipose tissue allografts are formulated for minimally invasive implantation using standard clinical instrumentation, providing a practical approach to restoring lost or damaged adipose tissue.</p>
-              </details>
-            </li>
-          </ol>
-        </div>
-      </div>
-
-      <p class="science-evidence"><a class="arrow-link" href="#pipeline">Explore our products &amp; pipeline <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -969,7 +975,7 @@
         <div class="footer-links footer-links--two">
           <a href="#about">Who We Are</a>
           <a href="#approach">Biorestoration</a>
-          <a href="#science">Adipose Science</a>
+          <a href="science.html">Adipose Science</a>
           <a href="#pipeline">Pipeline</a>
           <a href="#journey">Our Journey</a>
           <a href="#team">Leadership</a>
@@ -996,6 +1002,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/main.js?v=5"></script>
+<script type="module" src="js/main.js?v=13"></script>
 </body>
 </html>

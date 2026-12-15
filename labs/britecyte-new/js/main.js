@@ -160,6 +160,20 @@ function initTeam() {
     close(openCard);
     openCard.querySelector(".team-trigger")?.focus();
   });
+
+  const fitNames = () => {
+    document.querySelectorAll(".team-name").forEach((name) => {
+      name.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(name).fontSize);
+      while (size > 15 && name.scrollWidth > name.clientWidth + 0.5) {
+        size -= 0.5;
+        name.style.fontSize = `${size}px`;
+      }
+    });
+  };
+  fitNames();
+  document.fonts?.ready.then(fitNames);
+  window.addEventListener("resize", fitNames);
 }
 
 /* ── Science step markers ────────────────────────────────── */
@@ -653,11 +667,64 @@ function initContactForm() {
   form.hidden = false;
 }
 
+/* ── In-page links ───────────────────────────────────────── */
+/* html { zoom: 0.9 } scales layout without scaling scroll offsets, so a
+   normal hash jump lands further down the page the lower the section is. */
+function layoutTop(el) {
+  let top = 0;
+  let node = el;
+  while (node) {
+    top += node.offsetTop;
+    node = node.offsetParent;
+  }
+  return top;
+}
+
+function pageZoom() {
+  const value = parseFloat(getComputedStyle(document.documentElement).zoom);
+  return Number.isFinite(value) && value > 0 ? value : 1;
+}
+
+function scrollToSection(el, behavior) {
+  const header = document.getElementById("site-header");
+  const zoom = pageZoom();
+  const offset = header ? header.offsetHeight : 0;
+  const top = Math.max(0, (layoutTop(el) - offset) * zoom);
+  window.scrollTo({ top, behavior });
+}
+
+function initAnchorScroll() {
+  const behavior = () => (REDUCED ? "auto" : "smooth");
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href^='#']");
+    if (!link) return;
+    const id = link.getAttribute("href").slice(1);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    event.preventDefault();
+    if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+    scrollToSection(el, behavior());
+  });
+
+  const fromHash = () => {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) scrollToSection(el, "auto");
+  };
+
+  window.addEventListener("popstate", fromHash);
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+}
+
 /* ── Footer Year & Boot ──────────────────────────────────── */
 function boot() {
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  initAnchorScroll();
   initHeader();
   initScrollReveals();
   initMobileNav();

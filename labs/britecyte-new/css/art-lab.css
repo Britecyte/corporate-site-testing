@@ -1,0 +1,274 @@
+.art-on {
+  isolation: isolate;
+  --copper: #b45124;
+  --mineral: #246565;
+}
+.art-on:is(.section--science,.section--purpose) {
+  --mineral: #8ee3d6;
+  --copper: #ffbd79;
+}
+.art-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.art-layer svg {
+  position: absolute;
+  width: min(59%, 56rem);
+  height: 100%;
+  right: -5%;
+  top: 0;
+  opacity: var(--ink-level);
+  transition: transform .65s ease-out;
+}
+.hero .art-layer svg {
+  width: min(46%, 39rem);
+  right: max(1%, (100% - var(--max)) / 2);
+  top: calc(var(--header-h) + 3%);
+  height: calc(84% - var(--header-h));
+}
+.hero .art-layer[data-study="graft"] svg {
+  overflow: visible;
+}
+.click-bloom {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  width: 10rem;
+  height: 10rem;
+  margin: -5rem;
+  background: repeating-conic-gradient(#ee7528 0deg 2deg, transparent 2deg 12deg);
+  mask-image: radial-gradient(transparent 14%, black 31% 48%, transparent 69%);
+}
+/* Fade behind copy without changing the section's layout or hit targets. */
+.section .art-layer {
+  mask-image: linear-gradient(90deg, #000, #0003 18%, #0002 72%, #000 100%);
+}
+.art-on .art-wide svg {
+  width: 132%;
+  height: 140%;
+  right: -16%;
+  top: -20%;
+}
+.hero .art-layer {
+  mask-image: linear-gradient(90deg, transparent 24%, #0002 45%, black 62%);
+}
+.section--practice .art-layer {
+  mask-image: linear-gradient(180deg, #0006 0%, #000b 22%, black 58%);
+}
+.section--practice .art-layer[data-study="ribbon"] svg,
+.section--news .art-layer[data-study="imprint"] svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  right: 0;
+  top: 0;
+  rotate: none;
+}
+.section--practice .art-layer[data-study="signal"] svg,
+.section--journey .art-layer[data-study="imprint"] svg {
+  width: 132%;
+  height: 138%;
+  right: -16%;
+  top: -18%;
+  rotate: none;
+}
+/* Give each section a different focal point, independent of pointer motion. */
+.section--approach .art-layer {
+  mask-image: linear-gradient(180deg, transparent 0 72%, #0004 86%, #0006 100%);
+}
+.section--approach .art-wide svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  right: 0;
+  top: 0;
+  rotate: none;
+  opacity: 0.28;
+}
+@media (min-width: 58rem) {
+  .section--approach .art-layer {
+    mask-image: linear-gradient(180deg, transparent 0 54%, #0003 70%, #0005 100%);
+  }
+}
+.section--purpose {
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse 65% 115% at 100% 0%, #40817f99, transparent 80%),
+    linear-gradient(128deg, #17243e, #263854 64%, #20304c);
+}
+.section--purpose .art-wide svg {
+  width: 115%;
+  right: -34%;
+  height: 120%;
+  top: -7%;
+}
+.section--purpose .art-layer {
+  mask-image: linear-gradient(100deg, transparent 16%, #0004 62%, #000b);
+}
+.section--about .art-layer {
+  mask-image: linear-gradient(110deg, black, #0003 20%, transparent 48%);
+}
+.section--about .art-layer svg {
+  left: -18%;
+  top: -17%;
+  rotate: -55deg;
+}
+.section--journey .art-wide svg {
+  width: 105%;
+  right: 31%;
+  top: -8%;
+  rotate: 14deg;
+}
+.section--journey .art-layer {
+  mask-image: linear-gradient(110deg, #000e, #0009 24%, #0008 55%, #000d);
+}
+.section--journey .art-layer[data-study="ridgeline"] svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: none;
+}
+.section--team .art-layer {
+  mask-image: linear-gradient(180deg, #000 0 24%, #000c 46%, #0008 100%);
+}
+.section--team .art-layer svg {
+  width: min(130%, 88rem);
+  height: auto;
+  right: -16%;
+  top: -8%;
+  scale: 1;
+  opacity: 0.92;
+}
+.section--pipeline .art-layer svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: none;
+}
+.section--news .art-wide svg {
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+}
+.section--contact .art-layer {
+  transform: scaleX(-1);
+  mask-image: linear-gradient(45deg, transparent 48%, #0003 76%, black 98%);
+}
+.section--contact .art-layer svg {
+  right: -8%;
+  top: 23%;
+  rotate: 24deg;
+}
+.section .art-layer[data-study="horizon"] {
+  transform: none;
+  mask-image: none;
+}
+.section .art-layer[data-study="horizon"] svg {
+  inset: auto 0 0;
+  width: 100%;
+  height: min(90%, 44rem);
+  rotate: none;
+}
+.section--science .art-layer {
+  mask-image: linear-gradient(145deg, #0009, #0002 25%, #0001 68%, #000b);
+}
+@media (max-width: 68rem) {
+  .hero .art-layer:not(.art-wide) svg { width: 56%; right: -8%; }
+  .hero .art-layer { mask-image: linear-gradient(90deg, transparent 25%, #0002 58%, black 94%); }
+}
+@media (max-width: 46rem) {
+  .hero .art-layer:not(.art-wide) svg { width: 92%; right: -36%; height: 78%; }
+  .hero .art-layer { mask-image: linear-gradient(90deg, transparent 38%, #0002 74%, #000a); }
+  .section:not(.section--team) .art-layer:not(.art-wide) svg { width: 125%; right: -42%; }
+  .section--about .art-layer svg { left: -53%; }
+  .section--team .art-layer svg { width: 150%; right: -32%; top: -4%; opacity: 0.88; }
+  .section--team .art-layer { mask-image: linear-gradient(180deg, #000 0 20%, #000b 42%, #0007 100%); }
+  .section--journey .art-wide svg { width: 155%; right: 19%; }
+  .section--practice .art-layer { mask-image: linear-gradient(180deg, #0005, #0009 24%, #000d 62%); }
+}
+
+.hero .art-layer[data-study="openPalm"] {
+  mask-image: linear-gradient(90deg, transparent, black 9%);
+}
+.hero .art-layer[data-study="openPalm"] svg {
+  width: min(60%, 54rem);
+  height: auto;
+  right: -14%;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: -8deg;
+  opacity: 1;
+}
+@media (max-width: 62rem) {
+  .hero .art-layer[data-study="openPalm"] svg {
+    width: 68%;
+    right: -34%;
+    top: 52%;
+  }
+}
+@media (max-width: 45rem) {
+  .hero .art-layer[data-study="openPalm"] {
+    mask-image: linear-gradient(90deg, transparent 36%, #0005 62%, #000a);
+  }
+  .hero .art-layer[data-study="openPalm"] svg {
+    width: 160%;
+    right: -84%;
+    top: 64%;
+    opacity: .72;
+  }
+}
+
+.art-lab {
+  position: fixed;
+  bottom: max(.7rem, env(safe-area-inset-bottom));
+  right: .7rem;
+  z-index: 50;
+  max-width: calc(100vw - 1.4rem);
+  background: #18253e;
+  color: #fff9ef;
+  box-shadow: 0 6px 28px #14203930;
+  border: 1px solid #ffffff38;
+  border-radius: .85rem;
+  padding: .4rem;
+  font: 500 .77rem/1.35 var(--font-sans);
+}
+.art-lab button, .art-lab select {
+  background: #ffffff12;
+  border: none;
+  border-radius: .5rem;
+  color: inherit;
+  padding: 0 .65rem;
+  height: 2.35rem;
+  cursor: pointer;
+  font: inherit;
+}
+.art-lab select { color-scheme: dark; background-color: #303d54; }
+.art-lab button:hover, .art-lab button[aria-pressed=true] { background: #ffad70; color: #142039; }
+.art-lab .lab-toggle { float: right; color: #ffbe8e; background: none; }
+#lab-tools:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding-right: .3rem;
+}
+.lab-picker, .art-lab label { display: flex; align-items: center; gap: .4rem; }
+.lab-picker button { font-size: 1.15rem; min-width: 2.5rem; }
+.lab-picker output { min-width: 8.6rem; text-align: center; }
+.art-lab input { width: 5rem; accent-color: #ffa565; }
+.art-lab small { color: #fbd1ad; }
+@media (max-width: 56rem) {
+  .art-lab:has(#lab-tools:not([hidden])) { width: 18.5rem; }
+  .art-lab:has(#lab-tools:not([hidden])) .lab-toggle { position: absolute; top: .4rem; right: .4rem; }
+  #lab-tools:not([hidden]) { padding: 0; }
+  .lab-picker { order: 2; width: 100%; justify-content: space-between; }
+  .art-lab label { order: 3; flex: 1; padding-left: .4rem; }
+  .art-lab input { width: 100%; min-width: 0; }
+  .art-lab small { order: 4; width: 100%; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-layer svg { transition: none; transform: none !important; }
+}
