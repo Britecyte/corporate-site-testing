@@ -1139,6 +1139,16 @@ svg {
   box-shadow: inset 0 3px var(--orange), 0 18px 38px -32px rgba(35, 48, 81, 0.55);
 }
 
+@media (min-width: 64rem) {
+  .journey-card:last-child.is-active {
+    flex-basis: calc(3 * var(--journey-card) + 2 * var(--journey-gap));
+  }
+
+  .journey-rail:has(.journey-card:last-child.is-active)::after {
+    flex-basis: 0;
+  }
+}
+
 .journey-card-top {
   display: flex;
   align-items: baseline;
@@ -1462,42 +1472,57 @@ svg {
 
 .page-science .section--science {
   min-height: 100svh;
-  padding-top: calc(var(--header-h) + clamp(2.5rem, 6svh, 4.5rem));
+  padding-top: calc(var(--header-h) + clamp(0.6rem, 1.6svh, 1.15rem));
+}
+
+.section--science .section-head {
+  margin-bottom: clamp(0.4rem, 1.2svh, 0.75rem);
 }
 
 .section--science .section-head--split {
   align-items: start;
 }
 
-.section--science .section-head-copy {
-  align-content: start;
-  gap: 1rem;
-}
-
-.section--science .section-head-copy .lede {
+.section--science .section-head--split > .lede {
   color: var(--paper);
+  margin: 0;
 }
 
-.section--science .section-head-copy p:not(.lede) {
+.section--science .section-head-note {
+  margin: 0;
   color: #d7c7b7;
+  font-size: 0.98rem;
+  line-height: 1.6;
 }
 
-.science-platform {
+@media (min-width: 58rem) {
+  .section--science .section-head--split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas:
+    "title lede"
+    "principles aside";
+  }
+  .section--science .section-head--split > .h2 { grid-area: title; }
+  .section--science .section-head--split > .lede { grid-area: lede; }
+  .section--science .science-detail { grid-area: principles; align-self: start; }
+  .section--science .section-head-aside { grid-area: aside; align-self: start; }
+}
+
+.section--science .section-head-aside {
   display: grid;
-  gap: clamp(3rem, 6vw, 5rem);
+  gap: clamp(1.25rem, 3vh, 2rem);
+  align-content: start;
 }
 
-.science-platform .specimen {
+.section--science .specimen {
   --d: min(78vw, 26rem);
+  justify-self: center;
 }
 
 @media (min-width: 58rem) and (orientation: landscape) {
-  .science-platform {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: center;
-  }
-  .science-platform .specimen {
-    --d: min(100%, 30rem, calc(100svh - var(--header-h) - 8rem));
+  .section--science .specimen {
+    --d: min(100%, 28rem, calc(100svh - var(--header-h) - 14rem));
+    justify-self: end;
   }
 }
 
@@ -1514,57 +1539,26 @@ svg {
   gap: 0.45rem;
 }
 
-.science-principles details {
-  padding-inline: clamp(1rem, 2vw, 1.4rem);
-  background: rgba(255, 255, 255, 0.05);
-  transition: background-color 0.3s var(--ease);
+.science-principles li {
+  padding: 0.85rem clamp(1rem, 2vw, 1.4rem) 0.15rem;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.science-principles details[open] {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.science-principles summary {
+.science-principles h3 {
   display: grid;
-  grid-template-columns: 1.8rem minmax(0, 1fr) 0.7rem;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
   align-items: center;
   gap: 0.65rem;
-  min-height: 3.9rem;
-  padding-block: 0.7rem;
-  list-style: none;
+  margin: 0;
   font: 400 clamp(1.15rem, 1.8vw, 1.45rem) / 1.14 var(--font-display);
   color: var(--paper);
-  cursor: pointer;
 }
 
-.science-principles summary::-webkit-details-marker {
-  display: none;
-}
-
-.science-principles summary .mono {
+.science-principles h3 .mono {
   color: var(--orange-soft);
 }
 
-.science-principles summary::after {
-  content: "";
-  width: 0.48rem;
-  height: 0.48rem;
-  justify-self: end;
-  border: solid var(--orange-soft);
-  border-width: 0 1px 1px 0;
-  transform: rotate(45deg);
-  transition: transform 0.25s var(--ease);
-}
-
-.science-principles details[open] summary::after {
-  transform: rotate(225deg);
-}
-
-.science-principles summary:hover {
-  color: var(--orange-soft);
-}
-
-.science-principles details p {
+.science-principles li p {
   margin-inline-start: 2.45rem;
   max-width: 56ch;
   padding-bottom: 1.1rem;
@@ -1574,7 +1568,7 @@ svg {
 }
 
 .science-evidence {
-  margin-top: 1.9rem;
+  margin-top: 1.15rem;
 }
 
 .science-evidence .arrow-link {
@@ -2493,7 +2487,7 @@ svg {
     transition-delay: 150ms;
   }
 
-  .science-principles details[open] > p,
+  .science-principles li p,
   .journal-reader > h3,
   .journal-reader-body {
     animation: enter 0.45s var(--ease-out) backwards;
@@ -2646,7 +2640,7 @@ svg {
   .pipe-facts {
     grid-template-columns: 1fr;
   }
-  .science-principles details p {
+  .science-principles li p {
     margin-inline-start: 0;
   }
 }
