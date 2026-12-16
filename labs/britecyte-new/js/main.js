@@ -48,7 +48,7 @@ function initScrollReveals() {
 
   const targets = Array.from(
     document.querySelectorAll(
-      ".section-head > *, .approach-head, .approach-body, .approach-principles li, " +
+      ".section-head > *, .approach-head, .approach-body, .approach-ticker, " +
       ".purpose-card, .stat-strip, .practice-tile, .journey-controls, .journey-rail, " +
       ".team-card, .pipeline-shell, .science-detail, " +
       ".journal-shell, .contact-intro, .contact-card"
@@ -161,15 +161,19 @@ function initTeam() {
     openCard.querySelector(".team-trigger")?.focus();
   });
 
-  const fitNames = () => {
-    document.querySelectorAll(".team-name").forEach((name) => {
-      name.style.fontSize = "";
-      let size = parseFloat(getComputedStyle(name).fontSize);
-      while (size > 15 && name.scrollWidth > name.clientWidth + 0.5) {
+  const fitLine = (selector, floor) => {
+    document.querySelectorAll(selector).forEach((el) => {
+      el.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (size > floor && el.scrollWidth > el.clientWidth + 0.5) {
         size -= 0.5;
-        name.style.fontSize = `${size}px`;
+        el.style.fontSize = `${size}px`;
       }
     });
+  };
+  const fitNames = () => {
+    fitLine(".team-name", 15);
+    fitLine(".team-role", 11);
   };
   fitNames();
   document.fonts?.ready.then(fitNames);
@@ -177,6 +181,67 @@ function initTeam() {
 }
 
 /* ── Science step markers ────────────────────────────────── */
+/* Keep matching text in a row starting on the same line when one item wraps. */
+function initAlign() {
+  const rows = [
+    [".practice-tile", ".practice-title"],
+    [".journey-card", "h3"],
+    [".pipe-panel", ".pipe-panel-head"],
+    [".pipe-panel", ".pipe-panel-brand, h3"],
+    [".pipe-panel", ".pipe-panel-lead"],
+    [".pipe-panel", ".pipe-facts"],
+    [".journal-card", "h3"],
+    [".stat-strip li", ".stat-label"],
+  ];
+
+  const apply = () => {
+    rows.forEach(([cardSelector, slotSelector]) => {
+      const groups = [];
+      document.querySelectorAll(cardSelector).forEach((card) => {
+        const slot = card.querySelector(slotSelector);
+        if (!slot || getComputedStyle(card).display === "none" || getComputedStyle(slot).display === "none") return;
+        const top = card.getBoundingClientRect().top;
+        let group = groups.find((entry) => Math.abs(entry.top - top) < 48);
+        if (!group) {
+          group = { top, slots: [] };
+          groups.push(group);
+        }
+        group.slots.push(slot);
+      });
+      groups.forEach((group) => group.slots.forEach((slot) => { slot.style.minHeight = ""; }));
+      groups.forEach((group) => {
+        const max = Math.max(...group.slots.map((slot) => slot.getBoundingClientRect().height));
+        if (max < 1) return;
+        group.slots.forEach((slot) => { slot.style.minHeight = `${Math.ceil(max)}px`; });
+      });
+    });
+
+    document.querySelectorAll(".pipe-facts").forEach((grid) => {
+      const slots = [...grid.querySelectorAll("dd")];
+      slots.forEach((slot) => { slot.style.minHeight = ""; });
+      const groups = [];
+      slots.forEach((slot) => {
+        const top = slot.getBoundingClientRect().top;
+        let group = groups.find((entry) => Math.abs(entry.top - top) < 8);
+        if (!group) {
+          group = { top, slots: [] };
+          groups.push(group);
+        }
+        group.slots.push(slot);
+      });
+      groups.forEach((group) => {
+        if (group.slots.length < 2) return;
+        const max = Math.max(...group.slots.map((slot) => slot.getBoundingClientRect().height));
+        group.slots.forEach((slot) => { slot.style.minHeight = `${Math.ceil(max)}px`; });
+      });
+    });
+  };
+
+  apply();
+  document.fonts?.ready.then(apply);
+  window.addEventListener("resize", apply);
+}
+
 function initScience() {
   const platform = document.querySelector("[data-science-platform]");
   if (!platform) return;
@@ -213,13 +278,14 @@ function initPipeline() {
   const rail = root.querySelector(".pipe-dossier");
   const prevBtn = document.querySelector("[data-pipe-prev]");
   const nextBtn = document.querySelector("[data-pipe-next]");
-  const countEl = document.querySelector("[data-pipe-count]");
 
   let activeIdx = 0;
 
   const updateCount = (idx) => {
     activeIdx = Math.max(0, Math.min(panels.length - 1, idx));
-    if (countEl) countEl.textContent = `${activeIdx + 1} / ${panels.length}`;
+    if (prevBtn) prevBtn.disabled = activeIdx === 0;
+    if (nextBtn) nextBtn.disabled = activeIdx === panels.length - 1;
+    panels.forEach((panel, i) => panel?.classList.toggle("is-active", i === activeIdx));
   };
 
   const scrollRailTo = (idx) => {
@@ -259,6 +325,26 @@ function initPipeline() {
 
   prevBtn?.addEventListener("click", () => scrollRailTo(activeIdx - 1));
   nextBtn?.addEventListener("click", () => scrollRailTo(activeIdx + 1));
+
+  const section = root.closest("section");
+  let pointerInside = false;
+  section?.addEventListener("pointerenter", () => {
+    pointerInside = true;
+  });
+  section?.addEventListener("pointerleave", () => {
+    pointerInside = false;
+  });
+  const carousel = window.matchMedia("(max-width: 57.99rem)");
+  document.addEventListener("keydown", (e) => {
+    if (!carousel.matches) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const focused = section?.contains(document.activeElement);
+    if (!focused && !pointerInside) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    e.preventDefault();
+    scrollRailTo(activeIdx + (e.key === "ArrowRight" ? 1 : -1));
+  });
 
   if (rail) {
     let scrollTimer = 0;
@@ -729,6 +815,7 @@ function boot() {
   initScrollReveals();
   initMobileNav();
   initTeam();
+  initAlign();
   initScience();
   initPipeline();
   initJourney();

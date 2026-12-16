@@ -77,7 +77,9 @@
 }
 /* Give each section a different focal point, independent of pointer motion. */
 .section--approach .art-layer {
-  mask-image: linear-gradient(180deg, transparent 0 72%, #0004 86%, #0006 100%);
+  mask-image:
+    linear-gradient(90deg, #000 0%, transparent 14%, transparent 86%, #000 100%),
+    linear-gradient(180deg, transparent 0 58%, #0007 76%, #000 100%);
 }
 .section--approach .art-wide svg {
   inset: 0;
@@ -86,11 +88,13 @@
   right: 0;
   top: 0;
   rotate: none;
-  opacity: 0.28;
+  opacity: 0.62;
 }
 @media (min-width: 58rem) {
   .section--approach .art-layer {
-    mask-image: linear-gradient(180deg, transparent 0 54%, #0003 70%, #0005 100%);
+    mask-image:
+      linear-gradient(90deg, #000c 0%, transparent 12% 22%, transparent 78% 88%, #000c 100%),
+      linear-gradient(180deg, transparent 0 42%, #0006 62%, #000 100%);
   }
 }
 .section--purpose {
@@ -107,6 +111,12 @@
 }
 .section--purpose .art-layer {
   mask-image: linear-gradient(100deg, transparent 16%, #0004 62%, #000b);
+}
+.section--pipeline {
+  background:
+    var(--paper-grain),
+    radial-gradient(ellipse 70% 80% at 100% 0%, #40817f99, transparent 72%),
+    linear-gradient(128deg, #17243e, #263854 64%, #20304c);
 }
 .section--about .art-layer {
   mask-image: linear-gradient(110deg, black, #0003 20%, transparent 48%);
@@ -190,6 +200,66 @@
   .section--practice .art-layer { mask-image: linear-gradient(180deg, #0005, #0009 24%, #000d 62%); }
 }
 
+.hero .art-layer[data-study="restore"] {
+  mask-image: linear-gradient(90deg, transparent 22%, #0006 32%, black 42%);
+}
+.hero .art-layer[data-study="restore"] svg {
+  width: min(64%, 68rem);
+  height: auto;
+  max-width: none;
+  left: auto;
+  right: -12%;
+  top: auto;
+  bottom: 0;
+  opacity: 1;
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+.restore-sweep {
+  animation: restore-sweep 7.2s cubic-bezier(.65, 0, .35, 1) infinite;
+}
+.restore-glint {
+  opacity: 0;
+  animation-name: restore-sweep, restore-glint;
+}
+@keyframes restore-sweep {
+  0%, 34% { transform: translateX(0); }
+  46%, 60% { transform: translateX(262px); }
+  80%, 100% { transform: translateX(0); }
+}
+@keyframes restore-glint {
+  0%, 33% { opacity: 0; }
+  36%, 44% { opacity: 1; }
+  47%, 59% { opacity: 0; }
+  62%, 78% { opacity: 1; }
+  82%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .restore-sweep { animation: none; }
+}
+@media (max-width: 75rem) {
+  .hero .art-layer[data-study="restore"] svg {
+    width: 70%;
+  }
+}
+@media (max-width: 62rem) {
+  .hero .art-layer[data-study="restore"] {
+    mask-image: linear-gradient(90deg, transparent 8%, #0005 26%, black 46%);
+  }
+  .hero .art-layer[data-study="restore"] svg {
+    width: 84%;
+  }
+}
+@media (max-width: 45rem) {
+  .hero .art-layer[data-study="restore"] {
+    mask-image: linear-gradient(180deg, transparent 0 50%, #0008 64%, black 80%);
+  }
+  .hero .art-layer[data-study="restore"] svg {
+    width: 150%;
+    right: -40%;
+    opacity: .95;
+  }
+}
+
 .hero .art-layer[data-study="openPalm"] {
   mask-image: linear-gradient(90deg, transparent, black 9%);
 }
@@ -271,4 +341,19 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .art-layer svg { transition: none; transform: none !important; }
+}
+
+.hero .art-layer[data-study="softTissue"] {
+  mask-image: linear-gradient(90deg, transparent 30%, #0006 42%, black 54%);
+}
+.tissue-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 62rem) {
+  .hero .art-layer[data-study="softTissue"] {
+    mask-image: linear-gradient(180deg, transparent 30%, #0008 50%, black 70%);
+  }
 }

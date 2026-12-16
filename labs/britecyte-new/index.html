@@ -11,9 +11,9 @@
   <link rel="preload" as="image" href="../../britecyte/assets/logos/britecyte-logo.png" />
   <link rel="preload" as="font" type="font/woff" href="../../britecyte/assets/fonts/BodoniFLF-Bold.woff" crossorigin />
   <link rel="preload" as="font" type="font/ttf" href="../../britecyte/assets/fonts/OpenSauceSans-Regular.ttf" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=80" />
-  <link rel="stylesheet" href="css/art-lab.css?v=30" />
-  <script type="module" src="js/art-lab.js?v=26"></script>
+  <link rel="stylesheet" href="css/site.css?v=94" />
+  <link rel="stylesheet" href="css/art-lab.css?v=59" />
+  <script type="module" src="js/art-lab.js?v=49"></script>
 </head>
 <body>
 
@@ -58,6 +58,9 @@
 
   <!-- ── Hero ─────────────────────────────────────────────── -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
+    <video class="hero-film" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="https://media.lipoderma.com/videos/britecyte/Britecyte%20Logo%20Hand%20Regeneration%20Video.mp4" type="video/mp4" />
+    </video>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1 class="display h1 hero-title" id="hero-title">Restore <em>What’s Yours<sup>™</sup></em></h1>
@@ -75,7 +78,6 @@
         <span>1000+ patients restored</span>
       </p>
     </div>
-    <p class="hero-art-note">Placeholder for a microscope photo</p>
   </section>
 
   <!-- ── A Different Approach ─────────────────────────────── -->
@@ -100,23 +102,34 @@
         </div>
       </div>
 
-      <ol class="approach-principles" aria-label="The three principles of Biorestoration">
-        <li>
-          <span class="principle-index">01</span>
-          <h3 class="display">Repair</h3>
-          <p>Support the body’s own repair processes instead of only managing symptoms.</p>
-        </li>
-        <li>
-          <span class="principle-index">02</span>
-          <h3 class="display">Rebuild</h3>
-          <p>Restore native structure and cushioning rather than simply filling space.</p>
-        </li>
-        <li>
-          <span class="principle-index">03</span>
-          <h3 class="display">Restore</h3>
-          <p>Help people recover function, health, and confidence that feel like their own.</p>
-        </li>
-      </ol>
+      <div class="approach-ticker">
+        <ul class="approach-principles" aria-label="The three principles of Biorestoration">
+          <li>
+            <h3 class="display">Repair</h3>
+            <p>Support the body’s own repair processes instead of only managing symptoms.</p>
+          </li>
+          <li>
+            <h3 class="display">Rebuild</h3>
+            <p>Restore native structure and cushioning rather than simply filling space.</p>
+          </li>
+          <li>
+            <h3 class="display">Restore</h3>
+            <p>Help people recover function, health, and confidence that feel like their own.</p>
+          </li>
+          <li aria-hidden="true">
+            <h3 class="display">Repair</h3>
+            <p>Support the body’s own repair processes instead of only managing symptoms.</p>
+          </li>
+          <li aria-hidden="true">
+            <h3 class="display">Rebuild</h3>
+            <p>Restore native structure and cushioning rather than simply filling space.</p>
+          </li>
+          <li aria-hidden="true">
+            <h3 class="display">Restore</h3>
+            <p>Help people recover function, health, and confidence that feel like their own.</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -586,6 +599,20 @@
             </div>
           </article>
         </li>
+
+        <li>
+          <article class="team-card">
+            <div class="team-trigger">
+              <span class="team-portrait"><span class="team-monogram">SM</span></span>
+              <span class="team-caption">
+                <span class="team-name">Sharron McCulloch</span>
+                <span class="team-credentials"></span>
+                <span class="team-role"></span>
+                <span class="team-bio-label" aria-hidden="true"></span>
+              </span>
+            </div>
+          </article>
+        </li>
       </ul>
     </div>
   </section>
@@ -610,7 +637,6 @@
       </div>
 
       <div class="carousel-nav carousel-nav--pipe" aria-label="Pipeline navigation">
-        <span class="carousel-count mono" data-pipe-count>1 / 5</span>
         <div class="carousel-arrows">
           <button type="button" class="icon-btn" aria-label="Previous program" data-pipe-prev>←</button>
           <button type="button" class="icon-btn" aria-label="Next program" data-pipe-next>→</button>
@@ -1002,6 +1028,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/main.js?v=13"></script>
+<script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>

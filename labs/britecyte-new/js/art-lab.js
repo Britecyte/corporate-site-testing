@@ -1,4 +1,4 @@
-import { studies } from "./restoration-art.js?v=18";
+import { studies } from "./restoration-art.js?v=39";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 document.addEventListener("click", e => {
@@ -25,10 +25,11 @@ function startArt(lab) {
   const sections = [...document.querySelectorAll("main > section")];
   const key = el => el.id || "science";
   const defaults = {
-    hero: 1, approach: 4, practice: 0, journey: 0, team: 0,
+    hero: 0, approach: 4, practice: 0, journey: 0, team: 0,
     pipeline: 0, news: 0, contact: 0, science: 9
   };
   let active, origin, tiltTimer;
+  const unmounts = new Map();
   const store = "britecyte:art:v10";
   let picks = {};
   if (lab) {
@@ -44,8 +45,15 @@ function startArt(lab) {
       if (e.pointerType === "touch" || !pick(el).index) return;
       const box = el.getBoundingClientRect();
       shift(el, 2*(e.clientX-box.left)/box.width-1, 2*(e.clientY-box.top)/box.height-1);
+      nudgeCells(el, e.clientX, e.clientY);
     });
-    el.addEventListener("pointerleave", () => shift(el));
+    el.addEventListener("pointerleave", () => {
+      shift(el);
+      el.querySelectorAll(".restore-body").forEach(body => {
+        body.style.setProperty("--px", "0px");
+        body.style.setProperty("--py", "0px");
+      });
+    });
   }
   if (!lab) return;
   document.querySelectorAll('a[href^="science.html"], a[href^="index.html"]').forEach(a => {
@@ -83,13 +91,17 @@ function startArt(lab) {
   }
   function render(el) {
     const { index, strength } = pick(el);
+    unmounts.get(el)?.();
+    unmounts.delete(el);
     el.querySelector(".art-layer")?.remove();
     el.classList.toggle("art-on", index !== 0);
     if (!index) return;
     el.style.setProperty("--ink-level", strength/100);
-    const { wide, draw, frame = "0 0 600 600" } = studies[index];
-    el.insertAdjacentHTML("afterbegin", `<div class="art-layer${wide ? " art-wide" : ""}" data-study="${draw.name}" aria-hidden="true">
-      <svg viewBox="${frame}" preserveAspectRatio="${wide ? "none" : "xMidYMid meet"}" focusable="false">${draw()}</svg></div>`);
+    const { wide, draw, html, mount, frame = "0 0 600 600" } = studies[index];
+    const art = html ? draw()
+      : `<svg viewBox="${frame}" preserveAspectRatio="${wide ? "none" : "xMidYMid meet"}" focusable="false">${draw()}</svg>`;
+    el.insertAdjacentHTML("afterbegin", `<div class="art-layer${wide ? " art-wide" : ""}" data-study="${draw.name}" aria-hidden="true">${art}</div>`);
+    if (mount) unmounts.set(el, mount(el.querySelector(".art-layer"), el));
   }
   function sync() {
     const { index, strength } = pick(active);
@@ -102,8 +114,34 @@ function startArt(lab) {
     hint.textContent = !index ? "No artwork" : reduce.matches || key(active) !== "hero"
       ? study.family : `${study.family} · Move to shift`;
   }
+  function nudgeCells(el, clientX, clientY) {
+    const svg = el.querySelector(".art-layer svg");
+    const cells = svg?.querySelectorAll(".restore-cell");
+    if (!cells?.length) return;
+    const point = svg.createSVGPoint();
+    point.x = clientX;
+    point.y = clientY;
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const cursor = point.matrixTransform(matrix.inverse());
+    cells.forEach(cell => {
+      const dx = Number(cell.dataset.x) - cursor.x;
+      const dy = Number(cell.dataset.y) - cursor.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      const push = Math.max(0, 1 - distance / 105);
+      const depth = 0.7 + Number(cell.dataset.depth ?? 1) * 0.35;
+      cell.querySelector(".restore-body").style.setProperty("--px", `${(dx / distance * push * 38 * depth).toFixed(1)}px`);
+      cell.querySelector(".restore-body").style.setProperty("--py", `${(dy / distance * push * 38 * depth).toFixed(1)}px`);
+    });
+  }
   function shift(el, x = 0, y = 0) {
     if (reduce.matches) return;
+    const stage = el.querySelector(".specimen");
+    if (stage) {
+      stage.style.setProperty("--tilt-x", x.toFixed(3));
+      stage.style.setProperty("--tilt-y", y.toFixed(3));
+      return;
+    }
     const svg = el.querySelector(".art-layer svg");
     if (svg) svg.style.transform = `translate(${x*7}px,${y*5}px)`;
   }

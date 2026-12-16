@@ -1,3 +1,5 @@
+import { mountCells } from "./hero-cells.js?v=3";
+
 // Each study uses a 600 × 600 drawing surface.
 const repeat = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join("");
 const copper = "var(--copper)", blue = "var(--mineral)", gold = "#ffa352";
@@ -161,6 +163,36 @@ function hatch() {
   ));
 }
 
+function restore() {
+  return `<defs>
+      <linearGradient id="restore-edge" x1="0" x2="1">
+        <stop offset="0" stop-color="#000"/>
+        <stop offset="0.9" stop-color="#000"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="restore-glint" x1="0" x2="1">
+        <stop offset="0" stop-color="#fff4e6" stop-opacity="0"/>
+        <stop offset="0.75" stop-color="#ffe2c2" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#fff" stop-opacity=".95"/>
+      </linearGradient>
+      <mask id="restore-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1061" height="708">
+        <rect width="1061" height="708" fill="#fff"/>
+        <rect class="restore-sweep" x="-262" y="360" width="262" height="150" fill="url(#restore-edge)"/>
+      </mask>
+      <mask id="restore-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="1061" height="708" style="mask-type:alpha">
+        <image href="assets/hero-figure-marble.png" width="1061" height="708"/>
+      </mask>
+    </defs>
+    <image class="restore-figure" href="assets/hero-figure-marble.png" width="1061" height="708" mask="url(#restore-gap)"/>
+    <g mask="url(#restore-silhouette)">
+      <rect class="restore-sweep restore-glint" x="-36" y="360" width="36" height="150" fill="url(#restore-glint)"/>
+    </g>`;
+}
+
+function softTissue() {
+  return `<canvas class="tissue-canvas"></canvas>`;
+}
+
 function openPalm() {
   return `<image href="assets/renaissance-hand.png" width="1095" height="496" preserveAspectRatio="none"/>`;
 }
@@ -191,5 +223,7 @@ export const studies = [
   { name: "Current", draw: current, family: "Abstract", wide: true },
   { name: "Ribbon", draw: ribbon, family: "Abstract", wide: true },
   { name: "Open palm", draw: openPalm, family: "Human", frame: "0 0 1095 496" },
-  { name: "Hatch", draw: hatch, family: "Editorial", wide: true }
+  { name: "Restored hand", draw: restore, family: "Human", frame: "0 0 1061 708", tilt: true },
+  { name: "Hatch", draw: hatch, family: "Editorial", wide: true },
+  { name: "Soft tissue", draw: softTissue, family: "Living", html: true, mount: mountCells }
 ];
