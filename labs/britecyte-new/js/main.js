@@ -49,7 +49,7 @@ function initScrollReveals() {
   const targets = Array.from(
     document.querySelectorAll(
       ".section-head > *, .approach-head, .approach-body, .approach-ticker, " +
-      ".purpose-card, .stat-strip, .practice-tile, .journey-controls, .journey-rail, " +
+      ".purpose-card, .stat-strip, .practice-tile, .journey-stage, " +
       ".team-card, .pipeline-shell, .science-detail, " +
       ".journal-shell, .contact-intro, .contact-card"
     )
@@ -395,54 +395,31 @@ function initJourney() {
   const nextBtn = document.querySelector("[data-journey-next]");
 
   let active = 0;
-  const maxLeft = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
-  const cardLeft = (card) => card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
-  const targetLeft = (idx) => Math.min(cardLeft(cards[idx]), maxLeft());
 
-  const setActive = (idx, scrollInto = false) => {
+  const setActive = (idx) => {
     active = Math.max(0, Math.min(cards.length - 1, idx));
-    cards.forEach((c, i) => c.classList.toggle("is-active", i === active));
+    cards.forEach((card, i) => {
+      const on = i === active;
+      card.classList.toggle("is-active", on);
+      card.toggleAttribute("hidden", !on);
+    });
     yearBtns.forEach((button, i) => {
       button.classList.toggle("is-active", i === active);
       button.setAttribute("aria-pressed", String(i === active));
     });
-    if (scrollInto && cards[active]) {
-      rail.scrollTo({ left: targetLeft(active), behavior: REDUCED ? "auto" : "smooth" });
-    }
+    if (prevBtn) prevBtn.disabled = active === 0;
+    if (nextBtn) nextBtn.disabled = active === cards.length - 1;
   };
 
   yearBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setActive(Number(btn.dataset.journeyIndex), true));
+    btn.addEventListener("click", () => setActive(Number(btn.dataset.journeyIndex)));
   });
-  cards.forEach((card, i) => {
-    card.addEventListener("click", () => setActive(i, true));
+  prevBtn?.addEventListener("click", () => setActive(active - 1));
+  nextBtn?.addEventListener("click", () => setActive(active + 1));
+  rail.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") setActive(active + 1);
+    if (event.key === "ArrowLeft") setActive(active - 1);
   });
-  prevBtn?.addEventListener("click", () => setActive(active - 1, true));
-  nextBtn?.addEventListener("click", () => setActive(active + 1, true));
-
-  let scrollTimer = 0;
-  rail.addEventListener(
-    "scroll",
-    () => {
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => {
-        const end = maxLeft();
-        if (cardLeft(cards[active]) >= end - 2 && rail.scrollLeft >= end - 2) return;
-        if (Math.abs(targetLeft(active) - rail.scrollLeft) < 2) return;
-        let closest = 0;
-        let minD = Infinity;
-        cards.forEach((card, i) => {
-          const d = Math.abs(cardLeft(card) - rail.scrollLeft);
-          if (d < minD) {
-            minD = d;
-            closest = i;
-          }
-        });
-        setActive(closest, false);
-      }, 90);
-    },
-    { passive: true }
-  );
   setActive(0);
 }
 

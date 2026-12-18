@@ -11,7 +11,7 @@
   <link rel="preload" as="image" href="../../britecyte/assets/logos/britecyte-logo.png" />
   <link rel="preload" as="font" type="font/woff" href="../../britecyte/assets/fonts/BodoniFLF-Bold.woff" crossorigin />
   <link rel="preload" as="font" type="font/ttf" href="../../britecyte/assets/fonts/OpenSauceSans-Regular.ttf" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=108" />
+  <link rel="stylesheet" href="css/site.css?v=137" />
   <link rel="stylesheet" href="css/art-lab.css?v=63" />
   <script type="module" src="js/art-lab.js?v=51"></script>
 </head>
@@ -58,11 +58,15 @@
 
   <!-- ── Hero ─────────────────────────────────────────────── -->
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <video class="hero-film" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="https://media.lipoderma.com/videos/britecyte/Britecyte%20Logo%20Hand%20Regeneration%20Video.mp4" type="video/mp4" />
-    </video>
+    <div class="hero-stage">
+      <video class="hero-film" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://media.lipoderma.com/videos/britecyte/Britecyte%20Exact%20Sleeve%20Length%20Regeneration%201080p.mp4" type="video/mp4" />
+      </video>
+      <p class="hero-note">For dramatic purposes <span>Will be compressed for performance before launch</span></p>
+    </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
+        <p class="hero-kicker">Rethinking regenerative medicine</p>
         <h1 class="display h1 hero-title" id="hero-title">Restore <em>What’s Yours<sup>™</sup></em></h1>
         <p class="hero-thesis">The future of medicine is already within us.</p>
         <p class="lede hero-lede">
@@ -82,6 +86,7 @@
     <div class="wrap">
       <div class="approach-grid">
         <div class="approach-head">
+          <p class="approach-kicker">A different approach</p>
           <h2 class="display h2" id="approach-title">Introducing <em>Biorestoration.</em></h2>
         </div>
         <div class="approach-body">
@@ -195,7 +200,10 @@
   <section class="section section--practice" id="practice" aria-labelledby="practice-title">
     <div class="wrap">
       <div class="section-head section-head--practice">
-        <h2 class="display h2" id="practice-title">What happens when we stop settling<br />for <em>what’s already possible?</em></h2>
+        <div>
+          <p class="approach-kicker">Putting biorestoration into practice:</p>
+          <h2 class="display h2" id="practice-title">What happens when we stop settling<br />for <em>what’s already possible?</em></h2>
+        </div>
         <div class="section-head-copy">
           <p class="lede">
             For us, it means looking at human biology differently, developing technologies that
@@ -247,25 +255,36 @@
         </div>
       </div>
 
+      <div class="journey-stage">
       <div class="journey-controls">
-        <p class="journey-scroll-hint">Scroll for more →</p>
+        <div class="journey-years" role="group" aria-label="Choose a milestone">
+          <button type="button" class="journey-year-btn is-active" data-journey-index="0" aria-pressed="true">2020</button>
+          <button type="button" class="journey-year-btn" data-journey-index="1" aria-pressed="false">2022</button>
+          <button type="button" class="journey-year-btn" data-journey-index="2" aria-pressed="false">2022</button>
+          <button type="button" class="journey-year-btn" data-journey-index="3" aria-pressed="false">2023</button>
+          <button type="button" class="journey-year-btn" data-journey-index="4" aria-pressed="false">2024</button>
+          <button type="button" class="journey-year-btn" data-journey-index="5" aria-pressed="false">2025</button>
+          <button type="button" class="journey-year-btn" data-journey-index="6" aria-pressed="false">2026</button>
+        </div>
         <div class="journey-arrows">
           <button type="button" class="icon-btn" aria-label="Previous milestone" data-journey-prev>←</button>
           <button type="button" class="icon-btn" aria-label="Next milestone" data-journey-next>→</button>
         </div>
       </div>
 
-      <div class="journey-rail" data-journey-rail tabindex="0" aria-label="Britecyte company timeline">
+      <div class="journey-rail" data-journey-rail tabindex="0" aria-live="polite" aria-label="Britecyte company timeline">
         <article class="journey-card is-active" data-journey-card="0">
           <div class="journey-card-top">
             <span class="journey-card-year">2020</span>
             <span class="journey-card-tag">Founded</span>
           </div>
+          <div class="journey-card-copy">
           <h3>A Mission Begins</h3>
           <p>
             Britecyte is founded to advance regenerative medicine through the potential of human
             cells and tissues.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="1">
@@ -273,11 +292,13 @@
             <span class="journey-card-year">2022</span>
             <span class="journey-card-tag">Platform</span>
           </div>
+          <div class="journey-card-copy">
           <h3>Turning Vision into Innovation</h3>
           <p>
             Britecyte develops its novel adipose technology platform, designed to restore structure
             and function across a broad range of conditions.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="2">
@@ -285,11 +306,13 @@
             <span class="journey-card-year">2022</span>
             <span class="journey-card-tag">MSCRF</span>
           </div>
+          <div class="journey-card-copy">
           <h3>Recognizing the Potential of Adipose Technology</h3>
           <p>
             The Maryland Stem Cell Research Fund (MSCRF) awards Britecyte a grant supporting
             development of a therapy for liver fibrosis.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="3">
@@ -297,11 +320,13 @@
             <span class="journey-card-year">2023</span>
             <span class="journey-card-tag">Commercial</span>
           </div>
+          <div class="journey-card-copy">
           <h3>From Discovery to Clinical Practice</h3>
           <p>
             Liposana® becomes Britecyte’s first commercial product, designed to restore cushioning
             in the foot.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="4">
@@ -309,11 +334,13 @@
             <span class="journey-card-year">2024</span>
             <span class="journey-card-tag">Aesthetics</span>
           </div>
+          <div class="journey-card-copy">
           <h3>Bringing Biorestoration to Aesthetics</h3>
           <p>
             Lipoderma® is introduced to restore natural facial contours and support natural-looking
             rejuvenation.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="5">
@@ -321,11 +348,13 @@
             <span class="journey-card-year">2025</span>
             <span class="journey-card-tag">FDA IND</span>
           </div>
+          <div class="journey-card-copy">
           <h3>Advancing the Mission to Restore Mobility</h3>
           <p>
             Britecyte expands its clinical research with an active FDA Investigational New Drug
             (IND) application and the launch of an MSCRF-supported knee osteoarthritis clinical trial.
           </p>
+          </div>
         </article>
 
         <article class="journey-card" data-journey-card="6">
@@ -333,11 +362,14 @@
             <span class="journey-card-year">2026</span>
             <span class="journey-card-tag">Patents</span>
           </div>
+          <div class="journey-card-copy">
           <h3>Protecting Our Innovation</h3>
           <p>
             Britecyte is awarded its first two U.S. patents covering its adipose technology.
           </p>
+          </div>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -346,7 +378,10 @@
   <section class="section section--team" id="team" aria-labelledby="team-title">
     <div class="wrap">
       <div class="section-head section-head--team">
-        <h2 class="display h2" id="team-title">Experienced enough to know what’s possible.<br /><em>Curious enough to ask what’s next.</em></h2>
+        <div>
+          <p class="approach-kicker">Meet the minds behind Biorestoration.</p>
+          <h2 class="display h2" id="team-title">Making the Impossible Possible.<br /><em>It’s Kind of Our Thing.</em></h2>
+        </div>
         <div class="section-head-copy">
           <p>
             We’ve spent decades developing regenerative therapies, translating scientific
@@ -549,15 +584,29 @@
         </li>
 
         <li>
-          <article class="team-card">
-            <div class="team-trigger">
-              <span class="team-portrait"><span class="team-monogram">KM</span></span>
+          <article class="team-card" data-team-card>
+            <button type="button" class="team-trigger" aria-expanded="false" aria-controls="bio-kaitlyn">
+              <span class="team-portrait">
+                <img class="team-photo" src="assets/team/kaitlyn-meador.jpg?v=2" alt="Portrait of Kaitlyn Meador" width="786" height="786" loading="lazy" decoding="async" />
+              </span>
               <span class="team-caption">
                 <span class="team-name">Kaitlyn Meador</span>
                 <span class="team-credentials"></span>
                 <span class="team-role">Client Relations Specialist</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
+                <span class="visually-hidden">Read biography</span>
               </span>
+            </button>
+            <div class="team-bio" id="bio-kaitlyn" data-monogram="KM">
+              <p>
+                Kait Meador joined Britecyte in October 2026, bringing experience in marketing,
+                sales support, and learning and development. Previously, she supported marketing
+                and commercial operations at Osiris Therapeutics and coordinated employee training
+                and development programs at the Frederick National Laboratory. At Britecyte, she
+                supports the commercial team through client relations, sales operations, and
+                marketing initiatives.
+              </p>
+              <span class="team-bio-mark">Client Relations Specialist</span>
             </div>
           </article>
         </li>
@@ -569,7 +618,7 @@
               <span class="team-caption">
                 <span class="team-name">Paula Tan</span>
                 <span class="team-credentials">MSN</span>
-                <span class="team-role">Clinical Training Specialist</span>
+                <span class="team-role">Medical Science Liaison</span>
                 <span class="team-bio-label" aria-hidden="true"></span>
               </span>
             </div>
@@ -626,12 +675,20 @@
   <section class="section section--pipeline" id="pipeline" aria-labelledby="pipeline-title">
     <div class="wrap">
       <div class="section-head pipeline-head">
-        <h2 class="display h2" id="pipeline-title">Medicine can do more.<br /><em>So can we.</em></h2>
+        <div class="pipeline-head-title">
+          <p class="pipeline-kicker">Products and pipeline</p>
+          <h2 class="display h2" id="pipeline-title">Medicine can do more.<br /><em>So can we.</em></h2>
+        </div>
         <div class="section-head-copy">
           <p class="lede">
             From commercially available products to investigational therapies, our growing portfolio
             is focused on addressing unmet medical needs and expanding the possibilities of
             regenerative medicine.
+          </p>
+          <p>
+            Every product is a human adipose tissue allograft. FDA regulation differs by program:
+            Lipoderma® and Liposana® are regulated as Section 361 HCT/Ps, and the BRC programs are
+            regulated as biologic drugs.
           </p>
         </div>
       </div>
@@ -665,7 +722,7 @@
 
           <button type="button" class="pipe-row" role="tab" id="tab-brc-oa" aria-controls="panel-brc-oa" aria-selected="false" data-pipe-tab="brc-oa" data-stage="clinical">
             <span class="pipe-row-title">BRC-OA</span>
-            <span class="pipe-row-area">Orthopedics · knee osteoarthritis</span>
+            <span class="pipe-row-area">Knee osteoarthritis</span>
             <span class="pipe-row-right">
               <span class="pipe-stage-pill"><i class="dot dot--clinical"></i>Phase 1/2a</span>
               <span class="pipe-bars pipe-bars--clinical" aria-hidden="true"><i class="is-on"></i><i class="is-on"></i><i></i></span>
@@ -674,7 +731,7 @@
 
           <button type="button" class="pipe-row" role="tab" id="tab-brc-liver" aria-controls="panel-brc-liver" aria-selected="false" data-pipe-tab="brc-liver" data-stage="preclinical">
             <span class="pipe-row-title">BRC-Liver</span>
-            <span class="pipe-row-area">Liver disease · MASLD / MASH</span>
+            <span class="pipe-row-area">MASLD/MASH</span>
             <span class="pipe-row-right">
               <span class="pipe-stage-pill"><i class="dot dot--preclinical"></i>Preclinical</span>
               <span class="pipe-bars pipe-bars--preclinical" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
@@ -683,7 +740,7 @@
 
           <button type="button" class="pipe-row" role="tab" id="tab-brc-wound" aria-controls="panel-brc-wound" aria-selected="false" data-pipe-tab="brc-wound" data-stage="preclinical">
             <span class="pipe-row-title">BRC-Wound</span>
-            <span class="pipe-row-area">Chronic ischemic wounds · PAD</span>
+            <span class="pipe-row-area">Chronic wounds – PAD ischemic wounds</span>
             <span class="pipe-row-right">
               <span class="pipe-stage-pill"><i class="dot dot--preclinical"></i>Preclinical</span>
               <span class="pipe-bars pipe-bars--preclinical" aria-hidden="true"><i class="is-on"></i><i></i><i></i></span>
@@ -695,16 +752,14 @@
           <!-- Lipoderma -->
           <article class="pipe-panel is-active" id="panel-lipoderma" role="tabpanel" aria-labelledby="tab-lipoderma">
             <div class="pipe-panel-head">
-              <span class="pipe-panel-eyebrow">Cosmetic &amp; reconstructive · Commercial</span>
-              <span class="mono">All 50 states</span>
+              <span class="pipe-panel-eyebrow">Cosmetic &amp; reconstructive</span>
+              <span class="mono">Commercial</span>
             </div>
             <h3 class="pipe-panel-brand"><img class="pipe-panel-logo pipe-panel-logo--lipoderma" src="../../britecyte/assets/logos/lipoderma-logo.svg" alt="Lipoderma®" width="163" height="40" /></h3>
-            <p class="pipe-panel-lead">Natural rejuvenation starts by restoring what’s yours.</p>
             <dl class="pipe-facts">
               <div><dt>Product type</dt><dd>Human adipose tissue allograft</dd></div>
               <div><dt>Application</dt><dd>Facial adipose tissue restoration</dd></div>
               <div><dt>Regulatory classification</dt><dd>Section 361 HCT/P</dd></div>
-              <div><dt>Development stage</dt><dd>Commercial</dd></div>
             </dl>
             <div class="pipe-panel-body">
               <p>
@@ -725,16 +780,14 @@
           <!-- Liposana -->
           <article class="pipe-panel" id="panel-liposana" role="tabpanel" aria-labelledby="tab-liposana">
             <div class="pipe-panel-head">
-              <span class="pipe-panel-eyebrow">Foot &amp; ankle · Commercial</span>
-              <span class="mono">Launched 2023</span>
+              <span class="pipe-panel-eyebrow">Foot &amp; ankle</span>
+              <span class="mono">Commercial</span>
             </div>
             <h3 class="pipe-panel-brand"><img class="pipe-panel-logo pipe-panel-logo--liposana" src="../../britecyte/assets/logos/liposana-logo.png" alt="Liposana®" width="170" height="65" /></h3>
-            <p class="pipe-panel-lead">Restoring cushioning where it’s needed most.</p>
             <dl class="pipe-facts">
               <div><dt>Product type</dt><dd>Human adipose tissue allograft</dd></div>
               <div><dt>Application</dt><dd>Fat pad restoration in the foot</dd></div>
               <div><dt>Regulatory classification</dt><dd>Section 361 HCT/P</dd></div>
-              <div><dt>Development stage</dt><dd>Commercial</dd></div>
             </dl>
             <div class="pipe-panel-body">
               <p>
@@ -744,11 +797,11 @@
               </p>
             </div>
             <ul class="pipe-panel-points">
-              <li class="pipe-panel-points-label">Common clinical applications</li>
+              <li class="pipe-panel-points-label">Common clinical applications include:</li>
               <li>Metatarsalgia</li>
               <li>Plantar pre-ulcerative lesions</li>
               <li>Plantar chronic wounds</li>
-              <li>Morton’s neuroma</li>
+              <li>Morton's neuroma</li>
               <li>Soft tissue reconstructive procedures</li>
             </ul>
             <div class="pipe-panel-foot">
@@ -761,16 +814,14 @@
           <!-- BRC-OA -->
           <article class="pipe-panel" id="panel-brc-oa" role="tabpanel" aria-labelledby="tab-brc-oa">
             <div class="pipe-panel-head">
-              <span class="pipe-panel-eyebrow">Orthopedics · Phase 1/2a clinical</span>
-              <span class="mono">FDA IND cleared</span>
+              <span class="pipe-panel-eyebrow">Knee osteoarthritis</span>
+              <span class="mono">Phase 1/2a</span>
             </div>
             <h3>BRC-OA</h3>
-            <p class="pipe-panel-lead">Advancing a new approach to restoring joint function.</p>
             <dl class="pipe-facts">
               <div><dt>Product type</dt><dd>Human adipose tissue allograft</dd></div>
               <div><dt>Indication</dt><dd>Knee osteoarthritis</dd></div>
-              <div><dt>Regulatory classification</dt><dd>Biologic drug</dd></div>
-              <div><dt>Development stage</dt><dd>Phase 1/2a clinical</dd></div>
+              <div><dt>Regulatory</dt><dd>Biologic drug</dd></div>
             </dl>
             <div class="pipe-panel-body">
               <p>
@@ -785,7 +836,7 @@
               </p>
             </div>
             <ul class="pipe-panel-points">
-              <li class="pipe-panel-points-label">Clinical development objectives</li>
+              <li class="pipe-panel-points-label">Clinical development objectives:</li>
               <li>Reduction of joint pain and inflammation</li>
               <li>Restoration of mobility and joint function</li>
               <li>Disease modification, including the potential to slow or reverse disease progression</li>
@@ -800,16 +851,14 @@
           <!-- BRC-Liver -->
           <article class="pipe-panel" id="panel-brc-liver" role="tabpanel" aria-labelledby="tab-brc-liver">
             <div class="pipe-panel-head">
-              <span class="pipe-panel-eyebrow">Liver disease · Preclinical</span>
-              <span class="mono">MSCRF supported</span>
+              <span class="pipe-panel-eyebrow">MASLD/MASH</span>
+              <span class="mono">Preclinical</span>
             </div>
             <h3>BRC-Liver</h3>
-            <p class="pipe-panel-lead">Advancing a new approach to restoring liver function.</p>
             <dl class="pipe-facts">
               <div><dt>Product type</dt><dd>Human adipose tissue allograft</dd></div>
-              <div><dt>Indication</dt><dd>MASLD / MASH</dd></div>
-              <div><dt>Regulatory classification</dt><dd>Biologic drug</dd></div>
-              <div><dt>Development stage</dt><dd>Preclinical</dd></div>
+              <div><dt>Indication</dt><dd>MASLD/MASH</dd></div>
+              <div><dt>Regulatory</dt><dd>Biologic drug</dd></div>
             </dl>
             <div class="pipe-panel-body">
               <p>
@@ -824,7 +873,7 @@
               </p>
             </div>
             <ul class="pipe-panel-points">
-              <li class="pipe-panel-points-label">Current research focus</li>
+              <li class="pipe-panel-points-label">Current research focus:</li>
               <li>Characterization of mechanisms of action</li>
               <li>Optimization of therapeutic dosing and treatment regimens</li>
               <li>Optimization of manufacturing processes and testing</li>
@@ -839,16 +888,14 @@
           <!-- BRC-Wound -->
           <article class="pipe-panel" id="panel-brc-wound" role="tabpanel" aria-labelledby="tab-brc-wound">
             <div class="pipe-panel-head">
-              <span class="pipe-panel-eyebrow">Chronic wounds · Preclinical</span>
-              <span class="mono">Ischemic / PAD</span>
+              <span class="pipe-panel-eyebrow">Chronic wounds – PAD ischemic wounds</span>
+              <span class="mono">Preclinical</span>
             </div>
             <h3>BRC-Wound</h3>
-            <p class="pipe-panel-lead">Advancing a new approach to restoring the body’s ability to heal.</p>
             <dl class="pipe-facts">
               <div><dt>Product type</dt><dd>Human adipose tissue allograft</dd></div>
-              <div><dt>Indication</dt><dd>Chronic ischemic wounds in PAD</dd></div>
-              <div><dt>Regulatory classification</dt><dd>Biologic drug</dd></div>
-              <div><dt>Development stage</dt><dd>Preclinical</dd></div>
+              <div><dt>Indication</dt><dd>Chronic ischemic wounds in PAD patients</dd></div>
+              <div><dt>Regulatory</dt><dd>Biologic drug</dd></div>
             </dl>
             <div class="pipe-panel-body">
               <p>
@@ -864,7 +911,7 @@
               </p>
             </div>
             <ul class="pipe-panel-points">
-              <li class="pipe-panel-points-label">Current research focus</li>
+              <li class="pipe-panel-points-label">Current research focus:</li>
               <li>Optimization of the therapeutic formulation</li>
               <li>Optimization of manufacturing processes and quality testing</li>
               <li>Evaluation of next-generation formulations in preclinical ischemic wound models</li>
@@ -1013,6 +1060,6 @@
   </div>
 </footer>
 
-<script type="module" src="js/main.js?v=17"></script>
+<script type="module" src="js/main.js?v=20"></script>
 </body>
 </html>
