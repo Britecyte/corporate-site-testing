@@ -68,7 +68,7 @@
   inset: -7%;
   width: 114%;
   height: 114%;
-  stroke: #ffbd79;
+  stroke: #ffa969;
   opacity: 0.45;
   transform: translateZ(30px);
   pointer-events: none;
@@ -111,7 +111,7 @@
 }
 @keyframes specimen-halo {
   0%, 68% { --halo: #7fe08a; }
-  74%, 96% { --halo: #ff9a5a; }
+  74%, 96% { --halo: #ffa969; }
   100% { --halo: #7fe08a; }
 }
 @keyframes specimen-spin {

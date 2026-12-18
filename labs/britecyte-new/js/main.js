@@ -395,7 +395,9 @@ function initJourney() {
   const nextBtn = document.querySelector("[data-journey-next]");
 
   let active = 0;
+  const maxLeft = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
   const cardLeft = (card) => card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
+  const targetLeft = (idx) => Math.min(cardLeft(cards[idx]), maxLeft());
 
   const setActive = (idx, scrollInto = false) => {
     active = Math.max(0, Math.min(cards.length - 1, idx));
@@ -405,12 +407,15 @@ function initJourney() {
       button.setAttribute("aria-pressed", String(i === active));
     });
     if (scrollInto && cards[active]) {
-      rail.scrollTo({ left: cardLeft(cards[active]), behavior: REDUCED ? "auto" : "smooth" });
+      rail.scrollTo({ left: targetLeft(active), behavior: REDUCED ? "auto" : "smooth" });
     }
   };
 
   yearBtns.forEach((btn) => {
     btn.addEventListener("click", () => setActive(Number(btn.dataset.journeyIndex), true));
+  });
+  cards.forEach((card, i) => {
+    card.addEventListener("click", () => setActive(i, true));
   });
   prevBtn?.addEventListener("click", () => setActive(active - 1, true));
   nextBtn?.addEventListener("click", () => setActive(active + 1, true));
@@ -421,8 +426,9 @@ function initJourney() {
     () => {
       window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => {
-        const maxLeft = rail.scrollWidth - rail.clientWidth;
-        if (Math.abs(Math.min(cardLeft(cards[active]), maxLeft) - rail.scrollLeft) < 2) return;
+        const end = maxLeft();
+        if (cardLeft(cards[active]) >= end - 2 && rail.scrollLeft >= end - 2) return;
+        if (Math.abs(targetLeft(active) - rail.scrollLeft) < 2) return;
         let closest = 0;
         let minD = Infinity;
         cards.forEach((card, i) => {
@@ -442,6 +448,19 @@ function initJourney() {
 
 /* ── News & Peer-Reviewed Publications Journal ───────────── */
 const JOURNAL_ITEMS = [
+  {
+    id: "beccio-cureus-2026",
+    kind: "publication",
+    tag: "Publication",
+    dateLabel: "November 17, 2026",
+    title: "Cureus publishes Beccio study on adipose allograft for facial and body volume loss",
+    body: [
+      "Cureus published a study by Michelle Beccio, FNP-BC, evaluating a human adipose tissue allograft for facial and body volume loss.",
+      "The article reports favorable safety and aesthetic outcomes.",
+    ],
+    linkLabel: "Read publication (PDF)",
+    linkUrl: "../../britecyte/assets/publications/beccio-cureus-2026.pdf",
+  },
   {
     id: "chernoff-j-surg-2026",
     kind: "publication",
@@ -484,7 +503,7 @@ const JOURNAL_ITEMS = [
   {
     id: "mscrf-1m-grant-oa",
     kind: "news",
-    tag: "Grant",
+    tag: "News",
     dateLabel: "November 2025",
     title: "$1M MSCRF grant powers novel adipose allograft therapy for osteoarthritis",
     body: [
@@ -562,7 +581,7 @@ const JOURNAL_ITEMS = [
   {
     id: "mscrf-nash-grant-2022",
     kind: "news",
-    tag: "Grant",
+    tag: "News",
     dateLabel: "June 2022",
     title: "MSCRF awards $270K commercialization grant for NASH liver fibrosis research",
     body: [

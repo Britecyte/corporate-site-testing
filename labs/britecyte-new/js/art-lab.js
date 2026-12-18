@@ -1,23 +1,6 @@
 import { studies } from "./restoration-art.js?v=39";
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-document.addEventListener("click", e => {
-  if (reduce.matches) return;
-  const bloom = document.createElement("span");
-  bloom.className = "click-bloom";
-  bloom.setAttribute("aria-hidden", "true");
-  const box = e.detail === 0 ? e.target.getBoundingClientRect() : null;
-  bloom.style.left = `${box ? box.left + box.width/2 : e.clientX}px`;
-  bloom.style.top = `${box ? box.top + box.height/2 : e.clientY}px`;
-  document.body.append(bloom);
-  const animation = bloom.animate([
-    { transform:"scale(.08) rotate(0deg)", opacity:1 },
-    { transform:"scale(.78) rotate(14deg)", opacity:.9, offset:.35 },
-    { transform:"scale(1.3) rotate(28deg)", opacity:0 }
-  ], { duration:1000, easing:"ease-out" });
-  animation.onfinish = animation.oncancel = () => bloom.remove();
-}, { capture:true, passive:true });
-
 const query = new URLSearchParams(location.search);
 startArt(query.get("lab") === "1");
 
